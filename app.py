@@ -170,11 +170,12 @@ def safe_render(template_name: str) -> str:
     if '</head>' in content:
         content = re.sub(r'<link[^>]*rel="(?:shortcut )?icon"[^>]*>', '', content, flags=re.I)
         content = re.sub(r'<link[^>]*rel="apple-touch-icon"[^>]*>', '', content, flags=re.I)
-        icons = ('<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">'
-                 '<link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png?v=2">'
-                 '<link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png?v=2">'
-                 '<link rel="icon" type="image/png" sizes="512x512" href="/static/favicon.png?v=2">'
-                 '<link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">')
+        icons = ('<link rel="shortcut icon" href="/favicon.ico?v=3">'
+                 '<link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48">'
+                 '<link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png?v=3">'
+                 '<link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png?v=3">'
+                 '<link rel="icon" type="image/png" sizes="512x512" href="/static/favicon.png?v=3">'
+                 '<link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=3">')
         content = content.replace('</head>', icons + '</head>', 1)
     # Sitewide: PWA manifest + theme colour + brand theme + cookie banner
     if 'manifest.webmanifest' not in content and '</head>' in content:
