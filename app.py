@@ -318,6 +318,18 @@ def sitemap_xml():
         {"url": "signature-resize", "priority": "0.9", "change": "weekly"},
         {"url": "pdf-to-jpg", "priority": "0.9", "change": "weekly"},
         {"url": "word-to-pdf", "priority": "0.9", "change": "weekly"},
+        {"url": "guides", "priority": "0.8", "change": "weekly"},
+        {"url": "guides/compress-photo-to-20kb-50kb", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/passport-photo-size-india", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/signature-resize-for-forms", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/compress-pdf-for-online-application", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/merge-pdf-documents", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/edit-pdf-online-free-guide", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/jpg-to-pdf-on-mobile", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/pdf-to-word-and-word-to-pdf", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/image-size-pixels-vs-kb", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/protect-pdf-with-password-safety", "priority": "0.7", "change": "monthly"},
+        {"url": "app", "priority": "0.7", "change": "monthly"},
         {"url": "about", "priority": "0.5", "change": "monthly"},
         {"url": "faq", "priority": "0.6", "change": "monthly"},
         {"url": "privacy-policy", "priority": "0.5", "change": "monthly"},
@@ -420,6 +432,23 @@ def pdf_to_jpg_page(): return safe_render('pdf_to_jpg.html')
 
 @app.route('/word-to-pdf')
 def word_to_pdf_page(): return safe_render('word_to_pdf.html')
+
+GUIDE_SLUGS = [
+    'compress-photo-to-20kb-50kb', 'passport-photo-size-india',
+    'signature-resize-for-forms', 'compress-pdf-for-online-application',
+    'merge-pdf-documents', 'edit-pdf-online-free-guide', 'jpg-to-pdf-on-mobile',
+    'pdf-to-word-and-word-to-pdf', 'image-size-pixels-vs-kb',
+    'protect-pdf-with-password-safety',
+]
+
+@app.route('/guides')
+def guides_page(): return safe_render('guides.html')
+
+@app.route('/guides/<slug>')
+def guide_page(slug):
+    if slug not in GUIDE_SLUGS:
+        return safe_render('404.html'), 404
+    return safe_render('guide_' + slug.replace('-', '_') + '.html')
 
 @app.route('/about')
 def about_page(): return safe_render('about.html')
