@@ -1,819 +1,714 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO Meta Tags -->
-    <title>Edit PDF Online Free — PDF Editor | LikePDF</title>
-<meta name="description" content="Edit PDF files online free: add text, modify pages and update documents. No sign-up, no watermark. Files auto-deleted within 60 minutes.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit PDF Online Free — LikePDF Studio Editor | LikePDF</title>
+<meta name="description" content="Edit PDF online free in LikePDF Studio: click text to edit, add text boxes, images, signature, highlight, draw, shapes, tables, find & replace and manage pages. No sign-up, no watermark.">
 <link rel="canonical" href="https://likepdf.in/edit-pdf">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="LikePDF">
-<meta property="og:title" content="Edit PDF Online Free — PDF Editor | LikePDF"><meta property="og:description" content="Edit PDF files online free: add text, modify pages and update documents. No sign-up, no watermark. Files auto-deleted within 60 minutes.">
+<meta property="og:title" content="Edit PDF Online Free — LikePDF Studio Editor">
+<meta property="og:description" content="Edit PDF text in place, add signature, images, highlight, shapes and pages. Free, no sign-up, no watermark.">
 <meta property="og:url" content="https://likepdf.in/edit-pdf"><meta property="og:image" content="https://likepdf.in/static/og/edit-pdf.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Edit PDF Online Free — PDF Editor | LikePDF">
-<meta name="twitter:description" content="Edit PDF files online free: add text, modify pages and update documents. No sign-up, no watermark. Files auto-deleted within 60 minutes."><meta name="twitter:image" content="https://likepdf.in/static/og/edit-pdf.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://cdnjs.cloudflare.com">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Edit PDF Online Free \u2014 PDF Editor", "url": "https://likepdf.in/edit-pdf", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "description": "Edit PDF files online free: add text, modify pages and update documents. No sign-up, no watermark. Files auto-deleted within 60 minutes."}</script>
-    
-    <meta name="keywords" content="edit pdf online, free pdf editor, modify pdf text, add text to pdf, fill pdf forms, online document editor" />
-    
-    
-    <!-- Open Graph / Social Media SEO -->
-    
-    
-    
-    
-
-    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon.png?v=3">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            background: #f8fafc;
-            color: #1e293b;
-            overflow: hidden;
-            height: 100vh;
-        }
-
-        .studio-top-bar {
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .brand-logo-box {
-            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
-        }
-
-        .studio-tool-btn {
-            height: 32px;
-            padding: 0 10px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #475569;
-            border: 1px solid #cbd5e1;
-            background: #ffffff;
-            transition: all 0.15s ease;
-        }
-        .studio-tool-btn:hover {
-            color: #0f172a;
-            background: #f1f5f9;
-        }
-        .studio-tool-btn.active {
-            color: #0284c7;
-            background: #e0f2fe;
-            border-color: #38bdf8;
-        }
-
-        .dock-separator {
-            height: 18px;
-            width: 1px;
-            background: #cbd5e1;
-            margin: 0 4px;
-        }
-
-        .studio-viewport {
-            height: calc(100vh - 65px);
-            overflow: auto;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding: 30px 20px 80px 20px;
-            background: #f1f5f9;
-        }
-
-        .zoom-stage-wrapper {
-            transform-origin: top center;
-            transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .studio-canvas-sheet {
-            position: relative;
-            background: #ffffff;
-            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05);
-            border-radius: 2px;
-            overflow: visible;
-            box-sizing: border-box;
-        }
-
-        .sheet-bg-image {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            user-select: none;
-            z-index: 1;
-        }
-
-        .sheet-interactive-layer {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 10;
-        }
-
-        .text-target-box {
-            position: absolute;
-            background: transparent;
-            color: transparent;
-            cursor: pointer;
-            box-sizing: border-box;
-            user-select: none;
-            transition: background 0.1s ease;
-        }
-        .text-target-box:hover {
-            background: rgba(56, 189, 248, 0.25) !important;
-            outline: 1px dashed #0284c7;
-        }
-
-        .studio-live-input {
-            position: absolute;
-            background: #ffffff !important;
-            color: #000000;
-            border: 1.5px solid #0284c7 !important;
-            outline: none;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-            font-family: Arial, sans-serif;
-            line-height: 1.0 !important;
-            padding: 0 1px !important;
-            margin: 0 !important;
-            border-radius: 1px;
-            z-index: 100;
-            box-sizing: border-box;
-            white-space: pre;
-        }
-
-        .studio-text-patch {
-            position: absolute;
-            background: #ffffff !important;
-            color: #000000;
-            font-family: Arial, sans-serif;
-            line-height: 1.0 !important;
-            padding: 0 1px !important;
-            margin: 0 !important;
-            border: none !important;
-            outline: none !important;
-            cursor: pointer;
-            z-index: 25;
-            white-space: pre;
-            box-sizing: border-box;
-        }
-
-        .studio-text-patch:hover {
-            outline: 1px dashed #38bdf8 !important;
-        }
-
-        .studio-text-patch:hover .delete-cross, .media-item-box:hover .delete-cross {
-            display: flex;
-        }
-
-        .delete-cross {
-            display: none;
-            position: absolute;
-            top: -8px;
-            right: -8px;
-            width: 16px;
-            height: 16px;
-            border-radius: 9999px;
-            background: #ef4444;
-            color: #ffffff;
-            font-size: 10px;
-            font-weight: bold;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 50;
-        }
-
-        .media-item-box {
-            position: absolute;
-            cursor: move;
-            border: 1.5px dashed #38bdf8;
-            background: rgba(56, 189, 248, 0.05);
-            z-index: 40;
-            box-sizing: border-box;
-            user-select: none;
-        }
-        .media-item-box img {
-            width: 100%;
-            height: 100%;
-            display: block;
-            pointer-events: none;
-        }
-    </style>
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LikePDF Studio PDF Editor","url":"https://likepdf.in/edit-pdf","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#dfe9f1;color:#16324a;display:flex;flex-direction:column;overflow:hidden}
+button,select,input{font-family:inherit}
+.topbar{background:linear-gradient(100deg,#0b3b5e,#0e4d73 55%,#12739b);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:3px solid #f7b731;flex-wrap:wrap;z-index:60}
+.logo{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-weight:800;font-size:17px}
+.logo-badge{background:#e5322d;color:#fff;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 4px 12px rgba(229,50,45,.5)}
+.logo b span{color:#f7b731}.logo small{display:block;font-size:8.5px;letter-spacing:.18em;color:#ffd166}
+#docTitle{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:9px;padding:7px 10px;font-weight:700;font-size:13px;max-width:210px}
+#saveState{font-size:11.5px;color:#cfe4f1}
+.spacer{flex:1}
+.tbtn{background:#fff;border:1.5px solid #c9dcea;color:#16324a;border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.tbtn:hover{border-color:#f7b731;background:#fff8e8}
+.tbtn.active{background:#0b3b5e;color:#fff;border-color:#0b3b5e}
+.tbtn:disabled{opacity:.45;cursor:not-allowed}
+.download-btn{background:linear-gradient(100deg,#f7b731,#ffd166);color:#0b3b5e;border:2px solid #fff;border-radius:999px;padding:9px 20px;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.toolbar{background:#fff;border-bottom:1px solid #d7e4ef;display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;z-index:55;scrollbar-width:thin}
+.toolbar::-webkit-scrollbar{height:5px}
+.sep{width:1px;height:24px;background:#d7e4ef;flex:0 0 auto;margin:0 3px}
+.toolbar select,.toolbar input[type=number]{border:1.5px solid #c9dcea;border-radius:9px;padding:6px;font-size:12.5px;font-weight:600;background:#fff}
+.toolbar input[type=color]{width:34px;height:32px;border:1.5px solid #c9dcea;border-radius:9px;padding:2px;background:#fff;cursor:pointer}
+.fmt{width:34px;justify-content:center;padding:6px 0}
+.workspace{flex:1;display:flex;min-height:0}
+.thumbs{width:128px;background:#f2f7fb;border-right:1px solid #d7e4ef;overflow-y:auto;padding:12px 10px;display:none;flex-direction:column;gap:12px}
+.thumbs.open{display:flex}
+.thumb{cursor:pointer;text-align:center;font-size:11px;font-weight:700;color:#5b7186}
+.thumb img{width:100%;border:2px solid #c9dcea;border-radius:5px;background:#fff;display:block}
+.thumb.current img{border-color:#f7b731;box-shadow:0 0 0 2px rgba(247,183,49,.5)}
+.viewport{flex:1;overflow:auto;padding:26px 16px 90px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:26px;transform-origin:top center}
+.sheet{position:relative;background:#fff;box-shadow:0 18px 44px rgba(11,59,94,.25);flex:0 0 auto}
+.sheet img.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.layer{position:absolute;inset:0}
+.hit{position:absolute;cursor:text;border-radius:2px}
+.hit:hover{background:rgba(247,183,49,.35);outline:1.5px dashed #e08a00}
+.hit.edited{background:#fff;outline:none}
+.obj{position:absolute;cursor:move;user-select:none}
+.obj.selected{outline:2px solid #12739b;outline-offset:1px}
+.obj .handle{position:absolute;right:-8px;bottom:-8px;width:16px;height:16px;background:#12739b;border:2px solid #fff;border-radius:50%;cursor:nwse-resize;display:none;z-index:5}
+.obj.selected .handle{display:block}
+.obj .del{position:absolute;top:-10px;right:-10px;width:20px;height:20px;background:#e5322d;color:#fff;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:12px;cursor:pointer;z-index:5;border:2px solid #fff}
+.obj.selected .del{display:flex}
+.obj-text{white-space:pre-wrap;word-break:break-word;line-height:1.25;padding:1px 2px}
+.obj img{width:100%;height:100%;display:block;pointer-events:none}
+textarea.inline{position:absolute;z-index:80;background:#fff;border:2px solid #12739b;border-radius:4px;outline:none;padding:1px 3px;line-height:1.25;resize:both;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.statusbar{background:#0b3b5e;color:#cfe4f1;font-size:12px;padding:6px 14px;display:flex;gap:16px;flex-wrap:wrap;z-index:55}
+.upload-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto;background:linear-gradient(140deg,#0b3b5e,#12739b)}
+.upload-card{background:#fff;border-radius:26px;padding:38px 34px;max-width:560px;width:100%;text-align:center;box-shadow:0 26px 60px rgba(0,0,0,.35)}
+.upload-card h1{margin:6px 0 8px;font-size:26px;color:#0b3b5e}
+.upload-card p{color:#5b7186;font-size:14px;line-height:1.6}
+.drop{border:2.5px dashed #f7b731;background:#fffaf0;border-radius:18px;padding:30px 18px;margin:20px 0;cursor:pointer}
+.drop.drag{background:#ffefc4}
+.drop .big{font-size:38px}.drop b{color:#0b3b5e}
+.feats{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:16px}
+.feats span{background:#e3f0f8;color:#0b3b5e;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px}
+.modal-bg{position:fixed;inset:0;background:rgba(4,26,42,.65);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:20px;padding:24px;max-width:460px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.modal h2{margin:0 0 12px;color:#0b3b5e;font-size:19px}
+.modal label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
+.modal input[type=text],.modal input[type=password],.modal input[type=number]{width:100%;border:1.5px solid #c9dcea;border-radius:10px;padding:10px;font-size:14px}
+.modal .row{display:flex;gap:9px;justify-content:flex-end;margin-top:18px}
+#sigCanvas{width:100%;height:170px;border:2px dashed #c9dcea;border-radius:14px;touch-action:none;background:#fff}
+.loader{position:fixed;inset:0;background:rgba(4,26,42,.55);z-index:300;display:none;align-items:center;justify-content:center}
+.loader.open{display:flex}
+.loader div{background:#fff;border-radius:16px;padding:20px 26px;font-weight:700;font-size:14px;display:flex;gap:12px;align-items:center}
+.spin{width:22px;height:22px;border:3px solid #c9dcea;border-top-color:#0b3b5e;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:760px){.thumbs{position:absolute;z-index:70;height:100%;box-shadow:8px 0 24px rgba(0,0,0,.2)}#docTitle{max-width:130px}.viewport{padding:16px 8px 90px}}
+</style>
 </head>
-<body class="flex flex-col">
+<body>
+<header class="topbar">
+  <a class="logo" href="/"><span class="logo-badge">PDF</span><b>Like<span>PDF</span><small>STUDIO EDITOR</small></b></a>
+  <input id="docTitle" value="My Document" aria-label="Document title">
+  <span id="saveState"></span>
+  <div class="spacer"></div>
+  <a class="lp-app-link" href="/app" style="font-size:12.5px;padding:8px 16px">📱 Get the FREE LikePDF App</a>
+  <button class="tbtn" id="undoBtn" title="Undo (Ctrl+Z)">↩ Undo</button>
+  <button class="tbtn" id="redoBtn" title="Redo (Ctrl+Y)">↪ Redo</button>
+  <button class="download-btn" id="downloadBtn">⬇ Download PDF</button>
+</header>
 
-    <!-- Top Command Dock -->
-    <header class="studio-top-bar w-full px-5 py-2.5 flex items-center justify-between z-50">
-        <div class="flex items-center gap-3">
-            <a href="/" class="flex items-center gap-2 group">
-                <div class="brand-logo-box w-8 h-8 rounded-lg flex items-center justify-center text-white shadow-xs">
-                    <i class="fa-solid fa-layer-group text-sm"></i>
-                </div>
-                <div class="flex flex-col">
-                    <span class="font-extrabold text-slate-900 text-sm tracking-tight leading-tight">LikePDF</span>
-                    <span class="text-[7px] font-extrabold tracking-widest text-pink-600 uppercase">FREE TOOLS</span>
-                </div>
-            </a>
-            <div class="h-4 w-[1px] bg-slate-200"></div>
-            <input id="documentTitle" type="text" value="Document_Editor" class="text-xs font-bold text-slate-700 bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 outline-none max-w-[160px] truncate">
-        </div>
+<div class="toolbar" id="toolbar" style="display:none">
+  <button class="tbtn" id="openBtn">📂 Open</button>
+  <button class="tbtn" id="thumbsBtn">▦ Pages</button>
+  <div class="sep"></div>
+  <button class="tbtn mode active" data-mode="edit">✏️ Edit text</button>
+  <button class="tbtn mode" data-mode="text">T Text box</button>
+  <button class="tbtn mode" data-mode="highlight">🖍 Highlight</button>
+  <button class="tbtn mode" data-mode="draw">✒ Draw</button>
+  <button class="tbtn mode" data-mode="whiteout">⬜ Erase</button>
+  <button class="tbtn mode" data-mode="rect">▭ Shape</button>
+  <button class="tbtn mode" data-mode="ellipse">◯ Circle</button>
+  <button class="tbtn mode" data-mode="line">╱ Line</button>
+  <div class="sep"></div>
+  <label class="tbtn" for="imgInput">🖼 Image</label>
+  <input type="file" id="imgInput" accept="image/*" hidden>
+  <button class="tbtn" id="sigBtn">✍ Signature</button>
+  <button class="tbtn" id="tableBtn">▦ Table</button>
+  <button class="tbtn" id="dateBtn">📅 Date</button>
+  <button class="tbtn" id="pagenumBtn"># Page no.</button>
+  <div class="sep"></div>
+  <select id="fontFamily" title="Font"><option value="sans">Sans</option><option value="serif">Serif</option><option value="mono">Mono</option></select>
+  <button class="tbtn fmt" id="sizeMinus">−</button>
+  <input type="number" id="fontSize" value="14" min="6" max="96" style="width:58px" title="Font size">
+  <button class="tbtn fmt" id="sizePlus">+</button>
+  <button class="tbtn fmt" id="boldBtn" title="Bold"><b>B</b></button>
+  <button class="tbtn fmt" id="italicBtn" title="Italic"><i>I</i></button>
+  <button class="tbtn fmt" id="underBtn" title="Underline"><u>U</u></button>
+  <button class="tbtn fmt" id="strikeBtn" title="Strikethrough"><s>S</s></button>
+  <input type="color" id="textColor" value="#16324a" title="Text / shape colour">
+  <button class="tbtn fmt" id="alignBtn" title="Alignment">☰</button>
+  <div class="sep"></div>
+  <button class="tbtn" id="findBtn">🔎 Find &amp; replace</button>
+  <div class="sep"></div>
+  <button class="tbtn" id="addPageBtn">＋ Page</button>
+  <button class="tbtn" id="dupPageBtn">⧉ Duplicate</button>
+  <button class="tbtn" id="rotatePageBtn">⟳ Rotate</button>
+  <button class="tbtn" id="delPageBtn">🗑 Page</button>
+  <div class="sep"></div>
+  <button class="tbtn" id="zoomOut">−</button>
+  <span id="zoomLabel" style="font-size:12.5px;font-weight:700;min-width:44px;text-align:center">100%</span>
+  <button class="tbtn" id="zoomIn">+</button>
+  <button class="tbtn" id="zoomFit">Fit</button>
+  <button class="tbtn" id="fullBtn">⛶</button>
+</div>
 
-        <div id="studioControls" class="flex items-center gap-1.5 bg-slate-100 border border-slate-200 p-1 rounded-lg hidden">
-            <button onclick="switchMode('edit')" id="btnEditMode" class="studio-tool-btn active">
-                <i class="fa-solid fa-i-cursor text-xs"></i>
-                <span>Edit Text</span>
-            </button>
-            <button onclick="switchMode('insert')" id="btnInsertMode" class="studio-tool-btn">
-                <i class="fa-solid fa-plus text-xs"></i>
-                <span>Add Sentence</span>
-            </button>
-
-            <label for="imageUploadInput" class="studio-tool-btn cursor-pointer hover:text-sky-600">
-                <i class="fa-regular fa-image text-xs"></i>
-                <span>Add Photo</span>
-            </label>
-            <input type="file" id="imageUploadInput" accept="image/*" class="hidden" onchange="handleImageUpload(this)">
-
-            <button onclick="requestAddNewPage()" class="studio-tool-btn hover:text-emerald-600">
-                <i class="fa-solid fa-file-circle-plus text-xs"></i>
-                <span>New Page</span>
-            </button>
-
-            <div class="dock-separator"></div>
-
-            <button onclick="toggleFormat('bold')" id="btnBold" class="w-7 h-7 flex items-center justify-center rounded text-xs font-bold hover:bg-slate-200 text-slate-700">B</button>
-            <button onclick="toggleFormat('italic')" id="btnItalic" class="w-7 h-7 flex items-center justify-center rounded text-xs italic hover:bg-slate-200 text-slate-700">I</button>
-
-            <div class="flex items-center bg-white border border-slate-300 rounded px-1 py-0.5">
-                <button onclick="changeFontSize(-1)" class="w-5 h-5 text-slate-600 hover:text-slate-900 flex items-center justify-center text-xs font-bold">-</button>
-                <span id="fontSizeDisplay" class="w-6 text-center text-xs font-semibold text-slate-800">10</span>
-                <button onclick="changeFontSize(1)" class="w-5 h-5 text-slate-600 hover:text-slate-900 flex items-center justify-center text-xs font-bold">+</button>
-            </div>
-
-            <div class="flex items-center gap-1 bg-white border border-slate-300 rounded px-2 py-0.5">
-                <span class="text-[10px] text-slate-500">Color</span>
-                <input type="color" id="textColorPicker" value="#000000" onchange="handleColorChange(this.value)" class="w-4 h-4 rounded cursor-pointer bg-transparent border-0">
-            </div>
-
-            <div class="dock-separator"></div>
-
-            <div class="flex items-center gap-1 bg-white border border-slate-300 rounded p-0.5">
-                <button onclick="stepZoom(-0.15)" class="w-5 h-5 text-slate-600 hover:text-slate-900 flex items-center justify-center text-xs"><i class="fa-solid fa-minus"></i></button>
-                <span id="zoomPercentDisplay" class="text-[11px] font-semibold text-slate-700 px-1">100%</span>
-                <button onclick="stepZoom(0.15)" class="w-5 h-5 text-slate-600 hover:text-slate-900 flex items-center justify-center text-xs"><i class="fa-solid fa-plus"></i></button>
-                <button onclick="setExplicitZoom(1.0)" class="px-1 text-[10px] text-sky-600 hover:text-sky-700 font-bold">1:1</button>
-            </div>
-        </div>
-
-        <div class="flex items-center gap-4">
-            <a href="/#blogSection" class="text-xs font-semibold text-slate-600 hover:text-sky-600 transition">Blog</a>
-            <button onclick="downloadFinalPdf()" id="exportPdfBtn" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-2 shadow-xs">
-                <i class="fa-solid fa-download"></i> Save & Download
-            </button>
-        </div>
-    </header>
-
-    <!-- Upload Screen -->
-    <section id="uploadSection" class="flex-1 flex flex-col items-center justify-center px-4 bg-slate-50">
-        <div class="bg-white border border-slate-200 p-10 rounded-3xl flex flex-col items-center max-w-md w-full text-center shadow-sm">
-            <div class="w-14 h-14 bg-sky-50 text-sky-600 rounded-2xl flex items-center justify-center text-2xl mb-4 border border-sky-100">
-                <i class="fa-solid fa-file-arrow-up"></i>
-            </div>
-            <h1 class="text-base font-bold text-slate-900 mb-1">Online PDF Editor Studio</h1>
-            <p class="text-slate-500 text-xs mb-6">Import any PDF document or resume to edit text directly on the page layout.</p>
-            
-            <input type="file" id="primaryFileInput" accept=".pdf,.docx,.xlsx,.pptx,.jpg,.jpeg,.png" class="hidden" onchange="processFileUpload(this)">
-            <label for="primaryFileInput" class="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs px-6 py-3 rounded-xl cursor-pointer transition-all shadow-sm inline-block">
-                Choose Document File
-            </label>
-        </div>
-    </section>
-
-    <!-- Processing Modal -->
-    <div id="processingModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center z-50 hidden">
-        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-xl flex items-center gap-3">
-            <div class="w-5 h-5 border-2 border-sky-600 border-t-transparent rounded-full animate-spin"></div>
-            <span class="text-xs font-semibold text-slate-700" id="processingStatusText">Processing...</span>
-        </div>
+<section class="upload-wrap" id="uploadWrap">
+  <div class="upload-card">
+    <div class="logo-badge" style="width:60px;height:60px;font-size:16px;margin:0 auto">PDF</div>
+    <h1>LikePDF Studio Editor</h1>
+    <p>Open a document and edit it right on the page — click any text to change it, add text boxes, images, your signature, highlights, shapes and tables.</p>
+    <div class="drop" id="dropZone">
+      <div class="big">📄</div>
+      <b>Drop your file here or click to choose</b>
+      <p style="margin:6px 0 0;font-size:12.5px">PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx) or image • Max 35 MB<br>Files are auto-deleted within 60 minutes.</p>
     </div>
-
-    <!-- Workspace -->
-    <main id="editorViewportArea" class="studio-viewport hidden">
-        <div class="zoom-stage-wrapper" id="zoomStage"></div>
-    </main>
-
-    <script>
-        let currentSessionId = null;
-        let activeZoom = 1.0;
-        let currentMode = 'edit'; 
-
-        let currentFontSize = 10;
-        let currentTextColor = '#000000';
-        let isBold = false;
-        let isItalic = false;
-
-        let modifiedEdits = {}; 
-        let newCustomTexts = {}; 
-        let insertedImages = []; 
-
-        function toggleFormat(type) {
-            if (type === 'bold') {
-                isBold = !isBold;
-                document.getElementById('btnBold').classList.toggle('bg-sky-100', isBold);
-                document.getElementById('btnBold').classList.toggle('text-sky-700', isBold);
-            } else if (type === 'italic') {
-                isItalic = !isItalic;
-                document.getElementById('btnItalic').classList.toggle('bg-sky-100', isItalic);
-                document.getElementById('btnItalic').classList.toggle('text-sky-700', isItalic);
-            }
-        }
-
-        function applyZoomTransform() {
-            const stage = document.getElementById('zoomStage');
-            stage.style.transform = `scale(${activeZoom})`;
-            document.getElementById('zoomPercentDisplay').textContent = `${Math.round(activeZoom * 100)}%`;
-        }
-
-        function setExplicitZoom(val) {
-            activeZoom = Math.min(Math.max(val, 0.4), 2.5);
-            applyZoomTransform();
-        }
-
-        function stepZoom(delta) {
-            activeZoom = Math.min(Math.max(activeZoom + delta, 0.4), 2.5);
-            applyZoomTransform();
-        }
-
-        function changeFontSize(delta) {
-            currentFontSize = Math.max(currentFontSize + delta, 6);
-            document.getElementById('fontSizeDisplay').textContent = currentFontSize;
-        }
-
-        function handleColorChange(colorHex) {
-            currentTextColor = colorHex;
-        }
-
-        function switchMode(mode) {
-            currentMode = mode;
-            document.getElementById('btnEditMode').classList.toggle('active', mode === 'edit');
-            document.getElementById('btnInsertMode').classList.toggle('active', mode === 'insert');
-        }
-
-        function processFileUpload(input) {
-            if (!input.files || !input.files[0]) return;
-            const file = input.files[0];
-            input.value = '';
-
-            document.getElementById('documentTitle').value = file.name.replace(/\.[^/.]+$/, "");
-            document.getElementById('uploadSection').classList.add('hidden');
-            showLoader("Converting document and rendering canvas...");
-
-            const formData = new FormData();
-            formData.append('file', file);
-
-            fetch('/api/pdf/prepare-edit', {
-                method: 'POST',
-                body: formData
-            })
-            .then(async res => {
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok) throw new Error(data.error || "Failed to process document");
-                return data;
-            })
-            .then(data => {
-                hideLoader();
-                currentSessionId = data.session_id;
-                renderDocumentCanvas(data.pages);
-                document.getElementById('studioControls').classList.remove('hidden');
-                document.getElementById('editorViewportArea').classList.remove('hidden');
-            })
-            .catch(err => {
-                hideLoader();
-                document.getElementById('uploadSection').classList.remove('hidden');
-                alert("Import Error: " + err.message);
-            });
-        }
-
-        function renderDocumentCanvas(pages) {
-            const stage = document.getElementById('zoomStage');
-            stage.innerHTML = '';
-            pages.forEach(page => appendPageToStage(page));
-        }
-
-        function appendPageToStage(page) {
-            const stage = document.getElementById('zoomStage');
-            const sheet = document.createElement('div');
-            sheet.className = 'studio-canvas-sheet';
-            sheet.id = `page_sheet_${page.page_number}`;
-            sheet.style.width = page.width + 'px';
-            sheet.style.height = page.height + 'px';
-
-            const img = document.createElement('img');
-            img.className = 'sheet-bg-image';
-            img.src = 'data:image/png;base64,' + page.image_base64;
-            sheet.appendChild(img);
-
-            const overlay = document.createElement('div');
-            overlay.className = 'sheet-interactive-layer';
-
-            (page.text_blocks || []).forEach(block => {
-                const [x0, y0, x1, y1] = block.bbox;
-                const width = Math.max(x1 - x0, 10);
-                const height = Math.max(y1 - y0, 8);
-
-                const hitBox = document.createElement('div');
-                hitBox.className = 'text-target-box';
-                hitBox.style.left = x0 + 'px';
-                hitBox.style.top = y0 + 'px';
-                hitBox.style.width = width + 'px';
-                hitBox.style.height = height + 'px';
-
-                hitBox.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    openInlineEditor(overlay, hitBox, block, page.page_number, x0, y0, width, height);
-                });
-
-                overlay.appendChild(hitBox);
-            });
-
-            overlay.addEventListener('click', function(e) {
-                if (e.target !== overlay) return;
-                if (currentMode === 'insert') {
-                    const rect = overlay.getBoundingClientRect();
-                    const clickX = (e.clientX - rect.left) / activeZoom;
-                    const clickY = (e.clientY - rect.top) / activeZoom;
-                    insertFreeText(overlay, page.page_number, clickX, clickY, page.text_blocks);
-                }
-            });
-
-            sheet.appendChild(overlay);
-            stage.appendChild(sheet);
-        }
-
-        function requestAddNewPage() {
-            if (!currentSessionId) return;
-            showLoader("Adding new page...");
-
-            fetch('/api/pdf/add-page', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ session_id: currentSessionId })
-            })
-            .then(res => res.json())
-            .then(data => {
-                hideLoader();
-                if (data.success && data.page) {
-                    appendPageToStage(data.page);
-                } else {
-                    alert(data.error || "Failed to add page");
-                }
-            })
-            .catch(err => {
-                hideLoader();
-                alert("Error adding page: " + err.message);
-            });
-        }
-
-        function openInlineEditor(overlay, hitBox, block, pageNumber, x0, y0, width, height) {
-            hitBox.style.display = 'none';
-
-            const input = document.createElement('input');
-            input.type = 'text';
-            input.className = 'studio-live-input';
-            input.value = block.text;
-            
-            input.style.left = x0 + 'px';
-            input.style.top = y0 + 'px';
-            input.style.width = Math.max(width, 35) + 'px';
-            input.style.height = height + 'px';
-            input.style.fontSize = block.font_size + 'px';
-            input.style.color = currentTextColor;
-            if (isBold) input.style.fontWeight = 'bold';
-            if (isItalic) input.style.fontStyle = 'italic';
-
-            overlay.appendChild(input);
-            input.focus();
-            input.select();
-
-            input.addEventListener('input', function() {
-                this.style.width = Math.max(this.scrollWidth + 4, width) + 'px';
-            });
-
-            input.addEventListener('blur', function() {
-                const updatedVal = this.value;
-                input.remove();
-
-                if (updatedVal !== block.text && updatedVal.trim() !== '') {
-                    const adjustedWidth = Math.max(input.offsetWidth, width);
-                    modifiedEdits[block.block_id] = {
-                        page_number: pageNumber,
-                        bbox: [x0, y0, x0 + adjustedWidth, y0 + height],
-                        font_size: block.font_size,
-                        color: currentTextColor,
-                        new_text: updatedVal
-                    };
-                    renderModifiedPatch(overlay, hitBox, block, pageNumber, x0, y0, adjustedWidth, height, updatedVal);
-                } else {
-                    hitBox.style.display = 'block';
-                    delete modifiedEdits[block.block_id];
-                }
-            });
-
-            input.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter') this.blur();
-            });
-        }
-
-        function renderModifiedPatch(overlay, hitBox, block, pageNumber, x0, y0, width, height, newText) {
-            const patch = document.createElement('div');
-            patch.className = 'studio-text-patch';
-            patch.textContent = newText;
-            patch.style.left = x0 + 'px';
-            patch.style.top = y0 + 'px';
-            patch.style.width = width + 'px';
-            patch.style.height = height + 'px';
-            patch.style.fontSize = block.font_size + 'px';
-            patch.style.color = currentTextColor;
-            if (isBold) patch.style.fontWeight = 'bold';
-            if (isItalic) patch.style.fontStyle = 'italic';
-
-            const delBtn = document.createElement('div');
-            delBtn.className = 'delete-cross';
-            delBtn.innerHTML = '�';
-            delBtn.title = "Revert to original text";
-            delBtn.onclick = function(e) {
-                e.stopPropagation();
-                patch.remove();
-                hitBox.style.display = 'block';
-                delete modifiedEdits[block.block_id];
-            };
-            patch.appendChild(delBtn);
-
-            patch.addEventListener('click', function(e) {
-                e.stopPropagation();
-                patch.remove();
-                openInlineEditor(overlay, hitBox, block, pageNumber, x0, y0, width, height);
-            });
-
-            overlay.appendChild(patch);
-        }
-
-        function insertFreeText(overlay, pageNumber, x, y, textBlocks, existingId = null, existingText = "") {
-            let matchedFontSize = currentFontSize;
-            let targetY = y;
-
-            if (textBlocks && textBlocks.length > 0) {
-                let closest = null;
-                let minDist = 999999;
-                textBlocks.forEach(b => {
-                    const bx = b.bbox[0];
-                    const by = b.bbox[1];
-                    const dist = Math.hypot(bx - x, by - y);
-                    if (dist < minDist) {
-                        minDist = dist;
-                        closest = b;
-                    }
-                });
-
-                if (closest && minDist < 45) {
-                    matchedFontSize = Math.round(closest.font_size);
-                    targetY = closest.bbox[1];
-                }
-            }
-
-            const boxId = existingId || `custom_${Date.now()}`;
-            const inputHeight = matchedFontSize * 1.05;
-
-            const input = document.createElement('input');
-            input.type = 'text';
-            input.className = 'studio-live-input';
-            input.value = existingText;
-            input.placeholder = 'Type...';
-            input.style.left = x + 'px';
-            input.style.top = targetY + 'px';
-            input.style.height = inputHeight + 'px';
-            input.style.fontSize = matchedFontSize + 'px';
-            input.style.color = currentTextColor;
-            input.style.minWidth = '50px';
-
-            overlay.appendChild(input);
-            input.focus();
-
-            input.addEventListener('input', function() {
-                this.style.width = Math.max(this.scrollWidth + 4, 50) + 'px';
-            });
-
-            input.addEventListener('blur', function() {
-                const val = this.value.trim();
-                input.remove();
-
-                if (!val) {
-                    delete newCustomTexts[boxId];
-                    return;
-                }
-
-                newCustomTexts[boxId] = {
-                    id: boxId,
-                    page_number: pageNumber,
-                    x: x,
-                    y: targetY,
-                    text: val,
-                    font_size: matchedFontSize,
-                    color: currentTextColor
-                };
-
-                renderCustomTextPatch(overlay, pageNumber, x, targetY, matchedFontSize, inputHeight, val, boxId, textBlocks);
-            });
-
-            input.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter') this.blur();
-            });
-        }
-
-        function renderCustomTextPatch(overlay, pageNumber, x, y, fontSize, height, text, boxId, textBlocks) {
-            const patch = document.createElement('div');
-            patch.className = 'studio-text-patch';
-            patch.textContent = text;
-            patch.style.left = x + 'px';
-            patch.style.top = y + 'px';
-            patch.style.height = height + 'px';
-            patch.style.fontSize = fontSize + 'px';
-            patch.style.color = currentTextColor;
-
-            const delBtn = document.createElement('div');
-            delBtn.className = 'delete-cross';
-            delBtn.innerHTML = '�';
-            delBtn.title = "Delete";
-            delBtn.onclick = function(e) {
-                e.stopPropagation();
-                patch.remove();
-                delete newCustomTexts[boxId];
-            };
-            patch.appendChild(delBtn);
-
-            patch.addEventListener('click', function(e) {
-                e.stopPropagation();
-                patch.remove();
-                insertFreeText(overlay, pageNumber, x, y, textBlocks, boxId, text);
-            });
-
-            overlay.appendChild(patch);
-        }
-
-        function handleImageUpload(input) {
-            if (!input.files || !input.files[0]) return;
-            const file = input.files[0];
-            const reader = new FileReader();
-
-            reader.onload = function(e) {
-                const b64 = e.target.result;
-                const activeOverlay = document.querySelector('.sheet-interactive-layer');
-                if (!activeOverlay) {
-                    alert("Please upload a document first.");
-                    return;
-                }
-
-                const wrapper = document.createElement('div');
-                wrapper.className = 'media-item-box';
-                wrapper.style.left = '50px';
-                wrapper.style.top = '50px';
-                wrapper.style.width = '120px';
-                wrapper.style.height = '120px';
-
-                const img = document.createElement('img');
-                img.src = b64;
-                wrapper.appendChild(img);
-
-                const delBtn = document.createElement('div');
-                delBtn.className = 'delete-cross';
-                delBtn.innerHTML = '�';
-                delBtn.onclick = function(ev) {
-                    ev.stopPropagation();
-                    wrapper.remove();
-                    insertedImages = insertedImages.filter(i => i.element !== wrapper);
-                };
-                wrapper.appendChild(delBtn);
-
-                enableElementDrag(wrapper);
-                activeOverlay.appendChild(wrapper);
-
-                insertedImages.push({
-                    page_number: 0,
-                    element: wrapper,
-                    image_base64: b64
-                });
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function enableElementDrag(el) {
-            let p1 = 0, p2 = 0, p3 = 0, p4 = 0;
-            el.onmousedown = function(e) {
-                if (e.target.classList.contains('delete-cross')) return;
-                e.preventDefault();
-                p3 = e.clientX;
-                p4 = e.clientY;
-                document.onmouseup = function() {
-                    document.onmouseup = null;
-                    document.onmousemove = null;
-                };
-                document.onmousemove = function(ev) {
-                    ev.preventDefault();
-                    p1 = p3 - ev.clientX;
-                    p2 = p4 - ev.clientY;
-                    p3 = ev.clientX;
-                    p4 = ev.clientY;
-                    el.style.top = (el.offsetTop - p2 / activeZoom) + "px";
-                    el.style.left = (el.offsetLeft - p1 / activeZoom) + "px";
-                };
-            };
-        }
-
-        function downloadFinalPdf() {
-            const editsList = Object.values(modifiedEdits);
-            const customList = Object.values(newCustomTexts);
-            const mediaList = insertedImages.map(m => {
-                const el = m.element;
-                const x0 = parseFloat(el.style.left);
-                const y0 = parseFloat(el.style.top);
-                return {
-                    page_number: m.page_number,
-                    bbox: [x0, y0, x0 + el.offsetWidth, y0 + el.offsetHeight],
-                    image_base64: m.image_base64
-                };
-            });
-
-            if (editsList.length === 0 && customList.length === 0 && mediaList.length === 0) {
-                alert("No changes made. Please edit or add text before downloading.");
-                return;
-            }
-
-            showLoader("Applying changes and generating PDF...");
-
-            fetch('/api/pdf/apply-edit', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    session_id: currentSessionId,
-                    edits: editsList,
-                    new_texts: customList,
-                    images: mediaList
-                })
-            })
-            .then(async res => {
-                if (!res.ok) {
-                    const errData = await res.json().catch(() => ({}));
-                    throw new Error(errData.error || "Failed to generate PDF");
-                }
-                return res.blob();
-            })
-            .then(blob => {
-                hideLoader();
-                const title = document.getElementById('documentTitle').value || 'edited_document';
-                const url = window.URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `${title}.pdf`;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                window.URL.revokeObjectURL(url);
-            })
-            .catch(err => {
-                hideLoader();
-                alert("Export Failed: " + err.message);
-            });
-        }
-
-        function showLoader(msg) {
-            document.getElementById('processingStatusText').textContent = msg;
-            document.getElementById('processingModal').classList.remove('hidden');
-        }
-
-        function hideLoader() {
-            document.getElementById('processingModal').classList.add('hidden');
-        }
-    </script>
-<footer style="text-align:center;padding:24px 16px;font-size:13px;color:#64748b;border-top:1px solid #e2e8f0;background:#fff">
-<a href="/">All tools</a> · <a href="/about">About</a> · <a href="/faq">FAQ</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-of-service">Terms of Service</a> · <a href="/contact">Contact</a>
-<p style="margin-top:8px">&copy; 2026 LikePDF.in — Free PDF &amp; image tools. Files are processed on our server and auto-deleted within 60 minutes.</p></footer></body>
+    <input type="file" id="fileInput" accept=".pdf,.docx,.xlsx,.pptx,.jpg,.jpeg,.png,.webp" hidden>
+    <button class="tbtn" id="blankBtn" style="font-size:13.5px;padding:10px 20px">＋ Start with a blank page</button>
+    <div class="feats"><span>✏️ Edit text in place</span><span>✍ Signature</span><span>🖍 Highlight &amp; draw</span><span>▦ Tables</span><span>🔎 Find &amp; replace</span><span>📄 Page manager</span><span>↩ Undo / redo</span></div>
+  </div>
+</section>
+
+<div class="workspace" id="workspace" style="display:none">
+  <aside class="thumbs" id="thumbs"></aside>
+  <main class="viewport" id="viewport"><div class="stage" id="stage"></div></main>
+</div>
+<footer class="statusbar" id="statusbar" style="display:none">
+  <span id="pageInfo">Page 1 of 1</span><span id="wordInfo"></span><span id="modeInfo">Click any text on the page to edit it.</span>
+  <span style="flex:1"></span><a href="/" style="color:#ffd166;font-weight:700">All LikePDF tools</a>
+</footer>
+
+<div class="modal-bg" id="sigModal"><div class="modal">
+  <h2>✍ Draw your signature</h2>
+  <canvas id="sigCanvas" width="800" height="340"></canvas>
+  <div class="row"><button class="tbtn" id="sigClear">Clear</button><button class="tbtn" data-close>Cancel</button>
+  <button class="download-btn" id="sigInsert">Insert signature</button></div>
+</div></div>
+
+<div class="modal-bg" id="findModal"><div class="modal">
+  <h2>🔎 Find &amp; replace</h2>
+  <label>Find</label><input type="text" id="findText" placeholder="Word or phrase in the document">
+  <label>Replace with</label><input type="text" id="replaceText" placeholder="New text">
+  <p id="findResult" style="font-size:13px;color:#5b7186"></p>
+  <div class="row"><button class="tbtn" data-close>Close</button>
+  <button class="download-btn" id="replaceAllBtn">Replace all</button></div>
+</div></div>
+
+<div class="modal-bg" id="tableModal"><div class="modal">
+  <h2>▦ Insert table</h2>
+  <label>Rows</label><input type="number" id="tableRows" value="3" min="1" max="20">
+  <label>Columns</label><input type="number" id="tableCols" value="3" min="1" max="8">
+  <div class="row"><button class="tbtn" data-close>Cancel</button>
+  <button class="download-btn" id="tableInsert">Insert table</button></div>
+</div></div>
+
+<div class="modal-bg" id="passModal"><div class="modal">
+  <h2>🔒 This PDF is password-protected</h2>
+  <label>Enter its password to open it in the editor</label>
+  <input type="password" id="pdfPassword" autocomplete="off">
+  <div class="row"><button class="tbtn" data-close>Cancel</button>
+  <button class="download-btn" id="passOpen">Open document</button></div>
+</div></div>
+
+<div class="loader" id="loader"><div><span class="spin"></span><span id="loaderText">Opening your document…</span></div></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let sessionId=null,pages=[],edits={},items=[],mode='edit',zoom=1,currentPage=0;
+let selected=null,undoStack=[],redoStack=[],pendingFile=null;
+const fmt={font_family:'sans',font_size:14,bold:false,italic:false,underline:false,strike:false,color:'#16324a',align:'left'};
+const aligns=['left','center','right'];let alignIdx=0;
+const uid=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+function loader(msg){$('loaderText').textContent=msg||'Working…';$('loader').classList.add('open');}
+function hideLoader(){$('loader').classList.remove('open');}
+function toast(msg){$('saveState').textContent=msg;setTimeout(()=>{if($('saveState').textContent===msg)$('saveState').textContent='';},4200);}
+
+/* ---------- history ---------- */
+function snapshot(){return JSON.stringify({pages:pages.map(p=>({source_index:p.source_index,blank:!!p.blank,width:p.width,height:p.height,rotation:p.rotation||0})),edits,items});}
+function pushHistory(){undoStack.push(snapshot());if(undoStack.length>60)undoStack.shift();redoStack=[];updateUndo();}
+function restore(snap){
+  const s=JSON.parse(snap);
+  const bySource={};pages.forEach(p=>{if(!p.blank)bySource[p.source_index]=p;});
+  pages=s.pages.map(p=>p.blank?blankPage(p.width,p.height):Object.assign({},bySource[p.source_index],{rotation:p.rotation}));
+  edits=s.edits;items=s.items;selected=null;renderAll();
+}
+function updateUndo(){$('undoBtn').disabled=!undoStack.length;$('redoBtn').disabled=!redoStack.length;}
+$('undoBtn').onclick=()=>{if(!undoStack.length)return;redoStack.push(snapshot());restore(undoStack.pop());updateUndo();};
+$('redoBtn').onclick=()=>{if(!redoStack.length)return;undoStack.push(snapshot());restore(redoStack.pop());updateUndo();};
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undoBtn').click();}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();$('redoBtn').click();}
+  if((e.key==='Delete'||e.key==='Backspace')&&selected&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+    e.preventDefault();deleteSelected();
+  }
+});
+
+/* ---------- open document ---------- */
+const drop=$('dropZone'),fileInput=$('fileInput');
+drop.onclick=()=>fileInput.click();
+$('openBtn').onclick=()=>fileInput.click();
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag');}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)openFile(f);});
+fileInput.onchange=()=>{if(fileInput.files[0])openFile(fileInput.files[0]);fileInput.value='';};
+$('blankBtn').onclick=()=>{
+  sessionId=null;pages=[blankPage(595,842)];edits={};items=[];undoStack=[];redoStack=[];
+  $('docTitle').value='My Document';showEditor();renderAll();fitZoom();
+  toast('Blank page ready — add text, shapes or a table. Download creates a new PDF.');
+};
+function blankPage(w,h){return{blank:true,source_index:null,width:w||595,height:h||842,rotation:0,image_base64:'',text_blocks:[]};}
+async function openFile(file,password){
+  if(file.size>35*1024*1024){alert('This file is larger than 35 MB. Please choose a smaller file.');return;}
+  pendingFile=file;loader('Opening "'+file.name+'" …');
+  const fd=new FormData();fd.append('file',file);if(password)fd.append('password',password);
+  try{
+    const res=await fetch('/api/pdf/prepare-edit',{method:'POST',body:fd});
+    const data=await res.json().catch(()=>({}));
+    if(res.status===401&&data.needs_password){hideLoader();$('passModal').classList.add('open');$('pdfPassword').focus();return;}
+    if(!res.ok)throw new Error(data.error||'Could not open this file.');
+    sessionId=data.session_id;pages=data.pages;edits={};items=[];undoStack=[];redoStack=[];selected=null;
+    $('docTitle').value=(data.filename||file.name).replace(/\.[^.]+$/,'');
+    showEditor();renderAll();fitZoom();updateUndo();
+    toast('Opened '+pages.length+' page(s). Click any text to edit it.');
+  }catch(err){alert(err.message);}
+  hideLoader();
+}
+$('passOpen').onclick=()=>{$('passModal').classList.remove('open');if(pendingFile)openFile(pendingFile,$('pdfPassword').value);};
+function showEditor(){
+  $('uploadWrap').style.display='none';$('workspace').style.display='flex';
+  $('toolbar').style.display='flex';$('statusbar').style.display='flex';
+}
+/* file carried from homepage */
+document.addEventListener('DOMContentLoaded',()=>{
+  if(window.lpLoadPendingFile)window.lpLoadPendingFile().then(rec=>{
+    if(rec&&Date.now()-rec.at<30*60*1000)
+      openFile(new File([rec.blob],rec.name,{type:rec.type}));
+  });
+});
+
+/* ---------- rendering ---------- */
+function renderAll(){
+  const stage=$('stage');stage.innerHTML='';
+  pages.forEach((page,pi)=>stage.appendChild(renderPage(page,pi)));
+  renderThumbs();updateStatus();applyZoom();
+}
+function renderPage(page,pi){
+  const sheet=document.createElement('div');sheet.className='sheet';sheet.dataset.page=pi;
+  sheet.style.width=page.width+'px';sheet.style.height=page.height+'px';
+  if(page.rotation)sheet.style.transform='rotate('+page.rotation+'deg)';
+  if(page.image_base64){
+    const img=document.createElement('img');img.className='bg';
+    img.src='data:image/jpeg;base64,'+page.image_base64;sheet.appendChild(img);
+  }
+  const layer=document.createElement('div');layer.className='layer';layer.dataset.page=pi;
+  (page.text_blocks||[]).forEach(block=>{
+    const hit=document.createElement('div');hit.className='hit';
+    const[x0,y0,x1,y1]=block.bbox;
+    hit.style.left=x0+'px';hit.style.top=y0+'px';
+    hit.style.width=Math.max(x1-x0,8)+'px';hit.style.height=Math.max(y1-y0,8)+'px';
+    hit.title='Click to edit: '+block.text;
+    const key=pi+':'+block.block_id;
+    if(edits[key]){
+      hit.classList.add('edited');
+      hit.appendChild(textEl(edits[key]));
+    }
+    hit.onclick=e=>{e.stopPropagation();if(mode==='edit')editExisting(layer,pi,block,hit);};
+    layer.appendChild(hit);
+  });
+  items.filter(it=>it.page_number===pi).forEach(it=>layer.appendChild(renderItem(it,pi)));
+  layer.addEventListener('pointerdown',e=>layerPointerDown(e,layer,pi));
+  sheet.appendChild(layer);
+  return sheet;
+}
+function textEl(t){
+  const d=document.createElement('div');d.className='obj-text';
+  d.textContent=t.new_text!==undefined?t.new_text:t.text;
+  d.style.fontSize=(t.font_size||14)+'px';d.style.color=t.color||'#16324a';
+  d.style.fontFamily=t.font_family==='serif'?'Georgia,serif':t.font_family==='mono'?'Courier New,monospace':'Arial,sans-serif';
+  d.style.fontWeight=t.bold?'700':'400';d.style.fontStyle=t.italic?'italic':'normal';
+  d.style.textDecoration=[t.underline?'underline':'',t.strike?'line-through':''].join(' ').trim()||'none';
+  d.style.textAlign=t.align||'left';
+  if(t.bg)d.style.background=t.bg;
+  return d;
+}
+function renderItem(it,pi){
+  const el=document.createElement('div');el.className='obj'+(selected===it.id?' selected':'');
+  el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.width=it.w+'px';el.style.height=it.h+'px';
+  el.dataset.id=it.id;
+  if(it.type==='text')el.appendChild(textEl(it));
+  else if(it.type==='image'){const img=document.createElement('img');img.src=it.image_base64;el.appendChild(img);}
+  else if(it.type==='highlight'){el.style.background=it.color||'#ffd166';el.style.opacity='.45';}
+  else if(it.type==='whiteout'){el.style.background='#fff';}
+  else if(it.type==='rect'){el.style.border='2px solid '+(it.color||'#0b3b5e');if(it.fill)el.style.background=it.fill;}
+  else if(it.type==='ellipse'){el.style.border='2px solid '+(it.color||'#0b3b5e');el.style.borderRadius='50%';}
+  else if(it.type==='line'||it.type==='draw'){
+    const c=document.createElement('canvas');c.width=Math.max(it.w,2);c.height=Math.max(it.h,2);
+    c.style.width='100%';c.style.height='100%';
+    const ctx=c.getContext('2d');ctx.strokeStyle=it.color||'#0b3b5e';ctx.lineWidth=it.stroke_width||2;ctx.lineCap='round';
+    ctx.beginPath();
+    if(it.type==='line'){ctx.moveTo(0,0);ctx.lineTo(it.w,it.h);}
+    else (it.points||[]).forEach((p,i)=>i?ctx.lineTo(p[0]-it.x,p[1]-it.y):ctx.moveTo(p[0]-it.x,p[1]-it.y));
+    ctx.stroke();el.appendChild(c);
+  }
+  const del=document.createElement('span');del.className='del';del.textContent='×';del.title='Delete';
+  del.onpointerdown=e=>{e.stopPropagation();pushHistory();items=items.filter(x=>x.id!==it.id);selected=null;renderAll();};
+  const handle=document.createElement('span');handle.className='handle';
+  el.appendChild(del);el.appendChild(handle);
+  el.addEventListener('pointerdown',e=>{
+    if(e.target===del)return;
+    e.stopPropagation();selectItem(it);
+    if(e.target===handle)startDrag(e,it,'resize');else startDrag(e,it,'move');
+  });
+  el.addEventListener('dblclick',e=>{
+    e.stopPropagation();
+    if(it.type==='text')editItemText(el,it,pi);
+  });
+  return el;
+}
+function renderThumbs(){
+  const box=$('thumbs');box.innerHTML='';
+  pages.forEach((page,pi)=>{
+    const t=document.createElement('div');t.className='thumb'+(pi===currentPage?' current':'');
+    t.innerHTML=(page.image_base64?'<img src="data:image/jpeg;base64,'+page.image_base64+'">':'<div style="height:130px;background:#fff;border:2px solid #c9dcea;border-radius:5px"></div>')+'Page '+(pi+1);
+    t.onclick=()=>{currentPage=pi;document.querySelectorAll('.sheet')[pi].scrollIntoView({behavior:'smooth',block:'start'});renderThumbs();updateStatus();};
+    box.appendChild(t);
+  });
+}
+function updateStatus(){
+  $('pageInfo').textContent='Page '+(currentPage+1)+' of '+pages.length;
+  let words=0;pages.forEach(p=>(p.text_blocks||[]).forEach(b=>words+=b.text.split(/\s+/).filter(Boolean).length));
+  items.filter(i=>i.type==='text').forEach(i=>words+=(i.text||'').split(/\s+/).filter(Boolean).length);
+  $('wordInfo').textContent=words?words+' words':'';
+}
+$('viewport').addEventListener('scroll',()=>{
+  const sheets=[...document.querySelectorAll('.sheet')];let best=0,bd=1e18;
+  sheets.forEach((s,i)=>{const d=Math.abs(s.getBoundingClientRect().top-140);if(d<bd){bd=d;best=i;}});
+  if(best!==currentPage){currentPage=best;renderThumbs();updateStatus();}
+});
+
+/* ---------- zoom ---------- */
+function applyZoom(){$('stage').style.transform='scale('+zoom+')';$('zoomLabel').textContent=Math.round(zoom*100)+'%';}
+function fitZoom(){
+  if(!pages.length)return;
+  const avail=$('viewport').clientWidth-36;
+  zoom=Math.max(.25,Math.min(1.4,avail/Math.max(...pages.map(p=>p.width))));
+  applyZoom();
+}
+$('zoomIn').onclick=()=>{zoom=Math.min(2.5,zoom+.15);applyZoom();};
+$('zoomOut').onclick=()=>{zoom=Math.max(.25,zoom-.15);applyZoom();};
+$('zoomFit').onclick=fitZoom;
+$('fullBtn').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$('thumbsBtn').onclick=()=>$('thumbs').classList.toggle('open');
+
+/* ---------- modes & formatting ---------- */
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{
+  mode=b.dataset.mode;
+  document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===b));
+  $('modeInfo').textContent={
+    edit:'Click any text on the page to edit it. Double-click a text box to change it.',
+    text:'Click anywhere on the page to place a text box.',
+    highlight:'Drag over text to highlight it.',draw:'Drag on the page to draw.',
+    whiteout:'Drag over anything to erase (cover) it.',
+    rect:'Drag to draw a rectangle.',ellipse:'Drag to draw a circle.',line:'Drag to draw a line.'
+  }[mode];
+});
+function syncFmt(){
+  fmt.font_family=$('fontFamily').value;fmt.font_size=+$('fontSize').value||14;
+  fmt.color=$('textColor').value;
+  $('boldBtn').classList.toggle('active',fmt.bold);
+  $('italicBtn').classList.toggle('active',fmt.italic);
+  $('underBtn').classList.toggle('active',fmt.underline);
+  $('strikeBtn').classList.toggle('active',fmt.strike);
+  const it=items.find(x=>x.id===selected);
+  if(it&&it.type==='text'){Object.assign(it,clone(fmt));renderAll();}
+}
+['fontFamily','fontSize','textColor'].forEach(id=>$(id).addEventListener('change',()=>{pushHistory();syncFmt();}));
+$('sizeMinus').onclick=()=>{$('fontSize').value=Math.max(6,+$('fontSize').value-1);pushHistory();syncFmt();};
+$('sizePlus').onclick=()=>{$('fontSize').value=Math.min(96,+$('fontSize').value+1);pushHistory();syncFmt();};
+$('boldBtn').onclick=()=>{fmt.bold=!fmt.bold;pushHistory();syncFmt();};
+$('italicBtn').onclick=()=>{fmt.italic=!fmt.italic;pushHistory();syncFmt();};
+$('underBtn').onclick=()=>{fmt.underline=!fmt.underline;pushHistory();syncFmt();};
+$('strikeBtn').onclick=()=>{fmt.strike=!fmt.strike;pushHistory();syncFmt();};
+$('alignBtn').onclick=()=>{alignIdx=(alignIdx+1)%3;fmt.align=aligns[alignIdx];$('alignBtn').textContent=['☰','≡','☰'][alignIdx];pushHistory();syncFmt();toast('Alignment: '+fmt.align);};
+function selectItem(it){
+  selected=it.id;
+  if(it.type==='text'){
+    Object.assign(fmt,{font_family:it.font_family||'sans',font_size:it.font_size||14,bold:!!it.bold,
+      italic:!!it.italic,underline:!!it.underline,strike:!!it.strike,color:it.color||'#16324a',align:it.align||'left'});
+    $('fontFamily').value=fmt.font_family;$('fontSize').value=fmt.font_size;$('textColor').value=fmt.color;
+    ['boldBtn','italicBtn','underBtn','strikeBtn'].forEach((id,i)=>$(id).classList.toggle('active',[fmt.bold,fmt.italic,fmt.underline,fmt.strike][i]));
+  }
+  document.querySelectorAll('.obj').forEach(el=>el.classList.toggle('selected',el.dataset.id===it.id));
+}
+function deleteSelected(){if(!selected)return;pushHistory();items=items.filter(x=>x.id!==selected);selected=null;renderAll();}
+
+/* ---------- dragging / resizing / drawing ---------- */
+function pagePoint(e,layer){
+  const r=layer.getBoundingClientRect();
+  return{x:(e.clientX-r.left)/zoom,y:(e.clientY-r.top)/zoom};
+}
+function startDrag(e,it,kind){
+  pushHistory();
+  const sx=e.clientX,sy=e.clientY,ox=it.x,oy=it.y,ow=it.w,oh=it.h;
+  const move=ev=>{
+    const dx=(ev.clientX-sx)/zoom,dy=(ev.clientY-sy)/zoom;
+    if(kind==='move'){it.x=Math.max(0,ox+dx);it.y=Math.max(0,oy+dy);}
+    else{it.w=Math.max(18,ow+dx);it.h=Math.max(14,oh+dy);}
+    const el=document.querySelector('.obj[data-id="'+it.id+'"]');
+    if(el){el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.width=it.w+'px';el.style.height=it.h+'px';}
+  };
+  const up=()=>{document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);renderAll();};
+  document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);
+}
+function layerPointerDown(e,layer,pi){
+  if(e.target!==layer)return;
+  currentPage=pi;selected=null;
+  document.querySelectorAll('.obj').forEach(el=>el.classList.remove('selected'));
+  const start=pagePoint(e,layer);
+  if(mode==='text'){
+    pushHistory();
+    const it=Object.assign({id:uid(),type:'text',page_number:pi,x:start.x,y:start.y,w:280,h:44,text:''},clone(fmt));
+    items.push(it);renderAll();
+    const el=document.querySelector('.obj[data-id="'+it.id+'"]');
+    if(el)editItemText(el,it,pi,true);
+    return;
+  }
+  if(mode==='edit')return;
+  pushHistory();
+  const it={id:uid(),type:mode,page_number:pi,x:start.x,y:start.y,w:2,h:2,
+            color:mode==='highlight'?'#ffd166':fmt.color,stroke_width:2.2,points:[[start.x,start.y]]};
+  items.push(it);
+  const move=ev=>{
+    const p=pagePoint(ev,layer);
+    if(mode==='draw'){it.points.push([p.x,p.y]);
+      it.x=Math.min(...it.points.map(q=>q[0]));it.y=Math.min(...it.points.map(q=>q[1]));
+      it.w=Math.max(...it.points.map(q=>q[0]))-it.x;it.h=Math.max(...it.points.map(q=>q[1]))-it.y;
+    }else if(mode==='line'){it.w=p.x-start.x;it.h=p.y-start.y;}
+    else{it.x=Math.min(start.x,p.x);it.y=Math.min(start.y,p.y);
+         it.w=Math.abs(p.x-start.x);it.h=Math.abs(p.y-start.y);}
+    const old=layer.querySelector('.obj[data-id="'+it.id+'"]');
+    const fresh=renderItem(it,pi);if(old)old.replaceWith(fresh);else layer.appendChild(fresh);
+  };
+  const up=()=>{
+    document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);
+    if(mode!=='draw'&&mode!=='line'&&(it.w<6||it.h<6))items=items.filter(x=>x.id!==it.id);
+    if(mode==='line'&&(Math.abs(it.w)<6&&Math.abs(it.h)<6))items=items.filter(x=>x.id!==it.id);
+    selected=it.id;renderAll();
+  };
+  document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);
+}
+
+/* ---------- inline text editing ---------- */
+function inlineEditor(layer,x,y,w,h,value,style,onDone){
+  const ta=document.createElement('textarea');ta.className='inline';ta.value=value;
+  ta.style.left=x+'px';ta.style.top=y+'px';
+  ta.style.width=Math.max(w,120)+'px';ta.style.height=Math.max(h,30)+'px';
+  ta.style.fontSize=(style.font_size||14)+'px';ta.style.color=style.color||'#16324a';
+  ta.style.fontFamily=style.font_family==='serif'?'Georgia,serif':style.font_family==='mono'?'Courier New,monospace':'Arial,sans-serif';
+  ta.style.fontWeight=style.bold?'700':'400';ta.style.fontStyle=style.italic?'italic':'normal';
+  ta.style.textAlign=style.align||'left';
+  layer.appendChild(ta);ta.focus();ta.select();
+  let done=false;
+  const finish=save=>{
+    if(done)return;done=true;
+    const val=ta.value,width=ta.offsetWidth,height=ta.offsetHeight;ta.remove();
+    onDone(save?val:null,width,height);
+  };
+  ta.addEventListener('blur',()=>finish(true));
+  ta.addEventListener('keydown',e=>{
+    if(e.key==='Escape')finish(false);
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))finish(true);
+    e.stopPropagation();
+  });
+  ta.addEventListener('pointerdown',e=>e.stopPropagation());
+}
+function editExisting(layer,pi,block,hit){
+  const key=pi+':'+block.block_id;
+  const cur=edits[key];
+  const style=cur||{font_size:Math.round(block.font_size),font_family:block.font_family,
+    bold:block.bold,italic:block.italic,underline:false,strike:false,
+    color:block.color_hex||'#000000',align:'left'};
+  Object.assign(fmt,clone(style));
+  $('fontFamily').value=fmt.font_family;$('fontSize').value=fmt.font_size;
+  if(/^#[0-9a-f]{6}$/i.test(fmt.color))$('textColor').value=fmt.color;
+  const[x0,y0,x1,y1]=block.bbox;
+  inlineEditor(layer,x0,y0,x1-x0,y1-y0,cur?cur.new_text:block.text,style,(val,w,h)=>{
+    if(val===null)return;
+    pushHistory();
+    if(val===block.text&&!cur){renderAll();return;}
+    edits[key]={page_number:pi,bbox:block.bbox,new_text:val,width:w,
+      font_size:fmt.font_size,font_family:fmt.font_family,bold:fmt.bold,italic:fmt.italic,
+      underline:fmt.underline,strike:fmt.strike,color:fmt.color,align:fmt.align};
+    renderAll();
+    toast(val.trim()?'Text updated.':'Text deleted from the page.');
+  });
+}
+function editItemText(el,it,pi,isNew){
+  const layer=el.parentElement;
+  inlineEditor(layer,it.x,it.y,it.w,it.h,it.text,it,(val,w,h)=>{
+    if(val===null){if(isNew&&!it.text)items=items.filter(x=>x.id!==it.id);renderAll();return;}
+    if(!val.trim()){items=items.filter(x=>x.id!==it.id);selected=null;renderAll();return;}
+    it.text=val;it.w=Math.max(w,60);it.h=Math.max(h,24);
+    Object.assign(it,clone(fmt));selected=it.id;renderAll();
+  });
+}
+
+/* ---------- insert: image, signature, table, date, page number ---------- */
+$('imgInput').onchange=()=>{
+  const f=$('imgInput').files[0];$('imgInput').value='';if(!f)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      pushHistory();
+      const scale=Math.min(1,260/img.width);
+      const it={id:uid(),type:'image',page_number:currentPage,x:60,y:60,
+                w:img.width*scale,h:img.height*scale,image_base64:reader.result};
+      items.push(it);selected=it.id;renderAll();
+      toast('Image added to page '+(currentPage+1)+'. Drag to move, corner to resize.');
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(f);
+};
+const sig=$('sigCanvas'),sctx=sig.getContext('2d');
+sctx.lineWidth=4;sctx.lineCap='round';sctx.strokeStyle='#16324a';
+let signing=false;
+function sigPoint(e){const r=sig.getBoundingClientRect();
+  return[(e.clientX-r.left)*sig.width/r.width,(e.clientY-r.top)*sig.height/r.height];}
+sig.addEventListener('pointerdown',e=>{signing=true;const[x,y]=sigPoint(e);sctx.beginPath();sctx.moveTo(x,y);});
+sig.addEventListener('pointermove',e=>{if(!signing)return;const[x,y]=sigPoint(e);sctx.lineTo(x,y);sctx.stroke();});
+sig.addEventListener('pointerup',()=>signing=false);
+$('sigBtn').onclick=()=>$('sigModal').classList.add('open');
+$('sigClear').onclick=()=>sctx.clearRect(0,0,sig.width,sig.height);
+$('sigInsert').onclick=()=>{
+  pushHistory();
+  items.push({id:uid(),type:'image',page_number:currentPage,x:70,y:pages[currentPage].height-170,
+              w:230,h:98,image_base64:sig.toDataURL('image/png')});
+  $('sigModal').classList.remove('open');renderAll();
+  toast('Signature added. Drag it to the right place.');
+};
+$('tableBtn').onclick=()=>$('tableModal').classList.add('open');
+$('tableInsert').onclick=()=>{
+  const rows=Math.min(20,Math.max(1,+$('tableRows').value||3));
+  const cols=Math.min(8,Math.max(1,+$('tableCols').value||3));
+  pushHistory();
+  const x=50,y=90,cw=Math.min(130,(pages[currentPage].width-100)/cols),ch=30;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    items.push({id:uid(),type:'rect',page_number:currentPage,x:x+c*cw,y:y+r*ch,w:cw,h:ch,color:'#0b3b5e'});
+    items.push(Object.assign({id:uid(),type:'text',page_number:currentPage,
+      x:x+c*cw+5,y:y+r*ch+5,w:cw-10,h:ch-8,text:r===0?'Heading '+(c+1):''},
+      clone(fmt),{font_size:12,bold:r===0}));
+  }
+  $('tableModal').classList.remove('open');renderAll();
+  toast('Table inserted — double-click any cell to type.');
+};
+$('dateBtn').onclick=()=>{
+  pushHistory();
+  const d=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  items.push(Object.assign({id:uid(),type:'text',page_number:currentPage,x:50,y:40,w:220,h:26,text:d},clone(fmt)));
+  renderAll();
+};
+$('pagenumBtn').onclick=()=>{
+  pushHistory();
+  pages.forEach((p,pi)=>items.push(Object.assign({id:uid(),type:'text',page_number:pi,
+    x:p.width/2-40,y:p.height-36,w:80,h:22,text:'Page '+(pi+1)+' of '+pages.length,align:'center'},
+    clone(fmt),{font_size:10,color:'#5b7186'})));
+  renderAll();toast('Page numbers added to every page.');
+};
+
+/* ---------- find & replace ---------- */
+$('findBtn').onclick=()=>$('findModal').classList.add('open');
+$('replaceAllBtn').onclick=()=>{
+  const find=$('findText').value,rep=$('replaceText').value;
+  if(!find){$('findResult').textContent='Type the text to find first.';return;}
+  pushHistory();let count=0;
+  pages.forEach((page,pi)=>(page.text_blocks||[]).forEach(block=>{
+    const key=pi+':'+block.block_id;
+    const cur=edits[key]?edits[key].new_text:block.text;
+    if(cur.includes(find)){
+      count+=cur.split(find).length-1;
+      edits[key]={page_number:pi,bbox:block.bbox,new_text:cur.split(find).join(rep),
+        width:block.bbox[2]-block.bbox[0]+40,font_size:Math.round(block.font_size),
+        font_family:block.font_family,bold:block.bold,italic:block.italic,
+        color:block.color_hex||'#000000',align:'left'};
+    }
+  }));
+  items.filter(i=>i.type==='text'&&i.text.includes(find)).forEach(i=>{
+    count+=i.text.split(find).length-1;i.text=i.text.split(find).join(rep);
+  });
+  $('findResult').textContent=count?('Replaced '+count+' place(s).'):'No match found in this document.';
+  renderAll();
+};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal-bg').classList.remove('open'));
+
+/* ---------- page operations ---------- */
+$('addPageBtn').onclick=()=>{pushHistory();pages.splice(currentPage+1,0,blankPage(595,842));currentPage++;renderAll();};
+$('dupPageBtn').onclick=()=>{
+  pushHistory();
+  const src=pages[currentPage];
+  pages.splice(currentPage+1,0,src.blank?blankPage(src.width,src.height):Object.assign({},src));
+  currentPage++;renderAll();toast('Page duplicated.');
+};
+$('rotatePageBtn').onclick=()=>{pushHistory();pages[currentPage].rotation=((pages[currentPage].rotation||0)+90)%360;renderAll();};
+$('delPageBtn').onclick=()=>{
+  if(pages.length===1){alert('A document needs at least one page.');return;}
+  if(!confirm('Delete page '+(currentPage+1)+'?'))return;
+  pushHistory();
+  pages.splice(currentPage,1);
+  items=items.filter(i=>i.page_number!==currentPage)
+             .map(i=>i.page_number>currentPage?Object.assign(i,{page_number:i.page_number-1}):i);
+  const newEdits={};
+  Object.entries(edits).forEach(([k,v])=>{
+    if(v.page_number<currentPage)newEdits[k]=v;
+    else if(v.page_number>currentPage)newEdits[(v.page_number-1)+':'+k.split(':')[1]]=
+      Object.assign(v,{page_number:v.page_number-1});
+  });
+  edits=newEdits;currentPage=Math.max(0,currentPage-1);renderAll();
+};
+
+/* ---------- download ---------- */
+$('downloadBtn').onclick=async()=>{
+  if(!pages.length){alert('Open a document first, or start with a blank page.');return;}
+  if(!sessionId&&!pages.some(p=>!p.blank)){
+    /* blank-only document: create it through a tiny generated session */
+  }
+  loader('Creating your edited PDF…');
+  const payload={
+    session_id:sessionId,title:$('docTitle').value||'edited_document',
+    page_order:pages.map(p=>p.blank?{blank:true,width:p.width,height:p.height}
+                                    :{source_index:p.source_index,rotation:p.rotation||0}),
+    edits:Object.values(edits),items:items
+  };
+  try{
+    if(!sessionId){
+      const blank=new Blob(['%PDF-1.4\n'],{type:'application/pdf'});
+      const fd=new FormData();fd.append('file',new File([await makeBlankPdf()],'blank.pdf'));
+      const r=await fetch('/api/pdf/prepare-edit',{method:'POST',body:fd});
+      const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not create document.');
+      sessionId=d.session_id;payload.session_id=sessionId;
+      payload.page_order=pages.map((p,i)=>i===0?{source_index:0,rotation:0}
+        :{blank:true,width:p.width,height:p.height});
+    }
+    const res=await fetch('/api/pdf/apply-edit',{method:'POST',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(!res.ok){const d=await res.json().catch(()=>({}));throw new Error(d.error||'Could not create the PDF.');}
+    const blob=await res.blob();
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;
+    a.download=($('docTitle').value||'edited_document').replace(/[^\w\- ]+/g,'')+'.pdf';
+    document.body.appendChild(a);a.click();a.remove();
+    toast('✅ PDF downloaded. You can keep editing and download again.');
+  }catch(err){alert(err.message);}
+  hideLoader();
+};
+async function makeBlankPdf(){
+  /* minimal one-page PDF generated client-side for blank documents */
+  const objs=[
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] >>'];
+  let pdf='%PDF-1.4\n';const offsets=[];
+  objs.forEach((o,i)=>{offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});
+  const xref=pdf.length;
+  pdf+='xref\n0 4\n0000000000 65535 f \n';
+  offsets.forEach(o=>pdf+=String(o).padStart(10,'0')+' 00000 n \n');
+  pdf+='trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+  return new Blob([pdf],{type:'application/pdf'});
+}
+updateUndo();
+</script>
+</body>
 </html>
