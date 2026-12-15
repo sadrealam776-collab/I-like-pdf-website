@@ -130,6 +130,29 @@ def security_headers(resp):
 def too_large(e):
     return jsonify({"error": "File is too large. Maximum size is 35 MB."}), 413
 
+@app.errorhandler(500)
+def server_error(e):
+    if request.path.startswith('/api/'):
+        return jsonify({"error": "Our server hit a problem processing this file. Please try again in a minute, or try a smaller file."}), 500
+    return safe_render('404.html'), 500
+
+def pdf_reader_or_error(file):
+    """Open an uploaded PDF with a clear, friendly error. Returns (reader, error)."""
+    try:
+        data = file.read() if hasattr(file, 'read') else file
+        reader = PdfReader(io.BytesIO(data))
+        if reader.is_encrypted:
+            try:
+                if reader.decrypt('') == 0:
+                    return None, (jsonify({"error": "This PDF is password-protected. Unlock it first with the Unlock PDF tool, then try again."}), 400)
+            except Exception:
+                return None, (jsonify({"error": "This PDF is password-protected. Unlock it first with the Unlock PDF tool, then try again."}), 400)
+        if len(reader.pages) == 0:
+            return None, (jsonify({"error": "This PDF has no pages."}), 400)
+        return reader, None
+    except Exception:
+        return None, (jsonify({"error": "Could not open this PDF. It may be damaged or not a real PDF file."}), 400)
+
 @app.route('/healthz')
 def healthz():
     return jsonify({"status": "ok"}), 200
@@ -158,20 +181,33 @@ def safe_render(template_name: str) -> str:
         content = content.replace('</head>',
             '<link rel="manifest" href="/manifest.webmanifest">'
             '<meta name="theme-color" content="#0b3b5e"></head>', 1)
-    if '/static/style.css' not in content and '</head>' in content:
+    if '/static/style.css?v=3' not in content and '</head>' in content:
         content = content.replace('</head>',
-            '<link rel="stylesheet" href="/static/style.css"></head>', 1)
+            '<link rel="stylesheet" href="/static/style.css?v=3"></head>', 1)
     # Brand strip (tagline + pill badges) under the header on tool/info pages;
     # the homepage hero already carries it, so skip there.
     content = content.replace('>LikePDF</span>',
         '>Like<span style="color:#f7b731">PDF</span></span>')
-    if template_name != 'home.html' and 'lp-strip' not in content and '</header>' in content:
+    if template_name not in ('home.html', 'edit_pdf.html') and 'lp-strip' not in content and '</header>' in content:
         strip = ('<div class="lp-strip"><div class="lp-tag">Merge &bull; Compress '
                  '&bull; Convert &bull; Resize</div><div class="lp-pills">'
                  '<span class="lp-pill">No sign-up</span>'
                  '<span class="lp-pill">No watermark</span>'
-                 '<span class="lp-pill">Free online</span></div></div>')
+                 '<span class="lp-pill">Free online</span></div>'
+                 '<div class="lp-app-wrap"><a class="lp-app-link" href="/app">'
+                 '📱 Get the FREE LikePDF App — Install Now</a></div></div>')
         content = content.replace('</header>', '</header>' + strip, 1)
+    if template_name == 'home.html' and 'lp-app-link' not in content:
+        content = content.replace('<p class="text-slate-500 text-sm md:text-base mb-8">',
+            '<div class="lp-app-wrap" style="margin:0 0 18px"><a class="lp-app-link" href="/app">'
+            '📱 Get the FREE LikePDF App — Install Now</a></div>'
+            '<p class="text-slate-500 text-sm md:text-base mb-8">', 1)
+    if 'lp-app-float' not in content and '</body>' in content and template_name != 'edit_pdf.html':
+        content = content.replace('</body>',
+            '<a class="lp-app-link lp-app-float" href="/app">📱 Install LikePDF App</a></body>', 1)
+    if '/static/app.js' not in content and '</body>' in content:
+        content = content.replace('</body>',
+            '<script src="/static/app.js?v=3" defer></script></body>', 1)
     if 'cookie-consent.js' not in content and '</body>' in content:
         content = content.replace('</body>',
             '<script src="/static/cookie-consent.js" defer></script></body>', 1)
@@ -391,6 +427,17 @@ def about_page(): return safe_render('about.html')
 @app.route('/faq')
 def faq_page(): return safe_render('faq.html')
 
+@app.route('/app')
+def app_page(): return safe_render('app.html')
+
+@app.route('/sw.js')
+def service_worker():
+    resp = send_from_directory(os.path.join(app.root_path, 'static'), 'sw.js',
+                               mimetype='application/javascript')
+    resp.headers['Service-Worker-Allowed'] = '/'
+    resp.headers['Cache-Control'] = 'no-cache'
+    return resp
+
 @app.route('/manifest.webmanifest')
 def manifest():
     return send_from_directory(os.path.join(app.root_path, 'static'),
@@ -405,256 +452,462 @@ def page_not_found(e):
 
 
 # ===========================================================================
-# 1. PREPARE EDIT: Multi-Format Upload -> Normalization -> Spans
+# 1. LIKEPDF STUDIO EDITOR: prepare / add page / apply
+#    Original document-editor: edit existing text, text boxes, images,
+#    signature, highlight, draw, shapes, whiteout, links, tables (client),
+#    page add/duplicate/delete/rotate/reorder, find & replace (client).
 # ===========================================================================
 
-@app.route("/api/pdf/prepare-edit", methods=["POST"])
+def _docx_to_pdf_bytes(fileobj):
+    """Convert .docx to PDF bytes (content-faithful, not exact layout)."""
+    from docx import Document as DocxDocument
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.lib.units import mm
+    from reportlab.platypus import Spacer, ListFlowable, ListItem
+    document = DocxDocument(fileobj)
+    styles = getSampleStyleSheet()
+    story = []
+    def markup(p):
+        parts = []
+        for run in p.runs:
+            t = _html.escape(run.text.replace('₹', 'Rs. '))
+            if not t:
+                continue
+            if run.bold: t = f'<b>{t}</b>'
+            if run.italic: t = f'<i>{t}</i>'
+            if run.underline: t = f'<u>{t}</u>'
+            parts.append(t)
+        return ''.join(parts) or _html.escape(p.text.replace('₹', 'Rs. '))
+    para_map = {pp._element: pp for pp in document.paragraphs}
+    table_map = {t._element: t for t in document.tables}
+    for child in document.element.body.iterchildren():
+        if child in para_map:
+            pp = para_map[child]
+            style = (pp.style.name or '') if pp.style else ''
+            m = markup(pp)
+            if not m.strip():
+                story.append(Spacer(1, 4 * mm)); continue
+            if style.startswith('Heading 1') or style == 'Title':
+                story.append(Paragraph(m, styles['Heading1']))
+            elif style.startswith('Heading 2'):
+                story.append(Paragraph(m, styles['Heading2']))
+            elif style.startswith('Heading'):
+                story.append(Paragraph(m, styles['Heading3']))
+            elif 'List' in style or 'Bullet' in style:
+                story.append(ListFlowable([ListItem(Paragraph(m, styles['BodyText']))],
+                                           bulletType='bullet', leftIndent=12 * mm))
+            else:
+                story.append(Paragraph(m, styles['BodyText']))
+                story.append(Spacer(1, 2 * mm))
+        elif child in table_map:
+            rows = [[Paragraph(_html.escape(c.text.strip().replace('₹', 'Rs. ')),
+                                styles['BodyText']) for c in row.cells]
+                    for row in table_map[child].rows]
+            if rows:
+                t = Table(rows, repeatRows=1)
+                t.setStyle(TableStyle([('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
+                                       ('VALIGN', (0, 0), (-1, -1), 'TOP')]))
+                story.append(t); story.append(Spacer(1, 4 * mm))
+    if not story:
+        raise ValueError('empty')
+    buf = io.BytesIO()
+    SimpleDocTemplate(buf, pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm,
+                      topMargin=18 * mm, bottomMargin=18 * mm).build(story)
+    return buf.getvalue()
+
+def _xlsx_to_pdf_bytes(fileobj):
+    from reportlab.lib.pagesizes import A4
+    from reportlab.platypus import Spacer
+    wb = openpyxl.load_workbook(fileobj, data_only=True)
+    story = []
+    cell = ParagraphStyle('cell', fontSize=8, leading=10)
+    for ws in wb.worksheets:
+        rows = []
+        for row in ws.iter_rows(values_only=True):
+            vals = ['' if c is None else str(c) for c in row]
+            if any(v.strip() for v in vals):
+                rows.append(vals)
+        if not rows:
+            continue
+        cols = max(len(r) for r in rows)
+        rows = [r + [''] * (cols - len(r)) for r in rows]
+        data = [[Paragraph(_html.escape(c), cell) for c in r] for r in rows]
+        avail = landscape(A4)[0] - 72
+        t = Table(data, colWidths=[avail / cols] * cols, repeatRows=1)
+        t.setStyle(TableStyle([('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
+                               ('VALIGN', (0, 0), (-1, -1), 'TOP')]))
+        story += [t, Spacer(1, 14)]
+    if not story:
+        raise ValueError('empty')
+    buf = io.BytesIO()
+    SimpleDocTemplate(buf, pagesize=landscape(A4), leftMargin=36, rightMargin=36,
+                      topMargin=36, bottomMargin=36).build(story)
+    return buf.getvalue()
+
+def _pptx_to_pdf_bytes(fileobj):
+    from pptx import Presentation
+    from reportlab.lib.pagesizes import landscape as _ls, A4
+    from reportlab.pdfgen import canvas as pdfcanvas
+    prs = Presentation(fileobj)
+    buf = io.BytesIO()
+    w, h = _ls(A4)
+    c = pdfcanvas.Canvas(buf, pagesize=(w, h))
+    for slide in prs.slides:
+        y = h - 60
+        for shape in slide.shapes:
+            if not shape.has_text_frame:
+                continue
+            for para in shape.text_frame.paragraphs:
+                text = ''.join(run.text for run in para.runs).strip()
+                if not text:
+                    continue
+                size = 20 if y > h - 110 else 13
+                c.setFont('Helvetica-Bold' if size > 15 else 'Helvetica', size)
+                for line in [text[i:i+95] for i in range(0, len(text), 95)]:
+                    if y < 50:
+                        c.showPage(); y = h - 60
+                    c.drawString(50, y, line.encode('latin-1', 'replace').decode('latin-1'))
+                    y -= size + 8
+        c.showPage()
+    c.save()
+    return buf.getvalue()
+
+def _image_to_pdf_bytes(fileobj):
+    with _open_image(fileobj) as img:
+        img = to_rgb(img)
+        buf = io.BytesIO(); img.save(buf, format='JPEG', quality=92)
+        doc = fitz.open()
+        page = doc.new_page(width=595, height=842)
+        page.insert_image(fitz.Rect(36, 36, 559, 806), stream=buf.getvalue(),
+                          keep_proportion=True)
+        out = io.BytesIO(); doc.save(out); doc.close()
+        return out.getvalue()
+
+def _editor_pages_payload(doc):
+    pages = []
+    for i in range(len(doc)):
+        page = doc[i]
+        zoom = 1.6 if max(page.rect.width, page.rect.height) > 700 else 2.0
+        pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom))
+        blocks = []
+        if is_scanned_page(page):
+            blocks = run_ocr_on_page(page)
+            for b in blocks:
+                b.update({'bold': False, 'italic': False, 'font_family': 'sans',
+                          'color_hex': '#000000'})
+        else:
+            for block in page.get_text('dict').get('blocks', []):
+                if block.get('type') != 0:
+                    continue
+                for line in block.get('lines', []):
+                    for span in line.get('spans', []):
+                        text = span.get('text', '')
+                        if not text.strip():
+                            continue
+                        flags = span.get('flags', 0)
+                        fname = (span.get('font') or '').lower()
+                        col = span.get('color', 0)
+                        blocks.append({
+                            'block_id': uuid.uuid4().hex[:12],
+                            'text': text,
+                            'bbox': [round(v, 2) for v in span['bbox']],
+                            'font_size': round(span['size'], 2),
+                            'font': span.get('font', 'Sans'),
+                            'font_family': ('mono' if flags & 8 or 'courier' in fname
+                                            else 'serif' if flags & 4 or 'times' in fname
+                                            or 'georgia' in fname else 'sans'),
+                            'bold': bool(flags & 16 or 'bold' in fname),
+                            'italic': bool(flags & 2 or 'italic' in fname or 'oblique' in fname),
+                            'color': col,
+                            'color_hex': '#%02x%02x%02x' % ((col >> 16) & 255,
+                                                            (col >> 8) & 255, col & 255),
+                        })
+        pages.append({'page_number': i, 'source_index': i,
+                      'width': round(page.rect.width, 2),
+                      'height': round(page.rect.height, 2),
+                      'rotation': page.rotation,
+                      'image_base64': base64.b64encode(pix.tobytes('jpeg')).decode(),
+                      'text_blocks': blocks})
+    return pages
+
+@app.route('/api/pdf/prepare-edit', methods=['POST'])
 def prepare_edit():
-    if "file" not in request.files:
-        return jsonify({"error": "No file uploaded"}), 400
-
-    file = request.files["file"]
-    if file.filename == "" or not allowed_file(file.filename):
-        return jsonify({"error": "Unsupported file format."}), 400
-
+    file = request.files.get('file')
+    if not file or not file.filename:
+        return jsonify({'error': 'Please choose a file first.'}), 400
+    ext = file.filename.rsplit('.', 1)[-1].lower() if '.' in file.filename else ''
+    if ext not in ('pdf', 'docx', 'xlsx', 'pptx', 'jpg', 'jpeg', 'png', 'webp'):
+        return jsonify({'error': 'Please upload a PDF, Word (.docx), Excel (.xlsx), '
+                                 'PowerPoint (.pptx) or image file.'}), 400
     session_id = uuid.uuid4().hex
     session_dir = os.path.join(BASE_TEMP_DIR, session_id)
     os.makedirs(session_dir, exist_ok=True)
-
-    filename = secure_filename(file.filename)
-    raw_path = os.path.join(session_dir, filename)
-    file.save(raw_path)
-
-    ext = filename.rsplit(".", 1)[1].lower()
-    pdf_path = os.path.join(session_dir, "working_document.pdf")
-
+    pdf_path = os.path.join(session_dir, 'working_document.pdf')
     try:
-        if ext == "pdf":
-            shutil.copy(raw_path, pdf_path)
+        raw = file.read()
+        if ext == 'pdf':
+            pdf_bytes = raw
+        elif ext == 'docx':
+            pdf_bytes = _docx_to_pdf_bytes(io.BytesIO(raw))
+        elif ext == 'xlsx':
+            pdf_bytes = _xlsx_to_pdf_bytes(io.BytesIO(raw))
+        elif ext == 'pptx':
+            pdf_bytes = _pptx_to_pdf_bytes(io.BytesIO(raw))
         else:
-            converted_path = convert_to_pdf_libreoffice(raw_path, session_dir)
-            shutil.move(converted_path, pdf_path)
-
+            pdf_bytes = _image_to_pdf_bytes(io.BytesIO(raw))
+        with open(pdf_path, 'wb') as fh:
+            fh.write(pdf_bytes)
         doc = fitz.open(pdf_path)
-        pages_data = []
-
-        for page_index in range(len(doc)):
-            page = doc[page_index]
-
-            pix = page.get_pixmap(matrix=fitz.Matrix(2, 2))
-            img_b64 = base64.b64encode(pix.tobytes("png")).decode("utf-8")
-
-            text_blocks = []
-
-            if is_scanned_page(page):
-                text_blocks = run_ocr_on_page(page)
-            else:
-                page_dict = page.get_text("dict")
-                for block in page_dict.get("blocks", []):
-                    if block.get("type") != 0:
-                        continue
-                    for line in block.get("lines", []):
-                        for span in line.get("spans", []):
-                            clean_text = span.get("text", "")
-                            if not clean_text.strip():
-                                continue
-                            text_blocks.append({
-                                "block_id": uuid.uuid4().hex[:12],
-                                "text": clean_text,
-                                "bbox": span["bbox"],
-                                "font_size": span["size"],
-                                "font": span.get("font", "Arial"),
-                                "color": span.get("color", 0)
-                            })
-
-            pages_data.append({
-                "page_number": page_index,
-                "width": page.rect.width,
-                "height": page.rect.height,
-                "image_base64": img_b64,
-                "text_blocks": text_blocks
-            })
-
+        if doc.needs_pass:
+            pw = request.form.get('password', '')
+            if not pw or not doc.authenticate(pw):
+                doc.close(); shutil.rmtree(session_dir, ignore_errors=True)
+                return jsonify({'error': 'This PDF is password-protected. Enter its '
+                                         'password to open it in the editor.',
+                                'needs_password': True}), 401
+            doc.save(os.path.join(session_dir, 'unlocked.pdf'))
+            doc.close()
+            shutil.move(os.path.join(session_dir, 'unlocked.pdf'), pdf_path)
+            doc = fitz.open(pdf_path)
+        if len(doc) == 0:
+            raise ValueError('no pages')
+        if len(doc) > 100:
+            doc.close(); shutil.rmtree(session_dir, ignore_errors=True)
+            return jsonify({'error': 'This document has more than 100 pages. '
+                                     'Please split it first, then edit.'}), 400
+        pages = _editor_pages_payload(doc)
         doc.close()
-
-        return jsonify({
-            "session_id": session_id,
-            "page_count": len(pages_data),
-            "pages": pages_data
-        })
-
+        return jsonify({'session_id': session_id, 'page_count': len(pages),
+                        'filename': secure_filename(file.filename), 'pages': pages})
     except Exception as e:
         shutil.rmtree(session_dir, ignore_errors=True)
-        return jsonify({"error": f"Failed to prepare document: {str(e)}"}), 500
+        app.logger.warning(f'prepare-edit failed: {e}')
+        return jsonify({'error': 'Could not open this file in the editor. Check it is '
+                                 'a valid PDF/Word/Excel/PowerPoint/image file.'}), 400
 
-
-# ===========================================================================
-# 2. ADD BLANK PAGE ROUTE
-# ===========================================================================
-
-@app.route("/api/pdf/add-page", methods=["POST"])
+@app.route('/api/pdf/add-page', methods=['POST'])
 def add_new_page():
+    # Kept for compatibility; the new editor adds pages client-side.
     data = request.get_json(silent=True) or {}
-    session_id = secure_filename(str(data.get("session_id", "")))
-    session_dir = os.path.join(BASE_TEMP_DIR, session_id)
-    pdf_path = os.path.join(session_dir, "working_document.pdf")
+    session_id = re.sub(r'[^a-f0-9]', '', str(data.get('session_id', '')))
+    pdf_path = os.path.join(BASE_TEMP_DIR, session_id, 'working_document.pdf')
+    if not session_id or not os.path.exists(pdf_path):
+        return jsonify({'error': 'Session expired. Please re-upload your document.'}), 404
+    doc = fitz.open(pdf_path)
+    page = doc.new_page(width=595, height=842)
+    pix = page.get_pixmap(matrix=fitz.Matrix(1.6, 1.6))
+    payload = {'page_number': len(doc) - 1, 'source_index': len(doc) - 1,
+               'width': 595, 'height': 842, 'rotation': 0,
+               'image_base64': base64.b64encode(pix.tobytes('jpeg')).decode(),
+               'text_blocks': []}
+    doc.save(pdf_path, incremental=True, encryption=fitz.PDF_ENCRYPT_KEEP)
+    doc.close()
+    return jsonify({'success': True, 'page': payload})
 
-    if not os.path.exists(pdf_path):
-        return jsonify({"error": "Session expired"}), 404
+def _parse_color(col, default=(0, 0, 0)):
+    if isinstance(col, str) and re.fullmatch(r'#[0-9a-fA-F]{6}', col or ''):
+        return tuple(int(col[i:i+2], 16) / 255.0 for i in (1, 3, 5))
+    if isinstance(col, int):
+        return (((col >> 16) & 255) / 255.0, ((col >> 8) & 255) / 255.0,
+                (col & 255) / 255.0)
+    return default
 
-    try:
-        doc = fitz.open(pdf_path)
-        new_page = doc.new_page(width=595, height=842)
-        pix = new_page.get_pixmap(matrix=fitz.Matrix(2, 2))
-        img_b64 = base64.b64encode(pix.tobytes("png")).decode("utf-8")
-        page_num = len(doc) - 1
-        doc.save(pdf_path, incremental=True, encryption=fitz.PDF_ENCRYPT_KEEP)
-        doc.close()
+def _font_name(family, bold, italic):
+    table = {
+        'sans': ('helv', 'hebo', 'heit', 'hebi'),
+        'serif': ('tiro', 'tibo', 'tiit', 'tibi'),
+        'mono': ('cour', 'cobo', 'coit', 'cobi'),
+    }
+    fonts = table.get(str(family or 'sans').lower(), table['sans'])
+    return fonts[(2 if italic else 0) + (1 if bold else 0)]
 
-        return jsonify({
-            "success": True,
-            "page": {
-                "page_number": page_num,
-                "width": 595,
-                "height": 842,
-                "image_base64": img_b64,
-                "text_blocks": []
-            }
-        })
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
+def _draw_text_item(page, item):
+    text = str(item.get('text', ''))
+    if not text.strip():
+        return
+    x, y = float(item.get('x', 50)), float(item.get('y', 50))
+    w = max(20.0, float(item.get('w', 300)))
+    h = max(14.0, float(item.get('h', 60)))
+    size = max(5.0, min(96.0, float(item.get('font_size', 12))))
+    color = _parse_color(item.get('color', '#000000'))
+    fontname = _font_name(item.get('font_family'), item.get('bold'), item.get('italic'))
+    align = {'left': 0, 'center': 1, 'right': 2}.get(str(item.get('align', 'left')), 0)
+    # Optional background / highlight behind the text box
+    if item.get('bg'):
+        shape = page.new_shape()
+        shape.draw_rect(fitz.Rect(x, y, x + w, y + h))
+        shape.finish(color=None, fill=_parse_color(item['bg'], (1, 1, 0)),
+                     fill_opacity=float(item.get('bg_opacity', 0.45)))
+        shape.commit()
+    rect = fitz.Rect(x, y, x + w, y + h + size * 2)
+    # Shrink to fit if the box is too small for the text
+    rc = -1
+    s = size
+    while s >= 5:
+        rc = page.insert_textbox(rect, text, fontsize=s, fontname=fontname,
+                                 color=color, align=align,
+                                 lineheight=float(item.get('line_height', 1.25)))
+        if rc >= 0:
+            break
+        # remove the failed attempt is not possible; textbox inserts nothing
+        # when it does not fit, so retrying smaller is safe
+        s -= 1
+    if item.get('underline') or item.get('strike'):
+        lines = text.split('\n')
+        shape = page.new_shape()
+        for i, line in enumerate(lines):
+            tw = fitz.get_text_length(line, fontname=fontname, fontsize=s)
+            lx = x + (w - tw) / 2 if align == 1 else x + w - tw if align == 2 else x
+            ly = y + s * (1.05 if item.get('underline') else 0.62) + i * s * 1.25
+            shape.draw_line(fitz.Point(lx, ly), fitz.Point(lx + tw, ly))
+        shape.finish(color=color, width=max(0.6, s / 14))
+        shape.commit()
+    if item.get('link'):
+        url = str(item['link']).strip()
+        if url and not url.startswith(('http://', 'https://', 'mailto:')):
+            url = 'https://' + url
+        page.insert_link({'kind': fitz.LINK_URI, 'from': fitz.Rect(x, y, x + w, y + h),
+                          'uri': url})
 
-
-# ===========================================================================
-# 3. APPLY EDITS: Tight Boundary Math & Clean PDF Export
-# ===========================================================================
-
-@app.route("/api/pdf/apply-edit", methods=["POST"])
+@app.route('/api/pdf/apply-edit', methods=['POST'])
 def apply_edit():
-    data = request.get_json(silent=True)
-    if not data or "session_id" not in data:
-        return jsonify({"error": "Missing session_id or edit payload."}), 400
-
-    session_id = secure_filename(str(data["session_id"]))
+    data = request.get_json(silent=True) or {}
+    session_id = re.sub(r'[^a-f0-9]', '', str(data.get('session_id', '')))
     session_dir = os.path.join(BASE_TEMP_DIR, session_id)
-    pdf_path = os.path.join(session_dir, "working_document.pdf")
-
-    if not os.path.exists(pdf_path):
-        return jsonify({"error": "Session expired or not found. Please re-upload your document."}), 404
-
-    def parse_hex_color(col):
-        if isinstance(col, str) and col.startswith("#"):
-            col = col.lstrip("#")
-            return tuple(int(col[i:i+2], 16) / 255.0 for i in (0, 2, 4))
-        elif isinstance(col, int):
-            r = ((col >> 16) & 255) / 255.0
-            g = ((col >> 8) & 255) / 255.0
-            b = (col & 255) / 255.0
-            return (r, g, b)
-        return (0.0, 0.0, 0.0)
-
+    pdf_path = os.path.join(session_dir, 'working_document.pdf')
+    if not session_id or not os.path.exists(pdf_path):
+        return jsonify({'error': 'Session expired. Please re-upload your document '
+                                 'and apply your edits again.'}), 404
     try:
-        doc = fitz.open(pdf_path)
-
-        # 1. Apply Redactions with strict vertical bounds (prevents merging below)
-        for edit in data.get("edits", []):
-            page_idx = int(edit.get("page_number", 0))
-            bbox = edit.get("bbox")
-            if bbox and page_idx < len(doc):
-                page = doc[page_idx]
-                y0 = float(bbox[1])
-                y1 = float(bbox[3])
-                f_size = float(edit.get("font_size", 10))
-                rect = fitz.Rect(float(bbox[0]), y0, float(bbox[2]), min(y1, y0 + f_size * 1.05))
-                page.add_redact_annot(rect, fill=(1, 1, 1))
-
-        # Commit redactions across pages
-        for p in doc:
-            p.apply_redactions()
-
-        # 2. Draw Replacement Text (Strict Typographical Baseline)
-        for edit in data.get("edits", []):
-            page_idx = int(edit.get("page_number", 0))
-            bbox = edit.get("bbox")
-            new_text = str(edit.get("new_text", "")).strip()
-            font_size = float(edit.get("font_size", 10.0))
-            color = parse_hex_color(edit.get("color", 0))
-
-            if not new_text or bbox is None or page_idx >= len(doc):
+        src = fitz.open(pdf_path)
+        # Build output in the client's page order (supports add blank /
+        # duplicate / delete / reorder / rotate). Default: original order.
+        order = data.get('page_order')
+        if not isinstance(order, list) or not order:
+            order = [{'source_index': i} for i in range(len(src))]
+        doc = fitz.open()
+        for entry in order[:120]:
+            if not isinstance(entry, dict):
                 continue
+            if entry.get('blank'):
+                doc.new_page(width=float(entry.get('width', 595)),
+                             height=float(entry.get('height', 842)))
+            else:
+                idx = int(entry.get('source_index', 0))
+                if 0 <= idx < len(src):
+                    doc.insert_pdf(src, from_page=idx, to_page=idx)
+                    rot = int(entry.get('rotation', 0)) % 360
+                    if rot:
+                        doc[-1].set_rotation((doc[-1].rotation + rot) % 360)
+        src.close()
+        if len(doc) == 0:
+            return jsonify({'error': 'The document has no pages left.'}), 400
 
-            page = doc[page_idx]
-            x0 = float(bbox[0])
-            y0 = float(bbox[1])
-            baseline_y = y0 + (font_size * 0.82)
-
-            font_kw = {"fontfile": UNICODE_FONT_PATH} if (UNICODE_FONT_PATH and os.path.exists(UNICODE_FONT_PATH)) else {"fontname": "helv"}
-            page.insert_text(
-                fitz.Point(x0, baseline_y),
-                new_text,
-                fontsize=font_size,
-                color=color,
-                **font_kw
-            )
-
-        # 3. Add Custom Free-Placed Text Additions
-        for item in data.get("new_texts", []):
-            page_idx = int(item.get("page_number", 0))
-            if page_idx >= len(doc):
+        edits = data.get('edits', []) or []
+        # 1) Redact original text that was edited or deleted (exact bbox only)
+        for edit in edits:
+            pi = int(edit.get('page_number', 0))
+            bbox = edit.get('bbox')
+            if bbox and 0 <= pi < len(doc):
+                rect = fitz.Rect(float(bbox[0]) - 0.5, float(bbox[1]) - 0.5,
+                                 float(bbox[2]) + 0.5, float(bbox[3]) + 0.5)
+                doc[pi].add_redact_annot(rect, fill=(1, 1, 1))
+        for page in doc:
+            if list(page.annots(types=[fitz.PDF_ANNOT_REDACT]) or []):
+                page.apply_redactions()
+        # 2) Replacement text (empty new_text = deleted, already redacted)
+        for edit in edits:
+            pi = int(edit.get('page_number', 0))
+            if not (0 <= pi < len(doc)) or not str(edit.get('new_text', '')).strip():
                 continue
-
-            page = doc[page_idx]
-            x = float(item.get("x", 50))
-            y = float(item.get("y", 50))
-            txt = str(item.get("text", "")).strip()
-            size = float(item.get("font_size", 10.0))
-            color = parse_hex_color(item.get("color", "#000000"))
-
-            baseline_y = y + (size * 0.82)
-
-            font_kw = {"fontfile": UNICODE_FONT_PATH} if (UNICODE_FONT_PATH and os.path.exists(UNICODE_FONT_PATH)) else {"fontname": "helv"}
-            page.insert_text(fitz.Point(x, baseline_y), txt, fontsize=size, color=color, **font_kw)
-
-        # 4. Insert Images & Signatures
-        combined_media = data.get("images", []) + data.get("signatures", [])
-        for media in combined_media:
-            page_idx = int(media.get("page_number", 0))
-            bbox = media.get("bbox")
-            b64_data = media.get("image_base64", "")
-
-            if not bbox or not b64_data or page_idx >= len(doc):
+            bbox = edit['bbox']
+            _draw_text_item(doc[pi], {
+                'x': float(bbox[0]), 'y': float(bbox[1]),
+                'w': max(float(bbox[2]) - float(bbox[0]),
+                         float(edit.get('width', 0) or 0), 40),
+                'h': max(float(bbox[3]) - float(bbox[1]), 14),
+                'text': edit['new_text'],
+                'font_size': edit.get('font_size', 11),
+                'font_family': edit.get('font_family', 'sans'),
+                'bold': edit.get('bold'), 'italic': edit.get('italic'),
+                'underline': edit.get('underline'), 'strike': edit.get('strike'),
+                'color': edit.get('color', '#000000'),
+                'align': edit.get('align', 'left'),
+            })
+        # 3) Unified items + legacy payloads
+        items = list(data.get('items', []) or [])
+        for t in data.get('new_texts', []) or []:
+            items.append({'type': 'text', 'page_number': t.get('page_number', 0),
+                          'x': t.get('x', 50), 'y': t.get('y', 50), 'w': 320, 'h': 60,
+                          'text': t.get('text', ''), 'font_size': t.get('font_size', 12),
+                          'color': t.get('color', '#000000')})
+        for m in (data.get('images', []) or []) + (data.get('signatures', []) or []):
+            b = m.get('bbox') or [50, 50, 170, 170]
+            items.append({'type': 'image', 'page_number': m.get('page_number', 0),
+                          'x': b[0], 'y': b[1], 'w': b[2] - b[0], 'h': b[3] - b[1],
+                          'image_base64': m.get('image_base64', '')})
+        for item in items:
+            pi = int(item.get('page_number', 0))
+            if not (0 <= pi < len(doc)):
                 continue
-
-            if "," in b64_data:
-                b64_data = b64_data.split(",")[1]
-
-            image_bytes = base64.b64decode(b64_data)
-            page = doc[page_idx]
-            rect = fitz.Rect(float(bbox[0]), float(bbox[1]), float(bbox[2]), float(bbox[3]))
-            page.insert_image(rect, stream=image_bytes)
-
-        output_pdf_path = os.path.join(session_dir, "final_edited_document.pdf")
-        doc.save(output_pdf_path, garbage=4, deflate=True)
+            page = doc[pi]
+            x, y = float(item.get('x', 50)), float(item.get('y', 50))
+            w = max(4.0, float(item.get('w', 120)))
+            h = max(4.0, float(item.get('h', 60)))
+            kind = str(item.get('type', 'text'))
+            color = _parse_color(item.get('color', '#0b3b5e'))
+            if kind == 'text':
+                _draw_text_item(page, item)
+            elif kind == 'image':
+                b64 = str(item.get('image_base64', ''))
+                if ',' in b64:
+                    b64 = b64.split(',', 1)[1]
+                if b64:
+                    page.insert_image(fitz.Rect(x, y, x + w, y + h),
+                                      stream=base64.b64decode(b64),
+                                      keep_proportion=False)
+            elif kind in ('highlight', 'whiteout', 'rect', 'ellipse'):
+                shape = page.new_shape()
+                rect = fitz.Rect(x, y, x + w, y + h)
+                if kind == 'ellipse':
+                    shape.draw_oval(rect)
+                else:
+                    shape.draw_rect(rect)
+                if kind == 'highlight':
+                    shape.finish(color=None, fill=_parse_color(item.get('color', '#ffd166')),
+                                 fill_opacity=0.45)
+                elif kind == 'whiteout':
+                    shape.finish(color=None, fill=(1, 1, 1))
+                else:
+                    shape.finish(color=color,
+                                 fill=_parse_color(item['fill']) if item.get('fill') else None,
+                                 width=float(item.get('stroke_width', 1.6)))
+                shape.commit()
+            elif kind == 'line':
+                shape = page.new_shape()
+                shape.draw_line(fitz.Point(x, y), fitz.Point(x + w, y + h))
+                shape.finish(color=color, width=float(item.get('stroke_width', 1.6)))
+                shape.commit()
+            elif kind == 'draw':
+                pts = item.get('points') or []
+                if len(pts) > 1:
+                    shape = page.new_shape()
+                    shape.draw_polyline([fitz.Point(float(px), float(py)) for px, py in pts])
+                    shape.finish(color=color, width=float(item.get('stroke_width', 2)),
+                                 closePath=False)
+                    shape.commit()
+        title = secure_filename(str(data.get('title', 'edited_document'))) or 'edited_document'
+        doc.set_metadata({'title': title.replace('_', ' '), 'producer': 'LikePDF Studio'})
+        out_path = os.path.join(session_dir, 'final_edited_document.pdf')
+        doc.save(out_path, garbage=4, deflate=True)
         doc.close()
-
-        @after_this_request
-        def cleanup(response):
-            try:
-                shutil.rmtree(session_dir, ignore_errors=True)
-            except Exception as ex:
-                app.logger.error(f"Error purging session: {ex}")
-            return response
-
-        return send_file(
-            output_pdf_path,
-            as_attachment=True,
-            download_name="edited_document.pdf",
-            mimetype="application/pdf"
-        )
-
+        # Session stays alive so the user can keep editing / download again.
+        return send_file(out_path, as_attachment=True,
+                         download_name=f'{title}.pdf', mimetype='application/pdf')
     except Exception as e:
-        app.logger.error(f"Error compiling output PDF: {e}")
-        return jsonify({"error": f"Failed to apply modifications: {str(e)}"}), 500
+        app.logger.warning(f'apply-edit failed: {e}')
+        return jsonify({'error': 'Could not create the edited PDF. Please try again.'}), 500
 
 
 # ===========================================================================
@@ -712,7 +965,7 @@ def api_unlock_without_password():
             download_name=f"unlocked_{secure_filename(file.filename)}"
         )
     except Exception as e: 
-        return jsonify({"error": str(e)}), 500
+        return jsonify({"error": "Could not process this image. Try JPG, PNG or WEBP."}), 400
 
 @app.route('/api/unlock-pdf', methods=['POST'])
 def api_unlock_pdf():
@@ -720,7 +973,8 @@ def api_unlock_pdf():
     if err: return err
     pw = request.form.get('password') or ''
     try:
-        r = PdfReader(file)
+        data = file.read()
+        r = PdfReader(io.BytesIO(data))
         if r.is_encrypted and r.decrypt(pw) == 0:
             return jsonify({"error": "Wrong password. Please check the password and try again."}), 400
         w = PdfWriter()
@@ -729,7 +983,8 @@ def api_unlock_pdf():
         w.write(buf)
         buf.seek(0)
         return send_file(buf, mimetype='application/pdf', as_attachment=True, download_name='unlocked.pdf')
-    except Exception as e: return jsonify({"error": str(e)}), 400
+    except Exception:
+        return jsonify({"error": "Could not unlock this PDF. Check the file and password."}), 400
 
 
 @app.route('/api/protect-pdf', methods=['POST'])
@@ -739,8 +994,9 @@ def api_protect_pdf():
     pw = request.form.get('password')
     if not pw:
         return jsonify({"error": "Please enter a password to protect the PDF."}), 400
+    r, err = pdf_reader_or_error(file)
+    if err: return err
     try:
-        r = PdfReader(file)
         w = PdfWriter()
         for p in r.pages: w.add_page(p)
         w.encrypt(pw)
@@ -748,13 +1004,15 @@ def api_protect_pdf():
         w.write(buf)
         buf.seek(0)
         return send_file(buf, mimetype='application/pdf', as_attachment=True, download_name='protected.pdf')
-    except Exception as e: return jsonify({"error": str(e)}), 400
+    except Exception:
+        return jsonify({"error": "Could not protect this PDF. Please try again."}), 400
 
 
 @app.route('/api/pdf-to-word', methods=['POST'])
 def api_pdf_to_word():
-    file = request.files.get('pdf_file')
-    if not file: return "No file uploaded", 400
+    file = request.files.get('pdf_file') or request.files.get('file')
+    if not file or not file.filename:
+        return jsonify({"error": "Please choose a PDF file first."}), 400
     uid = uuid.uuid4().hex
     pdf_path = os.path.join(UPLOAD_FOLDER, uid + '.pdf')
     docx_path = os.path.join(OUTPUT_FOLDER, uid + '.docx')
@@ -768,7 +1026,8 @@ def api_pdf_to_word():
         os.remove(docx_path)
         return send_file(data, as_attachment=True, download_name='converted.docx',
                          mimetype='application/vnd.openxmlformats-officedocument.wordprocessingml.document')
-    except Exception as e: return str(e), 500
+    except Exception:
+        return jsonify({"error": "Could not convert this PDF to Word. It may be scanned, damaged or password-protected."}), 400
     finally:
         if os.path.exists(pdf_path): os.remove(pdf_path)
 
@@ -777,42 +1036,105 @@ def api_pdf_to_word():
 def api_compress_pdf():
     file, err = require_file()
     if err: return err
-    level = request.form.get('compression_level', '2')
+    level = str(request.form.get('compression_level', '2'))
+    settings = {'1': (200, 82), '2': (150, 68), '3': (110, 50)}
+    max_dpi, quality = settings.get(level, settings['2'])
     try:
-        reader = PdfReader(file)
-        writer = PdfWriter()
-        for p in reader.pages:
-            page = writer.add_page(p)
-            if level in ('2', '3'):
-                page.compress_content_streams()
-        buf = io.BytesIO()
-        writer.write(buf)
-        buf.seek(0)
-        return send_file(buf, mimetype='application/pdf', as_attachment=True, download_name=f"compressed_{file.filename}")
-    except Exception as e: return str(e), 500
+        data = file.read()
+        doc = fitz.open(stream=data, filetype='pdf')
+        if doc.needs_pass:
+            return jsonify({"error": "This PDF is password-protected. Unlock it first, then compress."}), 400
+        # Re-encode embedded images smaller (the real size saver)
+        seen = set()
+        for page in doc:
+            for img in page.get_images(full=True):
+                xref = img[0]
+                if xref in seen:
+                    continue
+                seen.add(xref)
+                try:
+                    pix = fitz.Pixmap(doc, xref)
+                    if pix.width < 80 or pix.height < 80:
+                        continue
+                    # scale so effective resolution is near max_dpi on an A4-ish page
+                    scale = min(1.0, (max_dpi * 8.27) / pix.width)
+                    if pix.n > 4:
+                        pix = fitz.Pixmap(fitz.csRGB, pix)
+                    pil = Image.frombytes('RGB' if pix.n >= 3 else 'L',
+                                          [pix.width, pix.height], pix.samples)
+                    if scale < 1.0:
+                        pil = pil.resize((max(1, int(pix.width * scale)),
+                                          max(1, int(pix.height * scale))),
+                                         Image.Resampling.LANCZOS)
+                    buf = io.BytesIO()
+                    pil.convert('RGB').save(buf, format='JPEG', quality=quality, optimize=True)
+                    doc.replace_image(xref, stream=buf.getvalue())
+                except Exception:
+                    continue
+        out = io.BytesIO()
+        doc.save(out, garbage=4, deflate=True, deflate_images=True, clean=True)
+        doc.close()
+        result = out.getvalue()
+        if len(result) >= len(data):
+            # Already optimised: return the smaller of the two, honestly named
+            result = data if len(data) <= len(result) else result
+        return send_file(io.BytesIO(result), mimetype='application/pdf',
+                         as_attachment=True,
+                         download_name=f"compressed_{secure_filename(file.filename) or 'document.pdf'}")
+    except Exception:
+        return jsonify({"error": "Could not compress this PDF. It may be damaged or password-protected."}), 400
 
 
 @app.route('/api/excel-to-pdf', methods=['POST'])
 def api_excel_to_pdf():
-    file = request.files.get('file')
+    file, err = require_file()
+    if err: return err
     try:
         wb = openpyxl.load_workbook(file, data_only=True)
-        ws = wb.active
-        rows = [[str(c) if c is not None else '' for c in row] for row in ws.iter_rows(values_only=True)]
-        rows = [r for r in rows if any(r)]
-        if not rows:
-            return jsonify({"error": "This Excel sheet appears to be empty."}), 400
-        cols = max(len(r) for r in rows)
-        style = ParagraphStyle('cell', fontSize=8, leading=10)
-        data = [[Paragraph((c or '').replace('&','&amp;').replace('<','&lt;'), style) for c in r] for r in rows]
+    except Exception:
+        return jsonify({"error": "Could not open this Excel file. Please upload a valid .xlsx file."}), 400
+    try:
+        from reportlab.lib.pagesizes import A4
+        from reportlab.platypus import PageBreak, Spacer
+        story = []
+        title_style = ParagraphStyle('sheet', fontSize=13, leading=16, spaceAfter=8)
+        cell_style = ParagraphStyle('cell', fontSize=8, leading=10)
+        for ws in wb.worksheets:
+            rows = []
+            for row in ws.iter_rows(values_only=True):
+                vals = ['' if c is None else (c.strftime('%d-%m-%Y') if hasattr(c, 'strftime') else str(c)) for c in row]
+                if any(v.strip() for v in vals):
+                    rows.append(vals)
+            if not rows:
+                continue
+            cols = max(len(r) for r in rows)
+            rows = [r + [''] * (cols - len(r)) for r in rows]
+            if len(wb.worksheets) > 1:
+                story.append(Paragraph(_html.escape(ws.title), title_style))
+            data = [[Paragraph(_html.escape(c), cell_style) for c in r] for r in rows]
+            avail = (landscape(A4)[0] if cols > 6 else A4[0]) - 72
+            table = Table(data, colWidths=[avail / cols] * cols, repeatRows=1)
+            table.setStyle(TableStyle([
+                ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
+                ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#0b3b5e')),
+                ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+                ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+                ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4),
+                ('TOPPADDING', (0, 0), (-1, -1), 3), ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
+            ]))
+            story.append(table)
+            story.append(Spacer(1, 14))
+        if not story:
+            return jsonify({"error": "This Excel file appears to be empty."}), 400
         buf = io.BytesIO()
-        doc = SimpleDocTemplate(buf, pagesize=landscape(letter) if cols > 6 else letter)
-        table = Table(data, repeatRows=1)
-        table.setStyle(TableStyle([('GRID', (0,0), (-1,-1), 1, colors.black)]))
-        doc.build([table])
+        wide = any(len(r) > 6 for ws in wb.worksheets for r in ws.iter_rows(values_only=True))
+        doc = SimpleDocTemplate(buf, pagesize=landscape(A4) if wide else A4,
+                                leftMargin=36, rightMargin=36, topMargin=36, bottomMargin=36)
+        doc.build(story)
         buf.seek(0)
         return send_file(buf, mimetype='application/pdf', as_attachment=True, download_name="converted.pdf")
-    except Exception as e: return str(e), 500
+    except Exception:
+        return jsonify({"error": "Could not convert this Excel file. Please check the sheet and try again."}), 400
 
 
 @app.route('/api/jpg-to-pdf', methods=['POST'])
@@ -820,21 +1142,27 @@ def api_jpg_to_pdf():
     uploaded_files = [f for f in request.files.getlist('files') if f and f.filename]
     if not uploaded_files:
         return jsonify({"error": "Please choose at least one image."}), 400
-    img_paths = []
-    pdf_path = os.path.join(OUTPUT_FOLDER, uuid.uuid4().hex + '.pdf')
+    if len(uploaded_files) > 50:
+        return jsonify({"error": "Maximum 50 images at a time."}), 400
     try:
+        doc = fitz.open()
         for f in uploaded_files:
-            p = os.path.join(UPLOAD_FOLDER, uuid.uuid4().hex + '_' + secure_filename(f.filename))
-            f.save(p)
-            img_paths.append(p)
-        with open(pdf_path, 'wb') as f: f.write(img2pdf.convert(img_paths))
-        with open(pdf_path, 'rb') as fh: data = io.BytesIO(fh.read())
-        os.remove(pdf_path)
-        return send_file(data, as_attachment=True, download_name='images_combined.pdf', mimetype='application/pdf')
-    except Exception as e: return str(e), 500
-    finally:
-        for p in img_paths:
-            if os.path.exists(p): os.remove(p)
+            with _open_image(f) as img:
+                img = to_rgb(img)
+                buf = io.BytesIO()
+                img.save(buf, format='JPEG', quality=92)
+                # A4 page, image fitted with margins, aspect preserved
+                page = doc.new_page(width=595, height=842)
+                rect = fitz.Rect(36, 36, 595 - 36, 842 - 36)
+                page.insert_image(rect, stream=buf.getvalue(), keep_proportion=True)
+        out = io.BytesIO()
+        doc.save(out, garbage=4, deflate=True)
+        doc.close()
+        out.seek(0)
+        return send_file(out, as_attachment=True, download_name='images_combined.pdf',
+                         mimetype='application/pdf')
+    except Exception:
+        return jsonify({"error": "Could not convert these images. Try JPG, PNG or WEBP files."}), 400
 
 
 @app.route('/api/merge-pdf', methods=['POST'])
@@ -845,13 +1173,15 @@ def api_merge_pdf():
     writer = PdfWriter()
     try:
         for f in uploaded_files:
-            reader = PdfReader(f)
+            reader, err = pdf_reader_or_error(f)
+            if err: return err
             for p in reader.pages: writer.add_page(p)
         buf = io.BytesIO()
         writer.write(buf)
         buf.seek(0)
         return send_file(buf, mimetype='application/pdf', as_attachment=True, download_name="merged.pdf")
-    except Exception as e: return str(e), 500
+    except Exception:
+        return jsonify({"error": "Could not merge these PDFs. Check every file is a valid, unlocked PDF."}), 400
 
 
 @app.route('/api/split-pdf', methods=['POST'])
@@ -859,8 +1189,9 @@ def api_split_pdf():
     file, err = require_file()
     if err: return err
     ranges = request.form.get('page_ranges', '')
+    reader, err = pdf_reader_or_error(file)
+    if err: return err
     try:
-        reader = PdfReader(file)
         writer = PdfWriter()
         total = len(reader.pages)
         if ranges:
@@ -886,7 +1217,8 @@ def api_split_pdf():
         writer.write(buf)
         buf.seek(0)
         return send_file(buf, mimetype='application/pdf', as_attachment=True, download_name="split.pdf")
-    except Exception as e: return str(e), 500
+    except Exception:
+        return jsonify({"error": "Could not split this PDF. Check the page ranges and try again."}), 400
 
 
 @app.route('/api/blur-to-clear', methods=['POST'])
@@ -912,7 +1244,7 @@ def api_blur_to_clear():
         pil_img.save(buf, format='JPEG', quality=95)
         buf.seek(0)
         return send_file(buf, mimetype='image/jpeg', as_attachment=True, download_name='cleared.jpg')
-    except Exception as e: return jsonify({"error": str(e)}), 500
+    except Exception as e: return jsonify({"error": "Could not process this image. Try JPG, PNG or WEBP."}), 400
 
 
 @app.route('/api/full-hd-photo', methods=['POST'])
@@ -920,7 +1252,7 @@ def api_full_hd_photo():
     file, err = require_file()
     if err: return err
     try:
-        with Image.open(file) as img:
+        with _open_image(file) as img:
             img = to_rgb(img)
             w, h = img.size
             scale = min(2.0, 3840 / max(w, h)) if max(w, h) else 1
@@ -930,15 +1262,16 @@ def api_full_hd_photo():
             hd_img.save(buf, format='JPEG', quality=95)
             buf.seek(0)
             return send_file(buf, mimetype='image/jpeg', as_attachment=True, download_name='hd.jpg')
-    except Exception as e: return jsonify({"error": str(e)}), 500
+    except Exception as e: return jsonify({"error": "Could not process this image. Try JPG, PNG or WEBP."}), 400
 
 
 @app.route('/api/watermark-remover', methods=['POST'])
 def api_watermark_remover():
     file, err = require_file()
     if err: return err
+    reader, err = pdf_reader_or_error(file)
+    if err: return err
     try:
-        reader = PdfReader(file)
         writer = PdfWriter()
         for page in reader.pages:
             if "/Annots" in page: del page["/Annots"]
@@ -947,7 +1280,8 @@ def api_watermark_remover():
         writer.write(buf)
         buf.seek(0)
         return send_file(buf, mimetype='application/pdf', as_attachment=True, download_name='clean.pdf')
-    except Exception as e: return jsonify({"error": str(e)}), 500
+    except Exception:
+        return jsonify({"error": "Could not process this PDF. It may be damaged or password-protected."}), 400
 
 
 @app.route('/api/rotate-pdf', methods=['POST'])
@@ -956,31 +1290,36 @@ def api_rotate_pdf():
     if err: return err
     angle = clamp_int(request.form.get('angle', 90), 90, -270, 270)
     if angle % 90 != 0: angle = 90
+    r, err = pdf_reader_or_error(file)
+    if err: return err
     try:
-        r = PdfReader(file)
         w = PdfWriter()
         for p in r.pages: w.add_page(p.rotate(angle))
         buf = io.BytesIO()
         w.write(buf)
         buf.seek(0)
         return send_file(buf, mimetype='application/pdf', as_attachment=True, download_name='rotated.pdf')
-    except Exception as e: return jsonify({"error": str(e)}), 500
+    except Exception:
+        return jsonify({"error": "Could not rotate this PDF. Please try again."}), 400
 
 
 @app.route('/api/resize-image', methods=['POST'])
 def api_resize_image():
     file, err = require_file()
     if err: return err
-    w = clamp_int(request.form.get('width', 1920), 1920, 1, 8000)
-    h = clamp_int(request.form.get('height', 1080), 1080, 1, 8000)
+    w = clamp_int(request.form.get('width', 0), 0, 0, 8000)
+    h = clamp_int(request.form.get('height', 0), 0, 0, 8000)
     try:
-        with Image.open(file) as img:
-            res = to_rgb(img).resize((w, h), Image.Resampling.LANCZOS)
+        with _open_image(file) as img:
+            src = to_rgb(img)
+            if w and not h: h = max(1, round(src.height * w / src.width))
+            if h and not w: w = max(1, round(src.width * h / src.height))
+            res = src.resize((w or src.width, h or src.height), Image.Resampling.LANCZOS)
             buf = io.BytesIO()
             res.save(buf, format='JPEG', quality=95)
             buf.seek(0)
             return send_file(buf, mimetype='image/jpeg', as_attachment=True, download_name='resized.jpg')
-    except Exception as e: return jsonify({"error": str(e)}), 500
+    except Exception as e: return jsonify({"error": "Could not process this image. Try JPG, PNG or WEBP."}), 400
 
 
 @app.route('/api/compress-image', methods=['POST'])
@@ -989,12 +1328,12 @@ def api_compress_image():
     if err: return err
     q = clamp_int(request.form.get('quality', 80), 80, 10, 100)
     try:
-        with Image.open(file) as img:
+        with _open_image(file) as img:
             buf = io.BytesIO()
             to_rgb(img).save(buf, format='JPEG', optimize=True, quality=q)
             buf.seek(0)
             return send_file(buf, mimetype='image/jpeg', as_attachment=True, download_name='compressed.jpg')
-    except Exception as e: return jsonify({"error": str(e)}), 500
+    except Exception as e: return jsonify({"error": "Could not process this image. Try JPG, PNG or WEBP."}), 400
 
 
 @app.route('/api/convert-image', methods=['POST'])
@@ -1006,13 +1345,14 @@ def api_convert_image():
         return jsonify({"error": "Please choose JPG, PNG, WEBP or BMP."}), 400
     if fmt == 'JPG': fmt = 'JPEG'
     try:
-        with Image.open(file) as img:
+        with _open_image(file) as img:
             if fmt in ('JPEG', 'BMP'): img = to_rgb(img)
+            elif img.mode == 'P': img = img.convert('RGBA')
             buf = io.BytesIO()
             img.save(buf, format=fmt, quality=95) if fmt in ('JPEG','WEBP') else img.save(buf, format=fmt)
             buf.seek(0)
             return send_file(buf, mimetype=f'image/{fmt.lower()}', as_attachment=True, download_name=f'converted.{fmt.lower()}')
-    except Exception as e: return jsonify({"error": str(e)}), 500
+    except Exception as e: return jsonify({"error": "Could not process this image. Try JPG, PNG or WEBP."}), 400
 
 
 
