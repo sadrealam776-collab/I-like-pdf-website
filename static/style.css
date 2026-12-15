@@ -1,69 +1,127 @@
-/* 1. Global Styles & Animated Aurora Background */
-body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
-    background-size: 400% 400%;
-    animation: aurora 15s ease infinite;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+/* LikePDF brand theme — deep navy gradient, red PDF badge, amber accents.
+   Reference style: #0b3b5e -> teal-blue, white bold headings, pill badges,
+   clean white cards, soft circle decorations. Loaded sitewide via safe_render. */
+:root{
+  --lp-navy:#0b3b5e; --lp-navy2:#0e4d73; --lp-teal:#12739b;
+  --lp-red:#e5322d; --lp-amber:#f7b731; --lp-amber2:#ffd166;
+  --lp-ink:#16324a; --lp-muted:#5b7186; --lp-bg:#eef4f8;
 }
-
-@keyframes aurora {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif!important;
+  background:var(--lp-bg)!important;color:var(--lp-ink)!important;
+  margin:0;min-height:100vh;
 }
+::selection{background:var(--lp-amber);color:var(--lp-navy)}
 
-/* 2. Container for Tools */
-.tool-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* Desktop par 3 columns */
-    gap: 30px;
-    padding: 40px;
-    max-width: 1200px;
+/* ---------- Header: navy gradient bar, red PDF badge ---------- */
+header{
+  background:linear-gradient(100deg,var(--lp-navy) 0%,var(--lp-navy2) 55%,var(--lp-teal) 130%)!important;
+  border-bottom:3px solid var(--lp-amber)!important;color:#fff!important;
+  box-shadow:0 6px 24px rgba(11,59,94,.28)!important;
+  flex-wrap:wrap!important;row-gap:8px!important;position:relative;overflow:hidden;
 }
+header::after{content:"";position:absolute;right:-70px;top:-90px;width:220px;height:220px;
+  border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+header a{color:#fff!important;position:relative;z-index:1}
+header nav{flex-wrap:wrap!important;row-gap:6px!important}
+header nav a{color:#dceef7!important;font-weight:600}
+header nav a:hover{color:var(--lp-amber2)!important}
+header a>div:first-child,.brand-logo-box{
+  background:var(--lp-red)!important;border-radius:10px!important;color:#fff!important;
+  font-weight:800!important;letter-spacing:.02em;box-shadow:0 4px 12px rgba(229,50,45,.45)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:42px;height:42px;flex:0 0 42px;font-size:12px!important}
+header a>div:first-child i{display:none!important}
+header a>div:first-child::after{content:"PDF";font-size:12px;font-weight:800;color:#fff}
+header a span{color:#fff!important}
+header a span span{color:var(--lp-amber)!important}
+header a .text-pink-600,header a [class*="tracking-widest"]{color:var(--lp-amber2)!important}
+header nav a:last-child{background:var(--lp-amber)!important;color:var(--lp-navy)!important;
+  padding:7px 16px;border-radius:12px}
+header nav a:last-child:hover{background:var(--lp-amber2)!important;color:var(--lp-navy)!important}
 
-/* 3. Glassmorphism Card Style */
-.glass-card {
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 20px;
-    padding: 30px;
-    text-align: center;
-    transition: transform 0.3s ease;
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-}
+/* ---------- Brand strip under header (injected sitewide) ---------- */
+.lp-strip{
+  background:linear-gradient(100deg,var(--lp-navy) 0%,var(--lp-navy2) 55%,var(--lp-teal) 130%);
+  color:#fff;padding:14px 20px 18px;position:relative;overflow:hidden;text-align:center}
+.lp-strip::before,.lp-strip::after{content:"";position:absolute;border-radius:50%;
+  background:rgba(255,255,255,.09);pointer-events:none}
+.lp-strip::before{width:180px;height:180px;left:-60px;bottom:-110px}
+.lp-strip::after{width:240px;height:240px;right:-80px;top:-140px}
+.lp-strip .lp-tag{color:var(--lp-amber2);font-weight:700;font-size:15px;position:relative;z-index:1}
+.lp-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;position:relative;z-index:1}
+.lp-pill{border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;
+  padding:5px 16px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.06)}
 
-.glass-card:hover {
-    transform: translateY(-10px);
-}
+/* ---------- Homepage hero ---------- */
+.lp-hero{
+  background:linear-gradient(115deg,var(--lp-navy) 0%,var(--lp-navy2) 55%,var(--lp-teal) 125%)!important;
+  border:none!important;color:#fff!important;position:relative;overflow:hidden;
+  box-shadow:0 18px 44px rgba(11,59,94,.30)!important}
+.lp-hero::before,.lp-hero::after{content:"";position:absolute;border-radius:50%;
+  background:rgba(255,255,255,.09);pointer-events:none}
+.lp-hero::before{width:300px;height:300px;right:-90px;top:-150px}
+.lp-hero::after{width:220px;height:220px;left:-80px;bottom:-130px}
+.lp-hero h1{color:#fff!important;font-weight:800!important;position:relative;z-index:1}
+.lp-hero h1 .lp-amber{color:var(--lp-amber)}
+.lp-hero>p{color:#dceef7!important;position:relative;z-index:1}
+.lp-hero .lp-tagline{color:var(--lp-amber2)!important;font-weight:700;font-size:17px;margin:-2px 0 14px;position:relative;z-index:1}
+.lp-hero .lp-pills{margin:0 0 22px}
+#dropZoneContainer{background:rgba(255,255,255,.97)!important;border-color:var(--lp-amber)!important;position:relative;z-index:1}
+#dropZoneContainer:hover{background:#fff!important}
+.lp-hero .lp-trust{background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important;position:relative;z-index:1}
 
-/* 4. MOBILE VIEW (Phone Type) - Sabse important */
-@media screen and (max-width: 768px) {
-    .tool-grid {
-        grid-template-columns: 1fr; /* Mobile par ek ke niche ek cards */
-        padding: 20px;
-        width: 90%;
-    }
+/* ---------- Cards, headings, buttons ---------- */
+main h1,main h2{color:var(--lp-navy)!important;font-weight:800!important}
+.lp-hero h1{color:#fff!important}
+.tool-card{background:#fff!important;border:1.5px solid #dbe7f0!important;border-radius:18px!important;
+  box-shadow:0 4px 16px rgba(11,59,94,.06)}
+.tool-card:hover{transform:translateY(-3px);border-color:var(--lp-amber)!important;
+  box-shadow:0 14px 30px rgba(11,59,94,.14)!important}
+.tool-card h3{color:var(--lp-navy)!important}
+main section.bg-white,main div.bg-white{border-color:#dbe7f0!important;
+  box-shadow:0 6px 22px rgba(11,59,94,.07)!important}
+button[type=submit],.btn-primary{
+  background:linear-gradient(100deg,var(--lp-navy),var(--lp-teal))!important;color:#fff!important;
+  font-weight:700!important;border-radius:14px!important;border:none!important;
+  box-shadow:0 8px 20px rgba(11,59,94,.28)!important}
+button[type=submit]:hover,.btn-primary:hover{filter:brightness(1.12)}
+a.bg-sky-600,span.bg-sky-600,button.bg-sky-600{background:var(--lp-red)!important;color:#fff!important}
+a.bg-sky-600:hover,button.bg-sky-600:hover{background:#c92621!important}
+.text-sky-600{color:var(--lp-teal)!important}
+.border-sky-400{border-color:var(--lp-amber)!important}
+input[type=file]{border-color:#c9dcea!important}
+input[type=file]::file-selector-button{background:#e3f0f8!important;color:var(--lp-navy)!important;
+  border:none;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+select,input[type=text],input[type=number],input[type=email],textarea{
+  border:1.5px solid #c9dcea!important;border-radius:12px!important}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--lp-amber)!important;outline-offset:1px}
 
-    .glass-card {
-        padding: 20px;
-    }
+/* Featured editor banner -> navy/amber */
+main section.bg-gradient-to-r{
+  background:linear-gradient(115deg,var(--lp-navy) 0%,var(--lp-navy2) 55%,var(--lp-teal) 125%)!important;
+  position:relative;overflow:hidden}
+main section.bg-gradient-to-r h2{color:#fff!important}
+main section.bg-gradient-to-r p{color:#dceef7!important}
 
-    h1 {
-        font-size: 24px;
-        text-align: center;
-    }
+/* ---------- Footer: navy ---------- */
+footer{background:linear-gradient(100deg,var(--lp-navy),var(--lp-navy2))!important;
+  color:#cfe4f1!important;border-top:3px solid var(--lp-amber)!important}
+footer a{color:#fff!important}
+footer a:hover{color:var(--lp-amber2)!important}
+footer p{color:#cfe4f1!important}
 
-    /* Upload Button for Mobile */
-    .btn-primary {
-        width: 100%;
-        height: 50px;
-        font-size: 18px;
-    }
+/* ---------- Mobile: nav wraps/scrolls, no overflow ---------- */
+@media (max-width:768px){
+  header{padding:12px 16px!important}
+  header nav{gap:12px!important;font-size:13px!important;width:100%;
+    justify-content:flex-start!important;overflow-x:auto;white-space:nowrap;
+    -webkit-overflow-scrolling:touch;padding-bottom:2px}
+  header nav a{flex:0 0 auto}
+  .lp-strip .lp-tag{font-size:13.5px}
+  .lp-pill{font-size:11.5px;padding:4px 12px}
+  .lp-hero{padding:28px 18px!important}
+  .lp-hero h1{font-size:27px!important;line-height:1.2}
+  main{padding-left:14px!important;padding-right:14px!important}
 }

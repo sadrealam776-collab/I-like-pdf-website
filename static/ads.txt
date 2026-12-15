@@ -1,0 +1,4 @@
+# LikePDF ads.txt placeholder.
+# After AdSense approval, replace this file with your real line, e.g.:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Do not publish a publisher ID that is not yours.

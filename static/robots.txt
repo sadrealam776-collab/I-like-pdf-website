@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://ilikepdf-tool.onrender.com/sitemap.xml
+
+Sitemap: https://likepdf.in/sitemap.xml
