@@ -125,3 +125,41 @@ footer p{color:#cfe4f1!important}
   .lp-hero h1{font-size:27px!important;line-height:1.2}
   main{padding-left:14px!important;padding-right:14px!important}
 }
+
+/* ---------- Highlighted app install link ---------- */
+.lp-app-link{
+  display:inline-flex!important;align-items:center;gap:8px;
+  background:linear-gradient(100deg,#f7b731,#ffd166)!important;color:#0b3b5e!important;
+  font-weight:800!important;font-size:14px;padding:10px 20px;border-radius:999px;
+  text-decoration:none!important;border:2px solid #fff;
+  box-shadow:0 0 0 3px rgba(247,183,49,.55),0 10px 24px rgba(0,0,0,.30);
+  animation:lpPulse 1.8s ease-in-out infinite;position:relative;z-index:2}
+.lp-app-link:hover{filter:brightness(1.06)}
+@keyframes lpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.lp-app-wrap{margin-top:14px;position:relative;z-index:2}
+.lp-app-float{position:fixed;left:14px;bottom:14px;z-index:9998;font-size:13px;padding:10px 16px}
+@media (max-width:768px){.lp-app-float{bottom:12px;left:12px;font-size:12.5px;padding:9px 14px}}
+
+/* ---------- Tool status / toast / install modal ---------- */
+.lp-status{display:none;margin-top:12px;padding:11px 14px;border-radius:12px;
+  font-size:13px;line-height:1.5;text-align:left;word-break:break-word}
+.lp-status.info{display:block;background:#e3f0f8;color:#0b3b5e;border:1px solid #b9d6ea}
+.lp-status.ok{display:block;background:#e6f7ec;color:#14532d;border:1px solid #9fd8b4}
+.lp-status.error{display:block;background:#fdecec;color:#7f1d1d;border:1px solid #f3b3b3}
+.lp-status a{color:#0b6fa4;font-weight:700}
+.lp-toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,16px);z-index:10000;
+  background:#0b3b5e;color:#fff;padding:12px 18px;border-radius:14px;font-size:13.5px;font-weight:600;
+  box-shadow:0 14px 34px rgba(0,0,0,.35);opacity:0;transition:all .3s;max-width:92vw;text-align:center}
+.lp-toast.show{opacity:1;transform:translate(-50%,0)}
+.lp-toast.ok{background:#14713c}
+.lp-modal-bg{position:fixed;inset:0;background:rgba(4,26,42,.62);z-index:10001;
+  display:flex;align-items:center;justify-content:center;padding:18px}
+.lp-modal{background:#fff;border-radius:22px;padding:28px 26px;max-width:400px;width:100%;
+  text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);color:#16324a}
+.lp-modal-badge{background:#e5322d;color:#fff;font-weight:800;width:54px;height:54px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:15px}
+.lp-modal h2{margin:0 0 8px;font-size:20px;color:#0b3b5e}
+.lp-modal p{margin:0 0 14px;font-size:14px;color:#5b7186}
+.lp-modal ol{text-align:left;font-size:14px;line-height:1.9;margin:0 0 18px;padding-left:22px}
+.lp-modal-btn{background:linear-gradient(100deg,#f7b731,#ffd166);color:#0b3b5e;border:none;
+  font-weight:800;font-size:15px;padding:12px 34px;border-radius:999px;cursor:pointer}
