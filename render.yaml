@@ -3,7 +3,8 @@ services:
     name: likepdf
     env: python
     buildCommand: "./build.sh"
-    startCommand: "gunicorn app:app"
+    startCommand: "gunicorn app:app --workers 2 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT"
+    healthCheckPath: /healthz
     envVars:
       - key: PYTHON_VERSION
         value: 3.10.0
