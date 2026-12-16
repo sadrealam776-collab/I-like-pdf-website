@@ -382,6 +382,16 @@ def sitemap_xml():
         {"url": "guides/ssc-photo-with-name-and-date-guide", "priority": "0.7", "change": "monthly"},
         {"url": "guides/compress-image-to-20kb-for-ssc", "priority": "0.7", "change": "monthly"},
         {"url": "guides/signature-size-for-bank-exams", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/id-card-front-back-one-page", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/upsc-triple-signature-how-to-make", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/exam-age-eligibility-cut-off-date", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/cgpa-to-percentage-formula", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/rent-receipt-for-hra", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/gst-invoice-format-india", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/upi-qr-code-for-shop", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/document-scan-enhance-photo-to-pdf", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/read-pdf-aloud-text-to-speech", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/creator-image-sizes-youtube-instagram", "priority": "0.7", "change": "monthly"},
         {"url": "app", "priority": "0.7", "change": "monthly"},
         {"url": "about", "priority": "0.5", "change": "monthly"},
         {"url": "faq", "priority": "0.6", "change": "monthly"},
@@ -514,6 +524,8 @@ GUIDE_SLUGS = [
     'compress-video-for-whatsapp', 'mp4-to-mp3-online', 'blur-video-to-hd',
     'ssc-photo-with-name-and-date-guide', 'compress-image-to-20kb-for-ssc',
     'signature-size-for-bank-exams',
+    'id-card-front-back-one-page', 'upsc-triple-signature-how-to-make', 'exam-age-eligibility-cut-off-date', 'cgpa-to-percentage-formula', 'rent-receipt-for-hra',
+    'gst-invoice-format-india', 'upi-qr-code-for-shop', 'document-scan-enhance-photo-to-pdf', 'read-pdf-aloud-text-to-speech', 'creator-image-sizes-youtube-instagram',
 ]
 
 @app.route('/guides')
