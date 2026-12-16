@@ -163,7 +163,7 @@ def ads_txt():
 
 # Sitewide header home symbol + all-tools sidebar (injected by safe_render)
 LP_HEAD_BTNS = '<div class="lp-head-btns"><a class="lp-home-btn" href="/" aria-label="Home" title="Home">&#8962;</a><button class="lp-menu-btn" id="lpMenuBtn" type="button" aria-label="Open all tools menu" aria-controls="lpSidebar" aria-expanded="false">&#9776;</button></div>'
-LP_SIDEBAR = '<div class="lp-side-overlay" id="lpSideOverlay" hidden></div><aside class="lp-sidebar" id="lpSidebar" aria-label="All tools menu" aria-hidden="true"><div class="lp-side-head"><a class="lp-side-brand" href="/" aria-label="Home"><span class="lp-side-badge">PDF</span><span>Like<span style="color:#f7b731">PDF</span></span></a><button class="lp-side-close" id="lpSideClose" type="button" aria-label="Close menu">&times;</button></div><input class="lp-side-search" id="lpSideSearch" type="search" placeholder="Search tools..." aria-label="Search tools"><nav class="lp-side-nav"><div class="lp-side-group"><h3>PDF Tools</h3><a class="lp-side-link" href="/edit-pdf">Edit PDF</a><a class="lp-side-link" href="/merge-pdf">Merge PDF</a><a class="lp-side-link" href="/split-pdf">Split PDF</a><a class="lp-side-link" href="/compress-pdf">Compress PDF</a><a class="lp-side-link" href="/compress-pdf-to-100kb">Compress PDF to 100KB</a><a class="lp-side-link" href="/compress-pdf-to-200kb">Compress PDF to 200KB</a><a class="lp-side-link" href="/compress-pdf-to-500kb">Compress PDF to 500KB</a><a class="lp-side-link" href="/jpg-to-pdf">JPG to PDF</a><a class="lp-side-link" href="/pdf-to-jpg">PDF to JPG</a><a class="lp-side-link" href="/pdf-to-word">PDF to Word</a><a class="lp-side-link" href="/word-to-pdf">Word to PDF</a><a class="lp-side-link" href="/excel-to-pdf">Excel to PDF</a><a class="lp-side-link" href="/remove-pdf-pages">Remove PDF Pages</a><a class="lp-side-link" href="/add-page-numbers-pdf">Add Page Numbers</a><a class="lp-side-link" href="/protect-pdf">Protect PDF</a><a class="lp-side-link" href="/unlock-pdf">Unlock PDF</a><a class="lp-side-link" href="/unlock-pdf-without-password">Remove PDF Restrictions</a><a class="lp-side-link" href="/rotate-pdf">Rotate PDF</a><a class="lp-side-link" href="/watermark-remover">Remove Watermark</a></div><div class="lp-side-group"><h3>Image Tools</h3><a class="lp-side-link" href="/compress-image-to-kb">Compress Image to KB</a><a class="lp-side-link" href="/compress-image-to-20kb">Compress Image to 20KB</a><a class="lp-side-link" href="/compress-image-to-50kb">Compress Image to 50KB</a><a class="lp-side-link" href="/compress-image-to-100kb">Compress Image to 100KB</a><a class="lp-side-link" href="/passport-photo">Passport Photo</a><a class="lp-side-link" href="/signature-resize">Signature Resize</a><a class="lp-side-link" href="/signature-resize-10-20kb">Signature 10-20KB</a><a class="lp-side-link" href="/ssc-photo-with-name-and-date">SSC Photo Name & Date</a><a class="lp-side-link" href="/pan-card-photo-signature-resize">PAN Photo & Signature</a><a class="lp-side-link" href="/thumb-impression-resize">Thumb Impression</a><a class="lp-side-link" href="/handwritten-declaration-resize">Declaration Resize</a><a class="lp-side-link" href="/photo-background-white">White Background</a><a class="lp-side-link" href="/crop-image">Crop Image</a><a class="lp-side-link" href="/resize-image-pixels">Resize to Pixels</a><a class="lp-side-link" href="/image-to-text">Image to Text</a><a class="lp-side-link" href="/resize-image">Resize Image</a><a class="lp-side-link" href="/compress-image">Compress Image</a><a class="lp-side-link" href="/convert-image">Convert Image</a><a class="lp-side-link" href="/blur-to-clear">Blur to Clear</a><a class="lp-side-link" href="/full-hd-photo">Full HD Photo</a></div><div class="lp-side-group"><h3>Video Tools</h3><a class="lp-side-link" href="/compress-video">Compress Video</a><a class="lp-side-link" href="/trim-video">Trim Video</a><a class="lp-side-link" href="/mp4-to-mp3">MP4 to MP3</a><a class="lp-side-link" href="/video-to-gif">Video to GIF</a><a class="lp-side-link" href="/resize-video">Resize Video</a><a class="lp-side-link" href="/mute-video">Mute Video</a><a class="lp-side-link" href="/video-speed">Video Speed</a><a class="lp-side-link" href="/merge-videos">Merge Videos</a><a class="lp-side-link" href="/add-text-to-video">Add Text to Video</a><a class="lp-side-link" href="/blur-video-to-hd">Blur Video to HD</a><a class="lp-side-link" href="/clean-video">Clean Video</a></div><div class="lp-side-group"><h3>Exam & Form Tools</h3><a class="lp-side-link" href="/ssc-photo-with-name-and-date">SSC Photo Name & Date</a><a class="lp-side-link" href="/signature-resize-10-20kb">Signature 10-20KB</a><a class="lp-side-link" href="/pan-card-photo-signature-resize">PAN Photo & Signature</a><a class="lp-side-link" href="/thumb-impression-resize">Thumb Impression</a><a class="lp-side-link" href="/handwritten-declaration-resize">Declaration Resize</a><a class="lp-side-link" href="/compress-image-to-20kb">Photo to 20KB</a><a class="lp-side-link" href="/passport-photo">Passport Photo</a></div><div class="lp-side-group"><h3>More</h3><a class="lp-side-link" href="/guides">Blog / Guides</a><a class="lp-side-link" href="/faq">FAQ</a><a class="lp-side-link" href="/about">About</a><a class="lp-side-link" href="/contact">Contact</a><a class="lp-side-link" href="/app">Install App</a><a class="lp-side-link" href="/privacy-policy">Privacy Policy</a><a class="lp-side-link" href="/terms-of-service">Terms of Service</a></div></nav><p class="lp-side-empty" id="lpSideEmpty" hidden>No tool found. Try another word.</p></aside>'
+LP_SIDEBAR = '<div class="lp-side-overlay" id="lpSideOverlay" hidden></div><aside class="lp-sidebar" id="lpSidebar" aria-label="All tools menu" aria-hidden="true"><div class="lp-side-head"><a class="lp-side-brand" href="/" aria-label="Home"><span class="lp-side-badge">PDF</span><span>Like<span style="color:#f7b731">PDF</span></span></a><button class="lp-side-close" id="lpSideClose" type="button" aria-label="Close menu">&times;</button></div><input class="lp-side-search" id="lpSideSearch" type="search" placeholder="Search tools..." aria-label="Search tools"><nav class="lp-side-nav"><div class="lp-side-group"><h3>PDF Tools</h3><a class="lp-side-link" href="/edit-pdf">Edit PDF</a><a class="lp-side-link" href="/merge-pdf">Merge PDF</a><a class="lp-side-link" href="/split-pdf">Split PDF</a><a class="lp-side-link" href="/compress-pdf">Compress PDF</a><a class="lp-side-link" href="/compress-pdf-to-100kb">Compress PDF to 100KB</a><a class="lp-side-link" href="/compress-pdf-to-200kb">Compress PDF to 200KB</a><a class="lp-side-link" href="/compress-pdf-to-500kb">Compress PDF to 500KB</a><a class="lp-side-link" href="/jpg-to-pdf">JPG to PDF</a><a class="lp-side-link" href="/pdf-to-jpg">PDF to JPG</a><a class="lp-side-link" href="/pdf-to-word">PDF to Word</a><a class="lp-side-link" href="/word-to-pdf">Word to PDF</a><a class="lp-side-link" href="/excel-to-pdf">Excel to PDF</a><a class="lp-side-link" href="/remove-pdf-pages">Remove PDF Pages</a><a class="lp-side-link" href="/add-page-numbers-pdf">Add Page Numbers</a><a class="lp-side-link" href="/protect-pdf">Protect PDF</a><a class="lp-side-link" href="/unlock-pdf">Unlock PDF</a><a class="lp-side-link" href="/unlock-pdf-without-password">Remove PDF Restrictions</a><a class="lp-side-link" href="/rotate-pdf">Rotate PDF</a><a class="lp-side-link" href="/watermark-remover">Remove Watermark</a></div><div class="lp-side-group"><h3>Image Tools</h3><a class="lp-side-link" href="/compress-image-to-kb">Compress Image to KB</a><a class="lp-side-link" href="/compress-image-to-20kb">Compress Image to 20KB</a><a class="lp-side-link" href="/compress-image-to-50kb">Compress Image to 50KB</a><a class="lp-side-link" href="/compress-image-to-100kb">Compress Image to 100KB</a><a class="lp-side-link" href="/passport-photo">Passport Photo</a><a class="lp-side-link" href="/signature-resize">Signature Resize</a><a class="lp-side-link" href="/signature-resize-10-20kb">Signature 10-20KB</a><a class="lp-side-link" href="/ssc-photo-with-name-and-date">SSC Photo Name & Date</a><a class="lp-side-link" href="/pan-card-photo-signature-resize">PAN Photo & Signature</a><a class="lp-side-link" href="/thumb-impression-resize">Thumb Impression</a><a class="lp-side-link" href="/handwritten-declaration-resize">Declaration Resize</a><a class="lp-side-link" href="/photo-background-white">White Background</a><a class="lp-side-link" href="/crop-image">Crop Image</a><a class="lp-side-link" href="/resize-image-pixels">Resize to Pixels</a><a class="lp-side-link" href="/image-to-text">Image to Text</a><a class="lp-side-link" href="/resize-image">Resize Image</a><a class="lp-side-link" href="/compress-image">Compress Image</a><a class="lp-side-link" href="/convert-image">Convert Image</a><a class="lp-side-link" href="/blur-to-clear">Blur to Clear</a><a class="lp-side-link" href="/full-hd-photo">Full HD Photo</a></div><div class="lp-side-group"><h3>Video Tools</h3><a class="lp-side-link" href="/compress-video">Compress Video</a><a class="lp-side-link" href="/trim-video">Trim Video</a><a class="lp-side-link" href="/mp4-to-mp3">MP4 to MP3</a><a class="lp-side-link" href="/video-to-gif">Video to GIF</a><a class="lp-side-link" href="/resize-video">Resize Video</a><a class="lp-side-link" href="/mute-video">Mute Video</a><a class="lp-side-link" href="/video-speed">Video Speed</a><a class="lp-side-link" href="/merge-videos">Merge Videos</a><a class="lp-side-link" href="/add-text-to-video">Add Text to Video</a><a class="lp-side-link" href="/blur-video-to-hd">Blur Video to HD</a><a class="lp-side-link" href="/clean-video">Clean Video</a></div><div class="lp-side-group"><h3>Exam & Form Tools</h3><a class="lp-side-link" href="/ssc-photo-with-name-and-date">SSC Photo Name & Date</a><a class="lp-side-link" href="/signature-resize-10-20kb">Signature 10-20KB</a><a class="lp-side-link" href="/pan-card-photo-signature-resize">PAN Photo & Signature</a><a class="lp-side-link" href="/thumb-impression-resize">Thumb Impression</a><a class="lp-side-link" href="/handwritten-declaration-resize">Declaration Resize</a><a class="lp-side-link" href="/compress-image-to-20kb">Photo to 20KB</a><a class="lp-side-link" href="/passport-photo">Passport Photo</a></div><div class="lp-side-group"><h3>New Useful Tools</h3><a class="lp-side-link" href="/id-card-front-back">ID Front & Back</a><a class="lp-side-link" href="/upsc-triple-signature">UPSC Triple Signature</a><a class="lp-side-link" href="/exam-age-eligibility-calculator">Exam Age Calculator</a><a class="lp-side-link" href="/cgpa-percentage-calculator">CGPA Calculator</a><a class="lp-side-link" href="/rent-receipt-generator">Rent Receipt Generator</a><a class="lp-side-link" href="/gst-invoice-generator">GST Invoice Generator</a><a class="lp-side-link" href="/upi-qr-code-generator">UPI QR Generator</a><a class="lp-side-link" href="/document-scan-enhance">Document Scan Enhance</a><a class="lp-side-link" href="/read-pdf-aloud">Read PDF Aloud</a><a class="lp-side-link" href="/creator-image-sizes">Creator Image Sizes</a></div><div class="lp-side-group"><h3>More</h3><a class="lp-side-link" href="/guides">Blog / Guides</a><a class="lp-side-link" href="/faq">FAQ</a><a class="lp-side-link" href="/about">About</a><a class="lp-side-link" href="/contact">Contact</a><a class="lp-side-link" href="/app">Install App</a><a class="lp-side-link" href="/privacy-policy">Privacy Policy</a><a class="lp-side-link" href="/terms-of-service">Terms of Service</a></div></nav><p class="lp-side-empty" id="lpSideEmpty" hidden>No tool found. Try another word.</p></aside>'
 
 def safe_render(template_name: str) -> str:
     template_path = os.path.join(app.root_path, 'templates', template_name)
@@ -355,6 +355,16 @@ def sitemap_xml():
         {"url": "add-text-to-video", "priority": "0.9", "change": "weekly"},
         {"url": "blur-video-to-hd", "priority": "0.9", "change": "weekly"},
         {"url": "clean-video", "priority": "0.9", "change": "weekly"},
+        {"url": "id-card-front-back", "priority": "0.9", "change": "weekly"},
+        {"url": "upsc-triple-signature", "priority": "0.9", "change": "weekly"},
+        {"url": "exam-age-eligibility-calculator", "priority": "0.9", "change": "weekly"},
+        {"url": "cgpa-percentage-calculator", "priority": "0.9", "change": "weekly"},
+        {"url": "rent-receipt-generator", "priority": "0.9", "change": "weekly"},
+        {"url": "gst-invoice-generator", "priority": "0.9", "change": "weekly"},
+        {"url": "upi-qr-code-generator", "priority": "0.9", "change": "weekly"},
+        {"url": "document-scan-enhance", "priority": "0.9", "change": "weekly"},
+        {"url": "read-pdf-aloud", "priority": "0.9", "change": "weekly"},
+        {"url": "creator-image-sizes", "priority": "0.9", "change": "weekly"},
         {"url": "guides", "priority": "0.8", "change": "weekly"},
         {"url": "guides/compress-photo-to-20kb-50kb", "priority": "0.7", "change": "monthly"},
         {"url": "guides/passport-photo-size-india", "priority": "0.7", "change": "monthly"},
@@ -483,6 +493,9 @@ LANDING_PAGES = [
     'compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'compress-pdf-to-500kb',
     'pan-card-photo-signature-resize',
     'thumb-impression-resize', 'handwritten-declaration-resize', 'photo-background-white', 'crop-image', 'resize-image-pixels', 'remove-pdf-pages', 'add-page-numbers-pdf', 'image-to-text',
+    'id-card-front-back', 'upsc-triple-signature', 'exam-age-eligibility-calculator',
+    'cgpa-percentage-calculator', 'rent-receipt-generator', 'gst-invoice-generator',
+    'upi-qr-code-generator', 'document-scan-enhance', 'read-pdf-aloud', 'creator-image-sizes',
     'compress-video', 'trim-video', 'mp4-to-mp3', 'video-to-gif', 'resize-video', 'mute-video', 'video-speed', 'merge-videos', 'add-text-to-video', 'blur-video-to-hd', 'clean-video',
 ]
 
@@ -2377,6 +2390,386 @@ def api_clean_video():
                         _encode_args(crf=21, extra_vf=vf, info=info) + [out_path])
         return out_path, 'likepdf-clean-video.mp4', 'video/mp4'
     return _single_video_endpoint(process)
+
+
+# ===========================================================================
+# MARKET-GAP TOOLS (Dec 2026): UPSC triple signature, rent receipt,
+# GST invoice, UPI QR, document scan enhance, creator image sizes.
+# Genuine processing only; form details are never stored.
+# ===========================================================================
+
+def _inr_words(n):
+    """Indian-system amount in words (lakh/crore)."""
+    n = int(round(float(n)))
+    if n == 0:
+        return 'Zero'
+    ones = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten',
+            'Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen',
+            'Eighteen','Nineteen']
+    tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety']
+    def two(x):
+        return (tens[x//10] + (' ' + ones[x%10] if x % 10 else '')) if x >= 20 else ones[x]
+    def three(x):
+        return (ones[x//100] + ' Hundred' + (' ' + two(x%100) if x % 100 else '')) if x >= 100 else two(x)
+    parts = []
+    crore, rem = divmod(n, 10000000)
+    lakh, rem = divmod(rem, 100000)
+    thousand, rem = divmod(rem, 1000)
+    if crore: parts.append(three(crore) + ' Crore')
+    if lakh: parts.append(two(lakh) + ' Lakh')
+    if thousand: parts.append(two(thousand) + ' Thousand')
+    if rem: parts.append(three(rem))
+    return ' '.join(parts)
+
+def _pdf_canvas():
+    from reportlab.pdfgen import canvas as _canvas
+    from reportlab.lib.pagesizes import A4
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    buf = io.BytesIO()
+    font = 'Helvetica'
+    bold = 'Helvetica-Bold'
+    try:
+        path = os.path.join(app.root_path, 'static', 'fonts', 'DejaVuSans-Bold.ttf')
+        if os.path.exists(path) and 'DejaVuBold' not in pdfmetrics.getRegisteredFontNames():
+            pdfmetrics.registerFont(TTFont('DejaVuBold', path))
+        if 'DejaVuBold' in pdfmetrics.getRegisteredFontNames():
+            bold = 'DejaVuBold'
+    except Exception:
+        pass
+    return _canvas.Canvas(buf, pagesize=A4), buf, font, bold
+
+def _wrap(c, text, font, size, max_w):
+    words, lines, cur = str(text).split(), [], ''
+    for w in words:
+        t = (cur + ' ' + w).strip()
+        if c.stringWidth(t, font, size) <= max_w or not cur:
+            cur = t
+        else:
+            lines.append(cur); cur = w
+    if cur: lines.append(cur)
+    return lines or ['']
+
+@app.route('/api/upsc-triple-signature', methods=['POST'])
+def api_upsc_triple_signature():
+    file, err = require_file()
+    if err: return err
+    try:
+        with _open_image(file) as img:
+            img = to_rgb(img)
+            grey = img.convert('L')
+            mask = grey.point(lambda p: 255 if p < 180 else 0)
+            bbox = mask.getbbox()
+            if bbox:
+                pad = 12
+                bbox = (max(0, bbox[0]-pad), max(0, bbox[1]-pad),
+                        min(img.width, bbox[2]+pad), min(img.height, bbox[3]+pad))
+                sig = img.crop(bbox)
+            else:
+                sig = img
+            # Whiten near-white background for a clean scan look
+            arr = np.array(sig).astype(np.int16)
+            bright = arr.min(axis=2) > 200
+            arr[bright] = 255
+            sig = Image.fromarray(arr.astype(np.uint8))
+            canvas = Image.new('RGB', (400, 500), (255, 255, 255))
+            slot_w, slot_h = 360, 140
+            scale = min(slot_w / sig.width, slot_h / sig.height)
+            nw, nh = max(1, int(sig.width*scale)), max(1, int(sig.height*scale))
+            sig_r = sig.resize((nw, nh), Image.Resampling.LANCZOS)
+            for i, y0 in enumerate((25, 180, 335)):
+                canvas.paste(sig_r, ((400-nw)//2, y0 + (slot_h-nh)//2))
+            data = compress_to_target_kb(canvas, 100)
+            if len(data) < 20 * 1024:
+                data = pad_jpeg_to_min_kb(data, 20)
+        return send_file(io.BytesIO(data), mimetype='image/jpeg',
+                         as_attachment=True, download_name='signature.jpg')
+    except Exception:
+        return jsonify({"error": "Could not read this image. Try a clear JPG or PNG of your signature."}), 400
+
+@app.route('/api/rent-receipt', methods=['POST'])
+def api_rent_receipt():
+    f = request.form
+    tenant = str(f.get('tenant','')).strip()[:80]
+    landlord = str(f.get('landlord','')).strip()[:80]
+    address = str(f.get('address','')).strip()[:300]
+    mode = str(f.get('mode','Bank transfer')).strip()[:30]
+    pan = str(f.get('pan','')).strip().upper()[:10]
+    try:
+        rent = float(f.get('rent', 0))
+        months = clamp_int(f.get('months', 1), 1, 1, 12)
+        start = datetime.strptime(str(f.get('start_month','')), '%Y-%m')
+    except Exception:
+        return jsonify({"error": "Please fill rent amount and first month correctly."}), 400
+    if not tenant or not landlord or not address or rent <= 0 or rent > 10000000:
+        return jsonify({"error": "Please fill tenant, landlord, address and a valid rent."}), 400
+    if pan and not re.fullmatch(r'[A-Z]{5}[0-9]{4}[A-Z]', pan):
+        return jsonify({"error": "Landlord PAN format looks wrong. Check it or leave it blank."}), 400
+    c, buf, font, bold = _pdf_canvas()
+    W, H = 595.28, 841.89
+    for i in range(months):
+        y = start.year + (start.month - 1 + i) // 12
+        m = (start.month - 1 + i) % 12 + 1
+        month_name = datetime(y, m, 1).strftime('%B %Y')
+        top = H - 60
+        c.setFillColorRGB(0.043, 0.231, 0.369); c.rect(0, H-46, W, 46, stroke=0, fill=1)
+        c.setFillColorRGB(1, 1, 1); c.setFont(bold, 16)
+        c.drawString(48, H-30, 'RENT RECEIPT')
+        c.setFont(font, 10); c.drawRightString(W-48, H-30, month_name)
+        c.setFillColorRGB(0, 0, 0)
+        yy = top - 30
+        c.setFont(font, 12)
+        lines = [
+            f'Received with thanks from {tenant} the sum of Rs. {rent:,.0f}/-',
+            f'(Rupees {_inr_words(rent)} only) towards rent for the month of {month_name},',
+            f'paid by {mode}, for the property at:',
+        ]
+        for line in lines:
+            for wl in _wrap(c, line, font, 12, W-96):
+                c.drawString(48, yy, wl); yy -= 20
+        yy -= 4
+        for wl in _wrap(c, address, font, 12, W-96):
+            c.drawString(48, yy, wl); yy -= 20
+        yy -= 18
+        c.setFont(bold, 12); c.drawString(48, yy, f'Amount: Rs. {rent:,.0f}/-')
+        yy -= 60
+        c.setFont(font, 11)
+        c.drawString(48, yy, 'Revenue stamp')
+        c.rect(48, yy-52, 90, 44)
+        c.drawRightString(W-48, yy, f'Landlord: {landlord}')
+        if pan:
+            c.drawRightString(W-48, yy-20, f'PAN: {pan}')
+        c.line(W-238, yy-52, W-48, yy-52)
+        c.drawRightString(W-48, yy-68, 'Signature of landlord')
+        c.setFont(font, 9); c.setFillColorRGB(0.4, 0.4, 0.4)
+        c.drawCentredString(W/2, 42, 'Generated with LikePDF.in — receipt must reflect rent actually paid.')
+        c.showPage()
+    c.save()
+    return send_file(io.BytesIO(buf.getvalue()), mimetype='application/pdf',
+                     as_attachment=True, download_name='rent-receipts.pdf')
+
+@app.route('/api/gst-invoice', methods=['POST'])
+def api_gst_invoice():
+    f = request.form
+    seller = str(f.get('seller','')).strip()[:100]
+    buyer = str(f.get('buyer','')).strip()[:100]
+    inv_no = str(f.get('invoice_no','')).strip()[:30]
+    sale_type = str(f.get('sale_type','intra'))
+    names = f.getlist('item_name'); hsns = f.getlist('item_hsn')
+    qtys = f.getlist('item_qty'); rates = f.getlist('item_rate'); gsts = f.getlist('item_gst')
+    items = []
+    try:
+        for i, name in enumerate(names[:8]):
+            name = str(name).strip()[:80]
+            if not name:
+                continue
+            qty = float(qtys[i]) if i < len(qtys) else 1
+            rate = float(rates[i]) if i < len(rates) else 0
+            gst = float(gsts[i]) if i < len(gsts) else 0
+            if qty <= 0 or rate < 0 or gst not in (0, 5, 12, 18, 28):
+                return jsonify({"error": "Check item quantity, rate and GST rate."}), 400
+            items.append((name, str(hsns[i]).strip()[:10] if i < len(hsns) else '', qty, rate, gst))
+        inv_date = datetime.strptime(str(f.get('invoice_date','')), '%Y-%m-%d').strftime('%d-%m-%Y')
+    except Exception:
+        return jsonify({"error": "Please fill invoice date and item numbers correctly."}), 400
+    if not seller or not buyer or not inv_no or not items:
+        return jsonify({"error": "Please fill seller, customer, invoice number and at least one item."}), 400
+    c, buf, font, bold = _pdf_canvas()
+    W, H = 595.28, 841.89
+    c.setFillColorRGB(0.043, 0.231, 0.369); c.rect(0, H-52, W, 52, stroke=0, fill=1)
+    c.setFillColorRGB(1, 1, 1); c.setFont(bold, 17); c.drawString(48, H-34, 'TAX INVOICE')
+    c.setFont(font, 10); c.drawRightString(W-48, H-34, f'No. {inv_no}   Date: {inv_date}')
+    c.setFillColorRGB(0, 0, 0); yy = H - 92
+    c.setFont(bold, 12); c.drawString(48, yy, seller); yy -= 17
+    c.setFont(font, 10)
+    for wl in _wrap(c, str(f.get('seller_address','')).strip()[:300], font, 10, 300):
+        c.drawString(48, yy, wl); yy -= 14
+    if str(f.get('seller_gstin','')).strip():
+        c.drawString(48, yy, 'GSTIN: ' + str(f.get('seller_gstin')).strip().upper()[:15]); yy -= 14
+    yy -= 10
+    c.setFont(bold, 11); c.drawString(48, yy, 'Bill to: ' + buyer); yy -= 15
+    if str(f.get('buyer_gstin','')).strip():
+        c.setFont(font, 10); c.drawString(48, yy, 'GSTIN: ' + str(f.get('buyer_gstin')).strip().upper()[:15]); yy -= 14
+    yy -= 12
+    cols = [48, 250, 310, 355, 425, 475]
+    heads = ['Item', 'HSN/SAC', 'Qty', 'Rate', 'GST %', 'Amount']
+    c.setFillColorRGB(0.07, 0.45, 0.61); c.rect(42, yy-6, W-84, 24, stroke=0, fill=1)
+    c.setFillColorRGB(1, 1, 1); c.setFont(bold, 10)
+    for x, htxt in zip(cols, heads):
+        c.drawString(x, yy, htxt)
+    c.setFillColorRGB(0, 0, 0); yy -= 26
+    subtotal = tax_total = 0.0
+    c.setFont(font, 10)
+    for name, hsn, qty, rate, gst in items:
+        amt = qty * rate; tax = amt * gst / 100
+        subtotal += amt; tax_total += tax
+        c.drawString(cols[0], yy, name[:34])
+        c.drawString(cols[1], yy, hsn)
+        c.drawString(cols[2], yy, f'{qty:g}')
+        c.drawString(cols[3], yy, f'{rate:,.2f}')
+        c.drawString(cols[4], yy, f'{gst:g}')
+        c.drawRightString(W-48, yy, f'{amt:,.2f}')
+        yy -= 19
+    yy -= 8; c.line(42, yy+12, W-42, yy+12)
+    rows = [('Subtotal', subtotal)]
+    if sale_type == 'inter':
+        rows.append(('IGST', tax_total))
+    else:
+        rows.append(('CGST', tax_total/2)); rows.append(('SGST', tax_total/2))
+    total = subtotal + tax_total
+    for label, val in rows:
+        c.drawString(380, yy, label); c.drawRightString(W-48, yy, f'{val:,.2f}'); yy -= 18
+    c.setFont(bold, 12)
+    c.drawString(380, yy, 'Total'); c.drawRightString(W-48, yy, f'Rs. {total:,.2f}'); yy -= 30
+    c.setFont(font, 10)
+    for wl in _wrap(c, f'Amount in words: Rupees {_inr_words(total)} only', font, 10, W-96):
+        c.drawString(48, yy, wl); yy -= 15
+    yy -= 46
+    c.line(W-238, yy, W-48, yy); c.drawRightString(W-48, yy-16, 'Authorised signature')
+    c.setFont(font, 9); c.setFillColorRGB(0.4, 0.4, 0.4)
+    c.drawCentredString(W/2, 42, 'Generated with LikePDF.in — verify GSTIN, HSN/SAC and rates before issuing.')
+    c.showPage(); c.save()
+    return send_file(io.BytesIO(buf.getvalue()), mimetype='application/pdf',
+                     as_attachment=True, download_name=f'invoice-{inv_no}.pdf')
+
+@app.route('/api/upi-qr', methods=['POST'])
+def api_upi_qr():
+    from urllib.parse import quote
+    upi_id = str(request.form.get('upi_id','')).strip()[:80]
+    name = str(request.form.get('payee_name','')).strip()[:80]
+    note = str(request.form.get('note','')).strip()[:60]
+    amount_raw = str(request.form.get('amount','')).strip()
+    if not re.fullmatch(r'[^@\s]+@[^@\s]+', upi_id) or not name:
+        return jsonify({"error": "Enter a valid UPI ID like yourname@okaxis and the payee name."}), 400
+    payload = f'upi://pay?pa={quote(upi_id)}&pn={quote(name)}&cu=INR'
+    amount = None
+    if amount_raw:
+        try:
+            amount = float(amount_raw)
+        except Exception:
+            return jsonify({"error": "Amount must be a number."}), 400
+        if amount <= 0 or amount > 100000:
+            return jsonify({"error": "Amount must be between 1 and 100000."}), 400
+        payload += f'&am={amount:.2f}'
+    if note:
+        payload += f'&tn={quote(note)}'
+    try:
+        import segno
+        qr = segno.make(payload, error='m')
+        qbuf = io.BytesIO(); qr.save(qbuf, kind='png', scale=18, border=2)
+        qbuf.seek(0)
+        qr_img = Image.open(qbuf).convert('RGB')
+    except Exception:
+        return jsonify({"error": "Could not create the QR code. Check the UPI ID and try again."}), 400
+    from PIL import ImageDraw, ImageFont
+    poster = Image.new('RGB', (900, 1150), (255, 255, 255))
+    draw = ImageDraw.Draw(poster)
+    draw.rectangle([0, 0, 900, 120], fill=(11, 59, 94))
+    def font_of(size):
+        path = os.path.join(app.root_path, 'static', 'fonts', 'DejaVuSans-Bold.ttf')
+        try:
+            return ImageFont.truetype(path, size)
+        except Exception:
+            return ImageFont.load_default()
+    draw.text((450, 60), 'SCAN & PAY', fill=(255, 209, 102), font=font_of(52), anchor='mm')
+    qr_img = qr_img.resize((720, 720), Image.Resampling.NEAREST)
+    poster.paste(qr_img, (90, 150))
+    draw.text((450, 925), name[:40], fill=(11, 59, 94), font=font_of(44), anchor='mm')
+    draw.text((450, 985), upi_id, fill=(60, 60, 60), font=font_of(34), anchor='mm')
+    if amount:
+        draw.text((450, 1050), f'Amount: Rs. {amount:,.2f}', fill=(11, 59, 94), font=font_of(40), anchor='mm')
+    draw.text((450, 1115), 'Accepts GPay · PhonePe · Paytm · BHIM', fill=(120, 120, 120), font=font_of(28), anchor='mm')
+    out = io.BytesIO(); poster.save(out, format='PNG')
+    return send_file(io.BytesIO(out.getvalue()), mimetype='image/png',
+                     as_attachment=True, download_name='upi-qr.png')
+
+@app.route('/api/document-scan', methods=['POST'])
+def api_document_scan():
+    files = [f for f in request.files.getlist('files') if f and f.filename]
+    if not files:
+        return jsonify({"error": "Please choose at least one document photo."}), 400
+    if len(files) > 20:
+        return jsonify({"error": "Maximum 20 pages at a time."}), 400
+    style = str(request.form.get('style', 'bw'))
+    target_kb = clamp_int(request.form.get('target_kb', 0), 0, 0, 5000)
+    pages = []
+    try:
+        for f in files:
+            with _open_image(f) as img:
+                img = to_rgb(img)
+                if max(img.size) > 2200:
+                    img.thumbnail((2200, 2200), Image.Resampling.LANCZOS)
+                arr = np.array(img)
+                if style == 'bw':
+                    grey = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY)
+                    grey = cv2.medianBlur(grey, 3)
+                    bw = cv2.adaptiveThreshold(grey, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+                                               cv2.THRESH_BINARY, 51, 18)
+                    pages.append(Image.fromarray(bw).convert('RGB'))
+                elif style == 'grey':
+                    grey = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY)
+                    grey = cv2.createCLAHE(clipLimit=2.0).apply(grey)
+                    pages.append(Image.fromarray(grey).convert('RGB'))
+                else:
+                    lab = cv2.cvtColor(arr, cv2.COLOR_RGB2LAB)
+                    l, a, b = cv2.split(lab)
+                    l = cv2.createCLAHE(clipLimit=2.0).apply(l)
+                    clean = cv2.cvtColor(cv2.merge((l, a, b)), cv2.COLOR_LAB2RGB)
+                    clean = cv2.detailEnhance(clean, sigma_s=10, sigma_r=0.15)
+                    pages.append(Image.fromarray(clean))
+    except Exception:
+        return jsonify({"error": "Could not read one of the images. Use JPG or PNG photos."}), 400
+    def build(width_cap, quality):
+        doc = fitz.open()
+        for img in pages:
+            im = img.copy()
+            if im.width > width_cap:
+                im = im.resize((width_cap, int(im.height * width_cap / im.width)),
+                               Image.Resampling.LANCZOS)
+            jbuf = io.BytesIO(); im.save(jbuf, format='JPEG', quality=quality, optimize=True)
+            page = doc.new_page(width=595.28, height=841.89)
+            # Fit inside A4 with margins, keep aspect
+            scale = min(515.28 / im.width, 761.89 / im.height)
+            w, h = im.width * scale, im.height * scale
+            rect = fitz.Rect((595.28-w)/2, (841.89-h)/2, (595.28+w)/2, (841.89+h)/2)
+            page.insert_image(rect, stream=jbuf.getvalue())
+        data = doc.tobytes(garbage=4, deflate=True)
+        doc.close()
+        return data
+    data = build(1600, 88)
+    if target_kb:
+        for width_cap, quality in [(1400, 80), (1200, 72), (1000, 64), (850, 56), (700, 48)]:
+            if len(data) <= target_kb * 1024:
+                break
+            data = build(width_cap, quality)
+    return send_file(io.BytesIO(data), mimetype='application/pdf',
+                     as_attachment=True, download_name='scanned-document.pdf')
+
+@app.route('/api/creator-sizes', methods=['POST'])
+def api_creator_sizes():
+    file, err = require_file()
+    if err: return err
+    sizes = [('youtube-thumbnail.jpg', 1280, 720), ('youtube-banner.jpg', 2560, 1440),
+             ('profile-picture.jpg', 800, 800), ('reel-shorts-cover.jpg', 1080, 1920),
+             ('instagram-post.jpg', 1080, 1350), ('instagram-square.jpg', 1080, 1080),
+             ('whatsapp-status.jpg', 1080, 1920)]
+    try:
+        with _open_image(file) as img:
+            img = to_rgb(img)
+            zbuf = io.BytesIO()
+            with zipfile.ZipFile(zbuf, 'w', zipfile.ZIP_DEFLATED) as z:
+                for name, tw, th in sizes:
+                    scale = max(tw / img.width, th / img.height)
+                    nw, nh = int(img.width*scale)+1, int(img.height*scale)+1
+                    resized = img.resize((nw, nh), Image.Resampling.LANCZOS)
+                    x, y = (nw-tw)//2, (nh-th)//2
+                    cropped = resized.crop((x, y, x+tw, y+th))
+                    jbuf = io.BytesIO(); cropped.save(jbuf, format='JPEG', quality=90, optimize=True)
+                    z.writestr(name, jbuf.getvalue())
+        return send_file(io.BytesIO(zbuf.getvalue()), mimetype='application/zip',
+                         as_attachment=True, download_name='creator-image-sizes.zip')
+    except Exception:
+        return jsonify({"error": "Could not read this image. Try JPG or PNG."}), 400
 
 
 if __name__ == '__main__':
