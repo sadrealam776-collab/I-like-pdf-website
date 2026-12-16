@@ -358,6 +358,12 @@ def sitemap_xml():
         {"url": "guides/pdf-to-word-and-word-to-pdf", "priority": "0.7", "change": "monthly"},
         {"url": "guides/image-size-pixels-vs-kb", "priority": "0.7", "change": "monthly"},
         {"url": "guides/protect-pdf-with-password-safety", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/compress-video-for-whatsapp", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/mp4-to-mp3-online", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/blur-video-to-hd", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/ssc-photo-with-name-and-date-guide", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/compress-image-to-20kb-for-ssc", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/signature-size-for-bank-exams", "priority": "0.7", "change": "monthly"},
         {"url": "app", "priority": "0.7", "change": "monthly"},
         {"url": "about", "priority": "0.5", "change": "monthly"},
         {"url": "faq", "priority": "0.6", "change": "monthly"},
@@ -484,6 +490,9 @@ GUIDE_SLUGS = [
     'merge-pdf-documents', 'edit-pdf-online-free-guide', 'jpg-to-pdf-on-mobile',
     'pdf-to-word-and-word-to-pdf', 'image-size-pixels-vs-kb',
     'protect-pdf-with-password-safety',
+    'compress-video-for-whatsapp', 'mp4-to-mp3-online', 'blur-video-to-hd',
+    'ssc-photo-with-name-and-date-guide', 'compress-image-to-20kb-for-ssc',
+    'signature-size-for-bank-exams',
 ]
 
 @app.route('/guides')
