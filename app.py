@@ -161,6 +161,10 @@ def healthz():
 def ads_txt():
     return send_from_directory(os.path.join(app.root_path, 'static'), 'ads.txt', mimetype='text/plain')
 
+# Sitewide header home symbol + all-tools sidebar (injected by safe_render)
+LP_HEAD_BTNS = '<div class="lp-head-btns"><a class="lp-home-btn" href="/" aria-label="Home" title="Home">&#8962;</a><button class="lp-menu-btn" id="lpMenuBtn" type="button" aria-label="Open all tools menu" aria-controls="lpSidebar" aria-expanded="false">&#9776;</button></div>'
+LP_SIDEBAR = '<div class="lp-side-overlay" id="lpSideOverlay" hidden></div><aside class="lp-sidebar" id="lpSidebar" aria-label="All tools menu" aria-hidden="true"><div class="lp-side-head"><a class="lp-side-brand" href="/" aria-label="Home"><span class="lp-side-badge">PDF</span><span>Like<span style="color:#f7b731">PDF</span></span></a><button class="lp-side-close" id="lpSideClose" type="button" aria-label="Close menu">&times;</button></div><input class="lp-side-search" id="lpSideSearch" type="search" placeholder="Search tools..." aria-label="Search tools"><nav class="lp-side-nav"><div class="lp-side-group"><h3>PDF Tools</h3><a class="lp-side-link" href="/edit-pdf">Edit PDF</a><a class="lp-side-link" href="/merge-pdf">Merge PDF</a><a class="lp-side-link" href="/split-pdf">Split PDF</a><a class="lp-side-link" href="/compress-pdf">Compress PDF</a><a class="lp-side-link" href="/compress-pdf-to-100kb">Compress PDF to 100KB</a><a class="lp-side-link" href="/compress-pdf-to-200kb">Compress PDF to 200KB</a><a class="lp-side-link" href="/compress-pdf-to-500kb">Compress PDF to 500KB</a><a class="lp-side-link" href="/jpg-to-pdf">JPG to PDF</a><a class="lp-side-link" href="/pdf-to-jpg">PDF to JPG</a><a class="lp-side-link" href="/pdf-to-word">PDF to Word</a><a class="lp-side-link" href="/word-to-pdf">Word to PDF</a><a class="lp-side-link" href="/excel-to-pdf">Excel to PDF</a><a class="lp-side-link" href="/remove-pdf-pages">Remove PDF Pages</a><a class="lp-side-link" href="/add-page-numbers-pdf">Add Page Numbers</a><a class="lp-side-link" href="/protect-pdf">Protect PDF</a><a class="lp-side-link" href="/unlock-pdf">Unlock PDF</a><a class="lp-side-link" href="/unlock-pdf-without-password">Remove PDF Restrictions</a><a class="lp-side-link" href="/rotate-pdf">Rotate PDF</a><a class="lp-side-link" href="/watermark-remover">Remove Watermark</a></div><div class="lp-side-group"><h3>Image Tools</h3><a class="lp-side-link" href="/compress-image-to-kb">Compress Image to KB</a><a class="lp-side-link" href="/compress-image-to-20kb">Compress Image to 20KB</a><a class="lp-side-link" href="/compress-image-to-50kb">Compress Image to 50KB</a><a class="lp-side-link" href="/compress-image-to-100kb">Compress Image to 100KB</a><a class="lp-side-link" href="/passport-photo">Passport Photo</a><a class="lp-side-link" href="/signature-resize">Signature Resize</a><a class="lp-side-link" href="/signature-resize-10-20kb">Signature 10-20KB</a><a class="lp-side-link" href="/ssc-photo-with-name-and-date">SSC Photo Name & Date</a><a class="lp-side-link" href="/pan-card-photo-signature-resize">PAN Photo & Signature</a><a class="lp-side-link" href="/thumb-impression-resize">Thumb Impression</a><a class="lp-side-link" href="/handwritten-declaration-resize">Declaration Resize</a><a class="lp-side-link" href="/photo-background-white">White Background</a><a class="lp-side-link" href="/crop-image">Crop Image</a><a class="lp-side-link" href="/resize-image-pixels">Resize to Pixels</a><a class="lp-side-link" href="/image-to-text">Image to Text</a><a class="lp-side-link" href="/resize-image">Resize Image</a><a class="lp-side-link" href="/compress-image">Compress Image</a><a class="lp-side-link" href="/convert-image">Convert Image</a><a class="lp-side-link" href="/blur-to-clear">Blur to Clear</a><a class="lp-side-link" href="/full-hd-photo">Full HD Photo</a></div><div class="lp-side-group"><h3>Video Tools</h3><a class="lp-side-link" href="/compress-video">Compress Video</a><a class="lp-side-link" href="/trim-video">Trim Video</a><a class="lp-side-link" href="/mp4-to-mp3">MP4 to MP3</a><a class="lp-side-link" href="/video-to-gif">Video to GIF</a><a class="lp-side-link" href="/resize-video">Resize Video</a><a class="lp-side-link" href="/mute-video">Mute Video</a><a class="lp-side-link" href="/video-speed">Video Speed</a><a class="lp-side-link" href="/merge-videos">Merge Videos</a><a class="lp-side-link" href="/add-text-to-video">Add Text to Video</a><a class="lp-side-link" href="/blur-video-to-hd">Blur Video to HD</a><a class="lp-side-link" href="/clean-video">Clean Video</a></div><div class="lp-side-group"><h3>Exam & Form Tools</h3><a class="lp-side-link" href="/ssc-photo-with-name-and-date">SSC Photo Name & Date</a><a class="lp-side-link" href="/signature-resize-10-20kb">Signature 10-20KB</a><a class="lp-side-link" href="/pan-card-photo-signature-resize">PAN Photo & Signature</a><a class="lp-side-link" href="/thumb-impression-resize">Thumb Impression</a><a class="lp-side-link" href="/handwritten-declaration-resize">Declaration Resize</a><a class="lp-side-link" href="/compress-image-to-20kb">Photo to 20KB</a><a class="lp-side-link" href="/passport-photo">Passport Photo</a></div><div class="lp-side-group"><h3>More</h3><a class="lp-side-link" href="/guides">Blog / Guides</a><a class="lp-side-link" href="/faq">FAQ</a><a class="lp-side-link" href="/about">About</a><a class="lp-side-link" href="/contact">Contact</a><a class="lp-side-link" href="/app">Install App</a><a class="lp-side-link" href="/privacy-policy">Privacy Policy</a><a class="lp-side-link" href="/terms-of-service">Terms of Service</a></div></nav><p class="lp-side-empty" id="lpSideEmpty" hidden>No tool found. Try another word.</p></aside>'
+
 def safe_render(template_name: str) -> str:
     template_path = os.path.join(app.root_path, 'templates', template_name)
     with open(template_path, 'r', encoding='utf-8', errors='ignore') as f:
@@ -182,9 +186,9 @@ def safe_render(template_name: str) -> str:
         content = content.replace('</head>',
             '<link rel="manifest" href="/manifest.webmanifest">'
             '<meta name="theme-color" content="#0b3b5e"></head>', 1)
-    if '/static/style.css?v=3' not in content and '</head>' in content:
+    if '/static/style.css?v=4' not in content and '</head>' in content:
         content = content.replace('</head>',
-            '<link rel="stylesheet" href="/static/style.css?v=3"></head>', 1)
+            '<link rel="stylesheet" href="/static/style.css?v=4"></head>', 1)
     # Brand strip (tagline + pill badges) under the header on tool/info pages;
     # the homepage hero already carries it, so skip there.
     content = content.replace('>LikePDF</span>',
@@ -208,10 +212,14 @@ def safe_render(template_name: str) -> str:
             '<a class="lp-app-link lp-app-float" href="/app">📱 Install LikePDF App</a></body>', 1)
     if '/static/app.js' not in content and '</body>' in content:
         content = content.replace('</body>',
-            '<script src="/static/app.js?v=3" defer></script></body>', 1)
+            '<script src="/static/app.js?v=4" defer></script></body>', 1)
     if 'cookie-consent.js' not in content and '</body>' in content:
         content = content.replace('</body>',
             '<script src="/static/cookie-consent.js" defer></script></body>', 1)
+    if 'lpMenuBtn' not in content and '</header>' in content:
+        content = content.replace('</header>', LP_HEAD_BTNS + '</header>', 1)
+    if 'id="lpSidebar"' not in content and '</body>' in content:
+        content = content.replace('</body>', LP_SIDEBAR + '</body>', 1)
     return content
 
 
