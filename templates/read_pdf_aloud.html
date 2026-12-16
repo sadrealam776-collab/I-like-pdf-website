@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Read PDF Aloud Free — PDF Text to Speech in Browser | LikePDF</title><meta name="description" content="Listen to a PDF read aloud free in your browser with device voices including Hindi where available. No upload, no sign-up. For study, low vision and tired eyes.">
+<link rel="canonical" href="https://likepdf.in/read-pdf-aloud"><meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="LikePDF"><meta property="og:title" content="Read PDF Aloud Free — PDF Text to Speech in Browser | LikePDF"><meta property="og:description" content="Listen to a PDF read aloud free in your browser with device voices including Hindi where available. No upload, no sign-up. For study, low vision and tired eyes."><meta property="og:url" content="https://likepdf.in/read-pdf-aloud"><meta property="og:image" content="https://likepdf.in/static/og-home.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Read PDF Aloud Free — PDF Text to Speech in Browser | LikePDF"><meta name="twitter:description" content="Listen to a PDF read aloud free in your browser with device voices including Hindi where available. No upload, no sign-up. For study, low vision and tired eyes.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Read PDF Aloud", "url": "https://likepdf.in/read-pdf-aloud", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "description": "Listen to a PDF read aloud free in your browser with device voices including Hindi where available. No upload, no sign-up. For study, low vision and tired eyes."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is there no Hindi voice?", "acceptedAnswer": {"@type": "Answer", "text": "Voices come from your device. Install Hindi text-to-speech in Android Settings \u2192 Accessibility \u2192 Text-to-speech, then reload this page."}}, {"@type": "Question", "name": "Why does it say no text found?", "acceptedAnswer": {"@type": "Answer", "text": "The PDF is probably a scanned image. Run pages through Image to Text, or use a text version of the document."}}, {"@type": "Question", "name": "Can I download MP3?", "acceptedAnswer": {"@type": "Answer", "text": "No. Browser speech plays directly and does not give the page an audio file to save."}}]}</script>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f1f7fa;color:#0f2b3d}
+header{background:linear-gradient(115deg,#0b3b5e,#12739b);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px}
+.badge{background:#e5322d;color:#fff;font-weight:800;border-radius:10px;padding:8px 10px}
+.brand{font-size:22px;font-weight:800}.brand span{color:#f7b731}
+main{max-width:920px;margin:0 auto;padding:20px 16px 40px}
+.card{background:#fff;border:1px solid #dbe7ee;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 2px 10px rgba(11,59,94,.06)}
+h1{font-size:28px;line-height:1.2;margin:4px 0 10px}h2{font-size:19px}h3{font-size:16px}
+.sub{color:#47657a;line-height:1.55}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:23px}}
+label{font-weight:700;font-size:13px;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b9d0dd;border-radius:10px;font-size:15px;background:#fff}
+button,.btn{background:#f7b731;color:#123;border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:15px;cursor:pointer;display:inline-block;margin:14px 8px 0 0;text-decoration:none}
+button.alt,.btn.alt{background:#0b6e8c;color:#fff}button:disabled{opacity:.55}
+.note{background:#fff8e6;border:1px solid #f2d492;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+.priv{background:#e9f7ee;border:1px solid #bfe6cc;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid #dbe7ee;padding:9px;text-align:left}
+.result{background:#eef6fb;border-radius:12px;padding:14px;margin-top:14px;line-height:1.6;white-space:pre-line}
+canvas,img.prev{max-width:100%;border:1px solid #dbe7ee;border-radius:12px;margin-top:12px}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.rel a{background:#f4f9fb;border:1px solid #dbe7ee;border-radius:12px;padding:12px;text-decoration:none;color:#0b3b5e;font-weight:700;font-size:13px}
+footer{text-align:center;color:#64748b;font-size:13px;padding:22px}footer a{color:#0b6e8c}
+ol,ul{line-height:1.65}.small{font-size:13px;color:#47657a}
+</style></head><body>
+<header><span class="badge">PDF</span><span class="brand">Like<span>PDF</span></span></header>
+<main><section class="card"><h1>Read PDF Aloud</h1><p class="sub">Open a text PDF and listen instead of reading — for study notes, long documents, low vision or tired eyes. The PDF is opened <b>in your browser only</b> and spoken by voices already on your device. Scanned image-only PDFs have no text to read; use Image to Text first.</p><label>Choose a text PDF</label><input type="file" id="pdf" accept="application/pdf">
+ <div class="grid"><div><label>Voice</label><select id="voice"></select></div>
+ <div><label>Speed</label><select id="rate"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></div></div>
+ <button id="play" type="button" disabled>▶ Play</button><button id="pause" class="alt" type="button">Pause / Resume</button><button id="stop" class="alt" type="button">Stop</button>
+ <div id="msg" class="result">Choose a PDF to load its text.</div>
+ <div id="text" class="card" style="max-height:320px;overflow:auto;line-height:1.7"></div>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script></section>
+<section class="card"><h2>How to use</h2><ol><li>Choose a PDF that contains selectable text.</li><li>Pick a voice — Hindi voices appear if your device has them installed.</li><li>Press Play and listen; pause or stop any time.</li><li>Keep the tab open; phones may stop speech when the screen locks.</li></ol>
+<h2>Size, limits and honest notes</h2><table><tr><td>Privacy</td><td>PDF opened in your browser; not uploaded</td></tr><tr><td>Voices</td><td>From your device/browser; quality and Hindi availability vary</td></tr><tr><td>Limit</td><td>Text PDFs only; scans need OCR first; audio cannot be downloaded</td></tr><tr><td>Pages</td><td>First 100 pages loaded</td></tr></table></section>
+<section class="card"><h2>Questions</h2><h3>Why is there no Hindi voice?</h3><p class="sub">Voices come from your device. Install Hindi text-to-speech in Android Settings → Accessibility → Text-to-speech, then reload this page.</p><h3>Why does it say no text found?</h3><p class="sub">The PDF is probably a scanned image. Run pages through Image to Text, or use a text version of the document.</p><h3>Can I download MP3?</h3><p class="sub">No. Browser speech plays directly and does not give the page an audio file to save.</p><h2>Related tools</h2><div class="rel"><a href="/image-to-text">Image to Text</a><a href="/pdf-to-word">PDF to Word</a><a href="/edit-pdf">Edit PDF</a><a href="/document-scan-enhance">Document Scan Enhance</a></div></section>
+</main><footer><a href="/">All tools</a> · <a href="/guides">Guides</a> · <a href="/about">About</a> · <a href="/faq">FAQ</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/contact">Contact</a><p>&copy; 2026 LikePDF.in — free tools, no sign-up, no watermark.</p></footer>
+<script>
+const $=id=>document.getElementById(id);let sentences=[],idx=0,playing=false;
+function voices(){const vs=speechSynthesis.getVoices();const sel=$('voice');sel.innerHTML='';
+ vs.sort((a,b)=>(b.lang.startsWith('hi')-a.lang.startsWith('hi'))||a.lang.localeCompare(b.lang));
+ vs.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o);});
+ if(!vs.length)sel.innerHTML='<option>No voices found on this device</option>';}
+voices();speechSynthesis.onvoiceschanged=voices;
+$('pdf').onchange=async()=>{const f=$('pdf').files[0];if(!f)return;$('msg').textContent='Loading PDF text in your browser…';
+ try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let all='';
+ const pages=Math.min(doc.numPages,100);
+ for(let p=1;p<=pages;p++){const page=await doc.getPage(p);const tc=await page.getTextContent();
+   all+=tc.items.map(i=>i.str).join(' ')+'\n';}
+ sentences=all.replace(/\s+/g,' ').match(/[^.!?।]+[.!?।]?/g)||[];
+ sentences=sentences.map(s=>s.trim()).filter(s=>s.length>1);
+ $('text').textContent=sentences.join(' ');
+ if(!sentences.length){$('msg').textContent='No readable text found. This looks like a scanned PDF — use Image to Text first.';$('play').disabled=true;return;}
+ $('msg').textContent=`Ready: ${pages} page(s), ${sentences.length} sentences. Press Play.`;$('play').disabled=false;idx=0;
+ }catch(e){$('msg').textContent='Could not open this PDF in the browser. It may be password-protected or damaged.';}};
+function speakNext(){if(!playing||idx>=sentences.length){playing=false;$('msg').textContent='Finished.';return;}
+ const u=new SpeechSynthesisUtterance(sentences[idx]);const vs=speechSynthesis.getVoices();
+ const v=vs[+$('voice').value];if(v)u.voice=v;u.rate=parseFloat($('rate').value);
+ u.onend=()=>{idx++;speakNext();};u.onerror=()=>{playing=false;};
+ $('msg').textContent=`Reading sentence ${idx+1} of ${sentences.length}…`;speechSynthesis.speak(u);}
+$('play').onclick=()=>{speechSynthesis.cancel();playing=true;speakNext();};
+$('pause').onclick=()=>{if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause();};
+$('stop').onclick=()=>{playing=false;speechSynthesis.cancel();idx=0;$('msg').textContent='Stopped.';};
+</script></body></html>
