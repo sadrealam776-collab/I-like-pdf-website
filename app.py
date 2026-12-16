@@ -700,18 +700,66 @@ def _image_to_pdf_bytes(fileobj):
         out = io.BytesIO(); doc.save(out); doc.close()
         return out.getvalue()
 
+def _sample_bg_rgb(pix, bbox, zoom):
+    """Dominant background colour around a text bbox, from rendered pixels.
+
+    Samples rings just outside the bbox (1-7 pt away) so glyphs themselves
+    are excluded; quantised majority wins, so table borders / neighbouring
+    marks in the minority do not skew the result. White text on a navy
+    header therefore reports navy, black text on paper reports white.
+    Returns an (r, g, b) tuple of 0-1 floats.
+    """
+    try:
+        w, h, n = pix.width, pix.height, pix.n
+        samples = pix.samples
+        if n < 3 or not samples:
+            return (1.0, 1.0, 1.0)
+        x0, y0, x1, y1 = [float(v) * zoom for v in bbox]
+        counts = {}
+        for dpt in (1.5, 3.0, 5.0, 7.0):
+            d = dpt * zoom
+            rx0, ry0, rx1, ry1 = x0 - d, y0 - d, x1 + d, y1 + d
+            step = max(1.0, zoom * 1.5)
+            pts = []
+            x = rx0
+            while x <= rx1:
+                pts.append((x, ry0)); pts.append((x, ry1)); x += step
+            y = ry0
+            while y <= ry1:
+                pts.append((rx0, y)); pts.append((rx1, y)); y += step
+            for px, py in pts:
+                ix, iy = int(px), int(py)
+                if 0 <= ix < w and 0 <= iy < h:
+                    off = (iy * w + ix) * n
+                    r, g, b = samples[off], samples[off + 1], samples[off + 2]
+                    key = (r >> 4, g >> 4, b >> 4)
+                    agg = counts.setdefault(key, [0, 0, 0, 0])
+                    agg[0] += 1; agg[1] += r; agg[2] += g; agg[3] += b
+        if not counts:
+            return (1.0, 1.0, 1.0)
+        best = max(counts.values(), key=lambda a: a[0])
+        return (best[1] / best[0] / 255.0, best[2] / best[0] / 255.0,
+                best[3] / best[0] / 255.0)
+    except Exception:
+        return (1.0, 1.0, 1.0)
+
+def _bg_hex(rgb):
+    return '#%02x%02x%02x' % tuple(max(0, min(255, round(v * 255))) for v in rgb)
+
 def _editor_pages_payload(doc):
     pages = []
     for i in range(len(doc)):
         page = doc[i]
         zoom = 1.6 if max(page.rect.width, page.rect.height) > 700 else 2.0
-        pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom))
+        pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom),
+                              colorspace=fitz.csRGB, alpha=False)
         blocks = []
         if is_scanned_page(page):
             blocks = run_ocr_on_page(page)
             for b in blocks:
                 b.update({'bold': False, 'italic': False, 'font_family': 'sans',
-                          'color_hex': '#000000'})
+                          'color_hex': '#000000',
+                          'bg_hex': _bg_hex(_sample_bg_rgb(pix, b['bbox'], zoom))})
         else:
             for block in page.get_text('dict').get('blocks', []):
                 if block.get('type') != 0:
@@ -738,6 +786,8 @@ def _editor_pages_payload(doc):
                             'color': col,
                             'color_hex': '#%02x%02x%02x' % ((col >> 16) & 255,
                                                             (col >> 8) & 255, col & 255),
+                            'bg_hex': _bg_hex(_sample_bg_rgb(
+                                pix, span['bbox'], zoom)),
                         })
         pages.append({'page_number': i, 'source_index': i,
                       'width': round(page.rect.width, 2),
@@ -921,14 +971,32 @@ def apply_edit():
             return jsonify({'error': 'The document has no pages left.'}), 400
 
         edits = data.get('edits', []) or []
-        # 1) Redact original text that was edited or deleted (exact bbox only)
+        # 1) Redact original text that was edited or deleted (exact bbox only).
+        #    Fill = the background colour behind the text (client-detected
+        #    bg_color/bg_hex, user override, or sampled here from the page),
+        #    never a hardcoded white box on coloured headers/bands.
+        _page_pix = {}
         for edit in edits:
             pi = int(edit.get('page_number', 0))
             bbox = edit.get('bbox')
             if bbox and 0 <= pi < len(doc):
                 rect = fitz.Rect(float(bbox[0]) - 0.5, float(bbox[1]) - 0.5,
                                  float(bbox[2]) + 0.5, float(bbox[3]) + 0.5)
-                doc[pi].add_redact_annot(rect, fill=(1, 1, 1))
+                fill = None
+                for key in ('bg_color', 'bg_hex', 'bg'):
+                    val = edit.get(key)
+                    if isinstance(val, str) and re.fullmatch(r'#[0-9a-fA-F]{6}', val):
+                        fill = _parse_color(val)
+                        break
+                if fill is None:
+                    if pi not in _page_pix:
+                        _z = 2.0
+                        _page_pix[pi] = (doc[pi].get_pixmap(
+                            matrix=fitz.Matrix(_z, _z),
+                            colorspace=fitz.csRGB, alpha=False), _z)
+                    _pix, _z = _page_pix[pi]
+                    fill = _sample_bg_rgb(_pix, bbox, _z)
+                doc[pi].add_redact_annot(rect, fill=fill)
         for page in doc:
             if list(page.annots(types=[fitz.PDF_ANNOT_REDACT]) or []):
                 page.apply_redactions()
@@ -994,7 +1062,10 @@ def apply_edit():
                     shape.finish(color=None, fill=_parse_color(item.get('color', '#ffd166')),
                                  fill_opacity=0.45)
                 elif kind == 'whiteout':
-                    shape.finish(color=None, fill=(1, 1, 1))
+                    # Erase cover colour: explicit fill (auto-matched or
+                    # user-picked background) else white for plain paper.
+                    shape.finish(color=None,
+                                 fill=_parse_color(item.get('fill'), (1, 1, 1)))
                 else:
                     shape.finish(color=color,
                                  fill=_parse_color(item['fill']) if item.get('fill') else None,
