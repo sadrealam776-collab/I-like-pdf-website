@@ -336,6 +336,17 @@ def sitemap_xml():
         {"url": "remove-pdf-pages", "priority": "0.8", "change": "weekly"},
         {"url": "add-page-numbers-pdf", "priority": "0.8", "change": "weekly"},
         {"url": "image-to-text", "priority": "0.8", "change": "weekly"},
+        {"url": "compress-video", "priority": "0.9", "change": "weekly"},
+        {"url": "trim-video", "priority": "0.9", "change": "weekly"},
+        {"url": "mp4-to-mp3", "priority": "0.9", "change": "weekly"},
+        {"url": "video-to-gif", "priority": "0.9", "change": "weekly"},
+        {"url": "resize-video", "priority": "0.9", "change": "weekly"},
+        {"url": "mute-video", "priority": "0.9", "change": "weekly"},
+        {"url": "video-speed", "priority": "0.9", "change": "weekly"},
+        {"url": "merge-videos", "priority": "0.9", "change": "weekly"},
+        {"url": "add-text-to-video", "priority": "0.9", "change": "weekly"},
+        {"url": "blur-video-to-hd", "priority": "0.9", "change": "weekly"},
+        {"url": "clean-video", "priority": "0.9", "change": "weekly"},
         {"url": "guides", "priority": "0.8", "change": "weekly"},
         {"url": "guides/compress-photo-to-20kb-50kb", "priority": "0.7", "change": "monthly"},
         {"url": "guides/passport-photo-size-india", "priority": "0.7", "change": "monthly"},
@@ -458,6 +469,7 @@ LANDING_PAGES = [
     'compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'compress-pdf-to-500kb',
     'pan-card-photo-signature-resize',
     'thumb-impression-resize', 'handwritten-declaration-resize', 'photo-background-white', 'crop-image', 'resize-image-pixels', 'remove-pdf-pages', 'add-page-numbers-pdf', 'image-to-text',
+    'compress-video', 'trim-video', 'mp4-to-mp3', 'video-to-gif', 'resize-video', 'mute-video', 'video-speed', 'merge-videos', 'add-text-to-video', 'blur-video-to-hd', 'clean-video',
 ]
 
 @app.route('/<slug>')
@@ -1914,6 +1926,440 @@ def api_word_to_pdf():
     except Exception as e:
         app.logger.warning(f"Word to PDF failed: {e}")
         return jsonify({"error": "Could not convert this Word file. Please check it is a valid .docx document."}), 400
+
+
+# ===========================================================================
+# VIDEO TOOLS (genuine ffmpeg processing; honest limits on every page)
+# Limits: max 35 MB upload, max 120 seconds, max 1920px input dimension,
+# output capped at 1280px (enhance up to 1080p for clips <= 60s).
+# ===========================================================================
+import tempfile as _tempfile
+
+VIDEO_EXTENSIONS = {"mp4", "mov", "webm", "mkv", "m4v"}
+VIDEO_MAX_SECONDS = 120
+
+class VideoError(Exception):
+    pass
+_ffmpeg_exe_cache = None
+
+def _ffmpeg_exe():
+    global _ffmpeg_exe_cache
+    if _ffmpeg_exe_cache:
+        return _ffmpeg_exe_cache
+    exe = None
+    try:
+        import imageio_ffmpeg
+        exe = imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        exe = shutil.which('ffmpeg')
+    _ffmpeg_exe_cache = exe
+    return exe
+
+def _video_font_path():
+    bundled = os.path.join(app.root_path, 'static', 'fonts', 'DejaVuSans-Bold.ttf')
+    if os.path.exists(bundled):
+        return bundled
+    for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+              "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf"):
+        if os.path.exists(p):
+            return p
+    return None
+
+def _probe_video(path):
+    """Return dict(duration, width, height, has_audio) or None."""
+    exe = _ffmpeg_exe()
+    if not exe:
+        return None
+    try:
+        r = subprocess.run([exe, '-nostdin', '-hide_banner', '-i', path],
+                           capture_output=True, text=True, timeout=30)
+        text = r.stderr or ''
+    except Exception:
+        return None
+    dur = None
+    m = re.search(r'Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)', text)
+    if m:
+        dur = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+    width = height = None
+    vm = re.search(r'Stream #\d+:\d+.*?: Video:.*?(\d{2,5})x(\d{2,5})', text)
+    if vm:
+        width, height = int(vm.group(1)), int(vm.group(2))
+    has_audio = bool(re.search(r'Stream #\d+:\d+.*?: Audio:', text))
+    if dur is None or not width:
+        return None
+    return {"duration": dur, "width": width, "height": height, "has_audio": has_audio}
+
+def _even(n):
+    n = int(round(n))
+    return max(2, n - (n % 2))
+
+def _capped_dims(w, h, cap=1280):
+    scale = min(1.0, cap / max(w, h))
+    return _even(w * scale), _even(h * scale)
+
+def _run_ffmpeg(args, timeout=100):
+    exe = _ffmpeg_exe()
+    if not exe:
+        raise RuntimeError('ffmpeg unavailable')
+    r = subprocess.run([exe, '-nostdin', '-hide_banner', '-loglevel', 'error', '-y'] + args,
+                       capture_output=True, text=True, timeout=timeout)
+    if r.returncode != 0:
+        app.logger.warning('ffmpeg failed: %s', (r.stderr or '')[-500:])
+        raise RuntimeError('ffmpeg failed')
+    return r
+
+def _save_video_upload(file, folder, name='input'):
+    ext = file.filename.rsplit('.', 1)[-1].lower() if '.' in file.filename else ''
+    if ext not in VIDEO_EXTENSIONS:
+        return None, None, (jsonify({"error": "Please upload an MP4, MOV, WEBM or MKV video."}), 400)
+    path = os.path.join(folder, f'{name}.{ext}')
+    file.save(path)
+    info = _probe_video(path)
+    if not info:
+        return None, None, (jsonify({"error": "Could not read this video. It may be damaged or in an unsupported format. Try MP4."}), 400)
+    if info['duration'] > VIDEO_MAX_SECONDS:
+        return None, None, (jsonify({"error": f"This video is {int(info['duration'])} seconds. Maximum is {VIDEO_MAX_SECONDS} seconds (2 minutes) per video."}), 400)
+    if max(info['width'], info['height']) > 1920:
+        return None, None, (jsonify({"error": "Video resolution is too large. Maximum input dimension is 1920 pixels."}), 400)
+    return path, info, None
+
+def _video_job(single=True):
+    """Create temp folder; returns (folder, error_response)."""
+    if not _ffmpeg_exe():
+        return None, (jsonify({"error": "Video processing is temporarily unavailable. Please try again later."}), 503)
+    folder = _tempfile.mkdtemp(prefix='video_', dir=os.path.abspath(OUTPUT_FOLDER))
+    return folder, None
+
+def _send_video_output(folder, out_path, download_name, mimetype='video/mp4'):
+    if not os.path.exists(out_path) or os.path.getsize(out_path) == 0:
+        shutil.rmtree(folder, ignore_errors=True)
+        return jsonify({"error": "Processing produced no output. Please try a different video."}), 400
+    @after_this_request
+    def _cleanup(resp):
+        shutil.rmtree(folder, ignore_errors=True)
+        return resp
+    return send_file(out_path, mimetype=mimetype, as_attachment=True,
+                     download_name=download_name)
+
+def _encode_args(crf=23, audio_bitrate='128k', extra_vf=None, info=None):
+    args = []
+    if extra_vf:
+        args += ['-vf', extra_vf]
+    args += ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(crf),
+             '-pix_fmt', 'yuv420p', '-profile:v', 'high']
+    if info and info.get('has_audio'):
+        args += ['-c:a', 'aac', '-b:a', audio_bitrate]
+    else:
+        args += ['-an']
+    args += ['-movflags', '+faststart']
+    return args
+
+def _cap_vf(info, cap=1280):
+    w, h = _capped_dims(info['width'], info['height'], cap)
+    if (w, h) == (info['width'], info['height']):
+        return None
+    return f'scale={w}:{h}:flags=lanczos'
+
+def _join_vf(*parts):
+    parts = [p for p in parts if p]
+    return ','.join(parts) if parts else None
+
+def _float_form(name, default, lo, hi):
+    try:
+        return max(lo, min(hi, float(request.form.get(name, default))))
+    except (TypeError, ValueError):
+        return default
+
+def _single_video_endpoint(process):
+    """Common flow: validate upload, run process(in_path, info, folder)->(out, name, mime)."""
+    file, err = require_file()
+    if err:
+        return err
+    folder, err = _video_job()
+    if err:
+        return err
+    try:
+        in_path, info, err = _save_video_upload(file, folder)
+        if err:
+            shutil.rmtree(folder, ignore_errors=True)
+            return err
+        out_path, download_name, mimetype = process(in_path, info, folder)
+        return _send_video_output(folder, out_path, download_name, mimetype)
+    except VideoError as e:
+        shutil.rmtree(folder, ignore_errors=True)
+        return jsonify({"error": str(e)}), 400
+    except subprocess.TimeoutExpired:
+        shutil.rmtree(folder, ignore_errors=True)
+        return jsonify({"error": "This video took too long to process. Try a shorter or smaller video (maximum 2 minutes, 35 MB)."}), 400
+    except Exception as e:
+        shutil.rmtree(folder, ignore_errors=True)
+        app.logger.warning('Video tool failed: %s', e)
+        return jsonify({"error": "Could not process this video. It may be damaged or use an unsupported codec. Try an MP4 (H.264) video."}), 400
+
+@app.route('/api/compress-video', methods=['POST'])
+def api_compress_video():
+    def process(in_path, info, folder):
+        target_mb = _float_form('target_mb', 0, 0, 34)
+        quality = str(request.form.get('quality', 'medium'))
+        out_path = os.path.join(folder, 'compressed.mp4')
+        vf = _cap_vf(info)
+        if target_mb > 0:
+            duration = max(info['duration'], 0.1)
+            total_bps = target_mb * 1024 * 1024 * 8 / duration * 0.92
+            audio_bps = 96000 if info['has_audio'] else 0
+            video_bps = int(max(100000, total_bps - audio_bps))
+            args = ['-i', in_path]
+            if vf:
+                args += ['-vf', vf]
+            args += ['-c:v', 'libx264', '-preset', 'veryfast',
+                     '-b:v', str(video_bps), '-maxrate', str(video_bps),
+                     '-bufsize', str(video_bps * 2), '-pix_fmt', 'yuv420p']
+            if info['has_audio']:
+                args += ['-c:a', 'aac', '-b:a', '96k']
+            else:
+                args += ['-an']
+            args += ['-movflags', '+faststart', out_path]
+            _run_ffmpeg(args)
+        else:
+            crf = {'high': 20, 'medium': 24, 'small': 28}.get(quality, 24)
+            _run_ffmpeg(['-i', in_path] + _encode_args(crf=crf, extra_vf=vf, info=info) + [out_path])
+        return out_path, 'likepdf-compressed-video.mp4', 'video/mp4'
+    return _single_video_endpoint(process)
+
+@app.route('/api/trim-video', methods=['POST'])
+def api_trim_video():
+    def process(in_path, info, folder):
+        start = _float_form('start', 0, 0, VIDEO_MAX_SECONDS)
+        end = _float_form('end', 0, 0, VIDEO_MAX_SECONDS + 60)
+        if start >= info['duration']:
+            raise VideoError('Start second is beyond the end of this video.')
+        duration = (end - start) if end > start else (info['duration'] - start)
+        duration = max(0.5, min(duration, info['duration'] - start))
+        out_path = os.path.join(folder, 'trimmed.mp4')
+        _run_ffmpeg(['-ss', str(start), '-i', in_path, '-t', str(duration)] +
+                    _encode_args(extra_vf=_cap_vf(info), info=info) + [out_path])
+        return out_path, 'likepdf-trimmed-video.mp4', 'video/mp4'
+    return _single_video_endpoint(process)
+
+@app.route('/api/mp4-to-mp3', methods=['POST'])
+def api_mp4_to_mp3():
+    def process(in_path, info, folder):
+        if not info['has_audio']:
+            raise VideoError('This video has no audio track, so there is nothing to extract as MP3.')
+        out_path = os.path.join(folder, 'audio.mp3')
+        _run_ffmpeg(['-i', in_path, '-vn', '-c:a', 'libmp3lame', '-b:a', '192k', out_path])
+        return out_path, 'likepdf-audio.mp3', 'audio/mpeg'
+    return _single_video_endpoint(process)
+
+@app.route('/api/video-to-gif', methods=['POST'])
+def api_video_to_gif():
+    def process(in_path, info, folder):
+        start = _float_form('start', 0, 0, VIDEO_MAX_SECONDS)
+        duration = _float_form('duration', 5, 1, 15)
+        fps = clamp_int(request.form.get('fps', 12), 12, 5, 20)
+        width = clamp_int(request.form.get('width', 480), 480, 160, 640)
+        if start >= info['duration']:
+            raise VideoError('Start second is beyond the end of this video.')
+        duration = min(duration, info['duration'] - start)
+        out_path = os.path.join(folder, 'animation.gif')
+        vf = (f'fps={fps},scale={width}:-1:flags=lanczos,'
+              'split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]paletteuse=dither=bayer')
+        _run_ffmpeg(['-ss', str(start), '-t', str(duration), '-i', in_path,
+                     '-filter_complex', vf, '-loop', '0', out_path])
+        return out_path, 'likepdf-animation.gif', 'image/gif'
+    return _single_video_endpoint(process)
+
+@app.route('/api/resize-video', methods=['POST'])
+def api_resize_video():
+    def process(in_path, info, folder):
+        preset = str(request.form.get('preset', 'reels'))
+        mode = str(request.form.get('mode', 'pad'))
+        dims = {'reels': (720, 1280), 'square': (1080, 1080), 'youtube': (1280, 720)}.get(preset, (720, 1280))
+        w, h = dims
+        if mode == 'crop':
+            vf = (f'scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,'
+                  f'crop={w}:{h},setsar=1')
+        else:
+            vf = (f'scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos,'
+                  f'pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:black,setsar=1')
+        out_path = os.path.join(folder, 'resized.mp4')
+        _run_ffmpeg(['-i', in_path] + _encode_args(extra_vf=vf, info=info) + [out_path])
+        return out_path, f'likepdf-video-{preset}.mp4', 'video/mp4'
+    return _single_video_endpoint(process)
+
+@app.route('/api/mute-video', methods=['POST'])
+def api_mute_video():
+    def process(in_path, info, folder):
+        out_path = os.path.join(folder, 'muted.mp4')
+        # Stream-copy video when possible (fast, no quality loss); fall back to re-encode.
+        try:
+            _run_ffmpeg(['-i', in_path, '-map', '0:v:0', '-c:v', 'copy', '-an',
+                         '-movflags', '+faststart', out_path], timeout=60)
+            if not _probe_video(out_path):
+                raise RuntimeError('copy produced unreadable file')
+        except Exception:
+            _run_ffmpeg(['-i', in_path, '-an'] +
+                        _encode_args(extra_vf=_cap_vf(info), info={'has_audio': False}) + [out_path])
+        return out_path, 'likepdf-muted-video.mp4', 'video/mp4'
+    return _single_video_endpoint(process)
+
+@app.route('/api/video-speed', methods=['POST'])
+def api_video_speed():
+    def process(in_path, info, folder):
+        speed = _float_form('speed', 1.5, 0.25, 4)
+        if speed not in (0.25, 0.5, 0.75, 1.25, 1.5, 2.0, 3.0, 4.0):
+            speed = 1.5
+        out_path = os.path.join(folder, 'speed.mp4')
+        cap = _cap_vf(info)
+        vchain = _join_vf(cap, f'setpts=PTS/{speed}')
+        if info['has_audio']:
+            # atempo accepts 0.5-100 per stage; chain for 0.25x
+            tempos = []
+            remaining = speed
+            while remaining < 0.5:
+                tempos.append('atempo=0.5')
+                remaining /= 0.5
+            tempos.append(f'atempo={remaining}')
+            fc = f'[0:v]{vchain}[v];[0:a]{",".join(tempos)}[a]'
+            _run_ffmpeg(['-i', in_path, '-filter_complex', fc, '-map', '[v]', '-map', '[a]',
+                         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23',
+                         '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k',
+                         '-movflags', '+faststart', out_path])
+        else:
+            _run_ffmpeg(['-i', in_path] +
+                        _encode_args(extra_vf=vchain, info=info) + [out_path])
+        return out_path, 'likepdf-speed-video.mp4', 'video/mp4'
+    return _single_video_endpoint(process)
+
+@app.route('/api/merge-videos', methods=['POST'])
+def api_merge_videos():
+    files = [f for f in request.files.getlist('files') if f and f.filename]
+    if len(files) < 2:
+        files = [f for f in request.files.getlist('file') if f and f.filename]
+    if len(files) < 2 or len(files) > 5:
+        return jsonify({"error": "Please choose 2 to 5 videos to merge."}), 400
+    folder, err = _video_job()
+    if err:
+        return err
+    try:
+        inputs, infos = [], []
+        total_duration = 0
+        for i, f in enumerate(files):
+            path, info, err = _save_video_upload(f, folder, name=f'input{i}')
+            if err:
+                shutil.rmtree(folder, ignore_errors=True)
+                return err
+            inputs.append(path); infos.append(info)
+            total_duration += info['duration']
+        if total_duration > VIDEO_MAX_SECONDS:
+            shutil.rmtree(folder, ignore_errors=True)
+            return jsonify({"error": f"Combined video length is {int(total_duration)} seconds. Maximum total is {VIDEO_MAX_SECONDS} seconds."}), 400
+        w, h = _capped_dims(infos[0]['width'], infos[0]['height'], 1280)
+        args, filters, labels = [], [], []
+        for i, (path, info) in enumerate(zip(inputs, infos)):
+            args += ['-i', path]
+            filters.append(
+                f'[{i}:v]scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos,'
+                f'pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:black,setsar=1,fps=30,format=yuv420p[v{i}]')
+            if info['has_audio']:
+                filters.append(f'[{i}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo[a{i}]')
+            else:
+                filters.append(f'anullsrc=channel_layout=stereo:sample_rate=44100,'
+                               f'atrim=0:{info["duration"]:.3f}[a{i}]')
+            labels.append(f'[v{i}][a{i}]')
+        filters.append(''.join(labels) + f'concat=n={len(inputs)}:v=1:a=1[v][a]')
+        out_path = os.path.join(folder, 'merged.mp4')
+        _run_ffmpeg(args + ['-filter_complex', ';'.join(filters), '-map', '[v]', '-map', '[a]',
+                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23',
+                            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k',
+                            '-movflags', '+faststart', out_path])
+        return _send_video_output(folder, out_path, 'likepdf-merged-video.mp4')
+    except subprocess.TimeoutExpired:
+        shutil.rmtree(folder, ignore_errors=True)
+        return jsonify({"error": "Merging took too long. Try shorter or smaller videos."}), 400
+    except Exception as e:
+        shutil.rmtree(folder, ignore_errors=True)
+        app.logger.warning('Merge videos failed: %s', e)
+        return jsonify({"error": "Could not merge these videos. Try MP4 (H.264) videos of similar size."}), 400
+
+@app.route('/api/add-text-to-video', methods=['POST'])
+def api_add_text_to_video():
+    def process(in_path, info, folder):
+        text = str(request.form.get('text', '')).strip()[:80]
+        if not text:
+            raise VideoError('Please type the text to add to the video.')
+        position = str(request.form.get('position', 'bottom-center'))
+        size = clamp_int(request.form.get('size', 36), 36, 16, 96)
+        colour = str(request.form.get('colour', 'white')).lower()
+        if colour not in ('white', 'yellow', 'black', 'red'):
+            colour = 'white'
+        font = _video_font_path()
+        if not font:
+            raise RuntimeError('no font available')
+        text_path = os.path.join(folder, 'overlay.txt')
+        with open(text_path, 'w', encoding='utf-8') as fh:
+            fh.write(text)
+        pos = {
+            'bottom-center': 'x=(w-text_w)/2:y=h-text_h-30',
+            'top-center': 'x=(w-text_w)/2:y=30',
+            'bottom-right': 'x=w-text_w-24:y=h-text_h-24',
+            'bottom-left': 'x=24:y=h-text_h-24',
+            'center': 'x=(w-text_w)/2:y=(h-text_h)/2',
+        }.get(position, 'x=(w-text_w)/2:y=h-text_h-30')
+        font_esc = font.replace('\\', '/').replace(':', '\\:')
+        text_esc = text_path.replace('\\', '/').replace(':', '\\:')
+        draw = (f"drawtext=fontfile='{font_esc}':textfile='{text_esc}':expansion=none:"
+                f"fontsize={size}:fontcolor={colour}:borderw=2:bordercolor=black@0.6:"
+                f"box=1:boxcolor=black@0.35:boxborderw=10:{pos}")
+        out_path = os.path.join(folder, 'text-video.mp4')
+        _run_ffmpeg(['-i', in_path] +
+                    _encode_args(extra_vf=_join_vf(_cap_vf(info), draw), info=info) + [out_path])
+        return out_path, 'likepdf-text-video.mp4', 'video/mp4'
+    return _single_video_endpoint(process)
+
+@app.route('/api/blur-video-to-hd', methods=['POST'])
+def api_blur_video_to_hd():
+    def process(in_path, info, folder):
+        target = str(request.form.get('target', '720'))
+        target_h = 1080 if target == '1080' else 720
+        if target_h == 1080 and info['duration'] > 60:
+            target_h = 720  # honest reliability cap, stated on the page
+        # Scale up to target height (never beyond 1920 wide), denoise, sharpen, colour.
+        scale = min(target_h / info['height'], 1920 / info['width'])
+        if scale < 1:
+            scale = 1  # already HD or larger: enhance without downscaling below input
+            w, h = _capped_dims(info['width'], info['height'], 1920)
+        else:
+            w, h = _even(info['width'] * scale), _even(info['height'] * scale)
+        vf = (f'scale={w}:{h}:flags=lanczos,hqdn3d=3:2:4:3,'
+              'unsharp=5:5:0.8:5:5:0.0,eq=contrast=1.05:saturation=1.08:brightness=0.01')
+        out_path = os.path.join(folder, 'enhanced.mp4')
+        _run_ffmpeg(['-i', in_path] +
+                    _encode_args(crf=20, extra_vf=vf, info=info) + [out_path])
+        return out_path, 'likepdf-enhanced-video.mp4', 'video/mp4'
+    return _single_video_endpoint(process)
+
+@app.route('/api/clean-video', methods=['POST'])
+def api_clean_video():
+    def process(in_path, info, folder):
+        strength = str(request.form.get('strength', 'medium'))
+        denoise = {'light': 'hqdn3d=2:1.5:3:2', 'medium': 'hqdn3d=4:3:6:4',
+                   'strong': 'hqdn3d=7:5:9:6'}.get(strength, 'hqdn3d=4:3:6:4')
+        vf = _join_vf(_cap_vf(info), denoise,
+                      'unsharp=5:5:0.5:5:5:0.0',
+                      'eq=contrast=1.06:saturation=1.06:brightness=0.015')
+        out_path = os.path.join(folder, 'cleaned.mp4')
+        if info['has_audio']:
+            fc = f'[0:v]{vf}[v];[0:a]afftdn=nf=-25,highpass=f=80[a]'
+            _run_ffmpeg(['-i', in_path, '-filter_complex', fc, '-map', '[v]', '-map', '[a]',
+                         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21',
+                         '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k',
+                         '-movflags', '+faststart', out_path])
+        else:
+            _run_ffmpeg(['-i', in_path] +
+                        _encode_args(crf=21, extra_vf=vf, info=info) + [out_path])
+        return out_path, 'likepdf-clean-video.mp4', 'video/mp4'
+    return _single_video_endpoint(process)
 
 
 if __name__ == '__main__':
