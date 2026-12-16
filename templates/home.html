@@ -61,13 +61,14 @@
             </div>
             <div class="flex flex-col">
                 <span class="font-extrabold text-lg tracking-tight leading-tight">Like<span style="color:#f7b731">PDF</span></span>
-                <span class="text-[9px] font-extrabold tracking-widest text-pink-600 uppercase">FREE PDF & IMAGE TOOLS</span>
+                <span class="text-[9px] font-extrabold tracking-widest text-pink-600 uppercase">FREE PDF, IMAGE & VIDEO TOOLS</span>
             </div>
         </a>
 
         <nav class="flex items-center gap-6 text-sm font-semibold text-slate-600">
             <a href="#pdfTools" class="hover:text-sky-600 transition">PDF Tools</a>
             <a href="#imageTools" class="hover:text-sky-600 transition">Image Tools</a>
+            <a href="#videoTools" class="hover:text-sky-600 transition">Video Tools</a>
             <a href="#blogSection" class="hover:text-sky-600 transition">Blog</a>
             <a href="/faq" class="hover:text-sky-600 transition">FAQ</a>
             <a href="/about" class="hover:text-sky-600 transition">About</a>
@@ -80,10 +81,10 @@
 
         <!-- Hero Section = Action Drop Area -->
         <section class="lp-hero rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
-            <h1 class="text-3xl md:text-4xl font-extrabold mb-2">Free <span class="lp-amber">PDF</span> &amp; Image Tools</h1>
+            <h1 class="text-3xl md:text-4xl font-extrabold mb-2">Free <span class="lp-amber">PDF</span>, Image &amp; Video Tools</h1>
             <p class="lp-tagline">Merge &bull; Compress &bull; Convert &bull; Resize</p>
             <div class="lp-pills"><span class="lp-pill">No sign-up</span><span class="lp-pill">No watermark</span><span class="lp-pill">Free online</span></div>
-            <p class="text-slate-500 text-sm md:text-base mb-8">Merge, split, compress, convert and edit PDFs — plus image tools for exam and government form uploads. No sign-up, no watermark, files auto-deleted within 60 minutes.</p>
+            <p class="text-slate-500 text-sm md:text-base mb-8">Merge, split, compress, convert and edit PDFs — plus image tools for exam forms and video tools for WhatsApp and Reels. No sign-up, no watermark, files auto-deleted within 60 minutes.</p>
 
             <!-- Default Upload Box -->
             <div id="dropZoneContainer" class="max-w-xl mx-auto border-2 border-dashed border-sky-400 bg-sky-50/40 hover:bg-sky-50 rounded-2xl p-8 transition flex flex-col items-center  mb-6 relative" onclick="document.getElementById('heroFileInput').click()">
@@ -230,141 +231,7 @@
             </a>
         </section>
 
-        <!-- PDF Tools Grid (Including Excel to PDF & Watermark Remover) -->
-        <section id="pdfTools" class="space-y-4">
-            <h2 class="text-lg font-bold text-slate-900 px-1">PDF tools</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                
-                <a href="/edit-pdf" class="tool-card bg-white border border-sky-300 rounded-2xl p-5 flex flex-col gap-2 ring-2 ring-sky-100">
-                    <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-base"><i class="fa-solid fa-pen-to-square"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Online PDF Editor</h3>
-                    <p class="text-xs text-slate-500">Edit text & add images</p>
-                </a>
-
-                <a href="/watermark-remover" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base"><i class="fa-solid fa-eraser"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Remove Watermark</h3>
-                    <p class="text-xs text-slate-500">Strip stamps & marks</p>
-                </a>
-
-                <a href="/excel-to-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-excel"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Excel to PDF</h3>
-                    <p class="text-xs text-slate-500">Spreadsheets to pages</p>
-                </a>
-
-                <a href="/merge-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base"><i class="fa-solid fa-object-ungroup"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Merge PDF</h3>
-                    <p class="text-xs text-slate-500">Combine files into one</p>
-                </a>
-
-                <a href="/split-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-base"><i class="fa-solid fa-scissors"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Split PDF</h3>
-                    <p class="text-xs text-slate-500">Extract single pages</p>
-                </a>
-
-                <a href="/compress-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base"><i class="fa-solid fa-compress"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Compress PDF</h3>
-                    <p class="text-xs text-slate-500">Shrink file size</p>
-                </a>
-
-                <a href="/pdf-to-word" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-word"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">PDF to Word</h3>
-                    <p class="text-xs text-slate-500">Make it editable</p>
-                </a>
-
-                <a href="/jpg-to-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-image"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">JPG to PDF</h3>
-                    <p class="text-xs text-slate-500">Images into one PDF</p>
-                </a>
-
-                <a href="/protect-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base"><i class="fa-solid fa-lock"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Protect PDF</h3>
-                    <p class="text-xs text-slate-500">Add a password</p>
-                </a>
-
-                <a href="/unlock-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-base"><i class="fa-solid fa-lock-open"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Unlock PDF</h3>
-                    <p class="text-xs text-slate-500">Remove a password</p>
-                </a>
-
-                <a href="/rotate-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-base"><i class="fa-solid fa-rotate"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Rotate PDF</h3>
-                    <p class="text-xs text-slate-500">Fix page direction</p>
-                </a>
-                <a href="/pdf-to-jpg" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-image"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">PDF to JPG</h3>
-                    <p class="text-xs text-slate-500">Pages as images (ZIP)</p>
-                </a>
-
-                <a href="/word-to-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-pdf"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Word to PDF</h3>
-                    <p class="text-xs text-slate-500">DOCX to clean PDF</p>
-                </a>
-
-
-            </div>
-        </section>
-
-        <!-- Image Tools Grid -->
-        <section id="imageTools" class="space-y-4">
-            <h2 class="text-lg font-bold text-slate-900 px-1">Image tools</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                
-                <a href="/resize-image" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base"><i class="fa-solid fa-expand"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Resize image</h3>
-                    <p class="text-xs text-slate-500">Set exact dimensions</p>
-                </a>
-
-                <a href="/compress-image" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base"><i class="fa-solid fa-image"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Compress image</h3>
-                    <p class="text-xs text-slate-500">Reduce file size</p>
-                </a>
-
-                <a href="/convert-image" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-arrows-rotate"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Convert image</h3>
-                    <p class="text-xs text-slate-500">JPG, PNG, WebP</p>
-                </a>
-
-                <a href="/full-hd-photo" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-base"><i class="fa-solid fa-wand-magic"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Upscale image</h3>
-                    <p class="text-xs text-slate-500">Low res to HD</p>
-                </a>
-                <a href="/compress-image-to-kb" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base"><i class="fa-solid fa-weight-hanging"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Compress image to KB</h3>
-                    <p class="text-xs text-slate-500">20KB · 50KB · 100KB</p>
-                </a>
-
-                <a href="/passport-photo" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-base"><i class="fa-solid fa-id-card"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Passport photo</h3>
-                    <p class="text-xs text-slate-500">35x45mm · 2x2 inch</p>
-                </a>
-
-                <a href="/signature-resize" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base"><i class="fa-solid fa-signature"></i></div>
-                    <h3 class="font-bold text-slate-800 text-sm">Signature resize</h3>
-                    <p class="text-xs text-slate-500">KB + dimensions</p>
-                </a>
-
-
-            </div>
-        </section>
+        <section id="pdfTools" class="space-y-4 scroll-mt-24"><div class="px-1"><h2 class="text-lg font-bold text-slate-900">PDF tools</h2><p class="text-xs text-slate-500 mt-1">Edit, merge, compress, convert and protect PDF files — free, no sign-up, no watermark.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4"><a href="/edit-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-base"><i class="fa-solid fa-pen-to-square"></i></div><h3 class="font-bold text-slate-800 text-sm">Edit PDF</h3><p class="text-xs text-slate-500">Edit text, add signature & images</p></a><a href="/merge-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base"><i class="fa-solid fa-object-ungroup"></i></div><h3 class="font-bold text-slate-800 text-sm">Merge PDF</h3><p class="text-xs text-slate-500">Combine files into one</p></a><a href="/split-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-base"><i class="fa-solid fa-scissors"></i></div><h3 class="font-bold text-slate-800 text-sm">Split PDF</h3><p class="text-xs text-slate-500">Extract single pages</p></a><a href="/compress-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base"><i class="fa-solid fa-compress"></i></div><h3 class="font-bold text-slate-800 text-sm">Compress PDF</h3><p class="text-xs text-slate-500">Shrink file size</p></a><a href="/compress-pdf-to-100kb" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-zipper"></i></div><h3 class="font-bold text-slate-800 text-sm">Compress PDF to 100KB</h3><p class="text-xs text-slate-500">For strict upload limits</p></a><a href="/compress-pdf-to-200kb" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-zipper"></i></div><h3 class="font-bold text-slate-800 text-sm">Compress PDF to 200KB</h3><p class="text-xs text-slate-500">Portal-ready size</p></a><a href="/compress-pdf-to-500kb" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-zipper"></i></div><h3 class="font-bold text-slate-800 text-sm">Compress PDF to 500KB</h3><p class="text-xs text-slate-500">Balance size & quality</p></a><a href="/jpg-to-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-image"></i></div><h3 class="font-bold text-slate-800 text-sm">JPG to PDF</h3><p class="text-xs text-slate-500">Images into one PDF</p></a><a href="/pdf-to-jpg" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-images"></i></div><h3 class="font-bold text-slate-800 text-sm">PDF to JPG</h3><p class="text-xs text-slate-500">Pages as images (ZIP)</p></a><a href="/pdf-to-word" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-word"></i></div><h3 class="font-bold text-slate-800 text-sm">PDF to Word</h3><p class="text-xs text-slate-500">Make it editable</p></a><a href="/word-to-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-pdf"></i></div><h3 class="font-bold text-slate-800 text-sm">Word to PDF</h3><p class="text-xs text-slate-500">DOCX to clean PDF</p></a><a href="/excel-to-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-excel"></i></div><h3 class="font-bold text-slate-800 text-sm">Excel to PDF</h3><p class="text-xs text-slate-500">Spreadsheets to pages</p></a><a href="/remove-pdf-pages" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-circle-minus"></i></div><h3 class="font-bold text-slate-800 text-sm">Remove PDF Pages</h3><p class="text-xs text-slate-500">Delete or extract pages</p></a><a href="/add-page-numbers-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base"><i class="fa-solid fa-list-ol"></i></div><h3 class="font-bold text-slate-800 text-sm">Add Page Numbers</h3><p class="text-xs text-slate-500">Number every page</p></a><a href="/protect-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base"><i class="fa-solid fa-lock"></i></div><h3 class="font-bold text-slate-800 text-sm">Protect PDF</h3><p class="text-xs text-slate-500">Add a password</p></a><a href="/unlock-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-base"><i class="fa-solid fa-lock-open"></i></div><h3 class="font-bold text-slate-800 text-sm">Unlock PDF</h3><p class="text-xs text-slate-500">Remove a password</p></a><a href="/unlock-pdf-without-password" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-base"><i class="fa-solid fa-key"></i></div><h3 class="font-bold text-slate-800 text-sm">Remove PDF Restrictions</h3><p class="text-xs text-slate-500">Printing & copying limits</p></a><a href="/rotate-pdf" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-base"><i class="fa-solid fa-rotate"></i></div><h3 class="font-bold text-slate-800 text-sm">Rotate PDF</h3><p class="text-xs text-slate-500">Fix page direction</p></a><a href="/watermark-remover" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base"><i class="fa-solid fa-eraser"></i></div><h3 class="font-bold text-slate-800 text-sm">Remove Watermark</h3><p class="text-xs text-slate-500">Annotation watermarks</p></a></div></section><section id="formTools" class="rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden" style="background:linear-gradient(115deg,#0b3b5e,#12739b)"><span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full" style="background:rgba(247,183,49,.25);color:#ffd166;border:1px solid rgba(247,183,49,.4)">Exam &amp; Form Tools</span><h2 class="text-xl font-extrabold text-white mt-3 mb-1">Photo, signature &amp; document sizes for Indian forms</h2><p class="text-xs md:text-sm mb-5" style="color:#dceef7">Exact KB and pixel sizes commonly asked in SSC, banking, railway, PAN and university applications. Always confirm your notification.</p><div class="flex flex-wrap gap-2.5"><a href="/ssc-photo-with-name-and-date" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-bold px-4 py-2.5 rounded-full transition"><i class="fa-solid fa-id-card"></i>SSC Photo Name & Date</a><a href="/signature-resize-10-20kb" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-bold px-4 py-2.5 rounded-full transition"><i class="fa-solid fa-signature"></i>Signature 10-20KB</a><a href="/pan-card-photo-signature-resize" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-bold px-4 py-2.5 rounded-full transition"><i class="fa-solid fa-address-card"></i>PAN Photo & Signature</a><a href="/thumb-impression-resize" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-bold px-4 py-2.5 rounded-full transition"><i class="fa-solid fa-fingerprint"></i>Thumb Impression</a><a href="/handwritten-declaration-resize" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-bold px-4 py-2.5 rounded-full transition"><i class="fa-solid fa-pen"></i>Declaration Resize</a><a href="/compress-image-to-20kb" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-bold px-4 py-2.5 rounded-full transition"><i class="fa-solid fa-weight-hanging"></i>Photo to 20KB</a></div></section><section id="imageTools" class="space-y-4 scroll-mt-24"><div class="px-1"><h2 class="text-lg font-bold text-slate-900">Image tools</h2><p class="text-xs text-slate-500 mt-1">Photo and signature sizes for forms, plus crop, resize, background and OCR tools.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4"><a href="/compress-image-to-kb" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base"><i class="fa-solid fa-weight-hanging"></i></div><h3 class="font-bold text-slate-800 text-sm">Compress Image to KB</h3><p class="text-xs text-slate-500">20KB · 50KB · 100KB</p></a><a href="/compress-image-to-20kb" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base"><i class="fa-solid fa-compress"></i></div><h3 class="font-bold text-slate-800 text-sm">Compress Image to 20KB</h3><p class="text-xs text-slate-500">Exact form size</p></a><a href="/compress-image-to-50kb" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-compress"></i></div><h3 class="font-bold text-slate-800 text-sm">Compress Image to 50KB</h3><p class="text-xs text-slate-500">SSC & bank forms</p></a><a href="/compress-image-to-100kb" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-base"><i class="fa-solid fa-compress"></i></div><h3 class="font-bold text-slate-800 text-sm">Compress Image to 100KB</h3><p class="text-xs text-slate-500">Portal uploads</p></a><a href="/passport-photo" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-base"><i class="fa-solid fa-id-card"></i></div><h3 class="font-bold text-slate-800 text-sm">Passport Photo</h3><p class="text-xs text-slate-500">35x45mm · 2x2 inch</p></a><a href="/signature-resize" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base"><i class="fa-solid fa-signature"></i></div><h3 class="font-bold text-slate-800 text-sm">Signature Resize</h3><p class="text-xs text-slate-500">KB + dimensions</p></a><a href="/signature-resize-10-20kb" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-base"><i class="fa-solid fa-signature"></i></div><h3 class="font-bold text-slate-800 text-sm">Signature 10-20KB</h3><p class="text-xs text-slate-500">Bank & SSC range</p></a><a href="/ssc-photo-with-name-and-date" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-base"><i class="fa-solid fa-user-pen"></i></div><h3 class="font-bold text-slate-800 text-sm">SSC Photo Name & Date</h3><p class="text-xs text-slate-500">Photo with printed strip</p></a><a href="/pan-card-photo-signature-resize" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-address-card"></i></div><h3 class="font-bold text-slate-800 text-sm">PAN Photo & Signature</h3><p class="text-xs text-slate-500">PAN card sizes</p></a><a href="/thumb-impression-resize" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-base"><i class="fa-solid fa-fingerprint"></i></div><h3 class="font-bold text-slate-800 text-sm">Thumb Impression</h3><p class="text-xs text-slate-500">IBPS-style size</p></a><a href="/handwritten-declaration-resize" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-base"><i class="fa-solid fa-pen"></i></div><h3 class="font-bold text-slate-800 text-sm">Declaration Resize</h3><p class="text-xs text-slate-500">Handwritten declaration</p></a><a href="/photo-background-white" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-base"><i class="fa-solid fa-image"></i></div><h3 class="font-bold text-slate-800 text-sm">White Background</h3><p class="text-xs text-slate-500">Plain white photo bg</p></a><a href="/crop-image" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base"><i class="fa-solid fa-crop"></i></div><h3 class="font-bold text-slate-800 text-sm">Crop Image</h3><p class="text-xs text-slate-500">Passport & square crop</p></a><a href="/resize-image-pixels" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base"><i class="fa-solid fa-expand"></i></div><h3 class="font-bold text-slate-800 text-sm">Resize to Pixels</h3><p class="text-xs text-slate-500">413x531 & custom</p></a><a href="/image-to-text" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base"><i class="fa-solid fa-font"></i></div><h3 class="font-bold text-slate-800 text-sm">Image to Text</h3><p class="text-xs text-slate-500">OCR English + Hindi</p></a><a href="/resize-image" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base"><i class="fa-solid fa-expand"></i></div><h3 class="font-bold text-slate-800 text-sm">Resize Image</h3><p class="text-xs text-slate-500">Set exact dimensions</p></a><a href="/compress-image" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base"><i class="fa-solid fa-image"></i></div><h3 class="font-bold text-slate-800 text-sm">Compress Image</h3><p class="text-xs text-slate-500">Reduce file size</p></a><a href="/convert-image" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-arrows-rotate"></i></div><h3 class="font-bold text-slate-800 text-sm">Convert Image</h3><p class="text-xs text-slate-500">JPG, PNG, WebP</p></a><a href="/blur-to-clear" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-base"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3 class="font-bold text-slate-800 text-sm">Blur to Clear</h3><p class="text-xs text-slate-500">Sharpen blurry photo</p></a><a href="/full-hd-photo" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-base"><i class="fa-solid fa-wand-magic"></i></div><h3 class="font-bold text-slate-800 text-sm">Upscale Image</h3><p class="text-xs text-slate-500">Low res to HD</p></a></div></section><section id="videoTools" class="space-y-4 scroll-mt-24"><div class="px-1"><h2 class="text-lg font-bold text-slate-900">Video tools</h2><p class="text-xs text-slate-500 mt-1">Compress, trim, convert and clean videos online. Maximum 35 MB and 2 minutes per video.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4"><a href="/compress-video" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base"><i class="fa-solid fa-compress"></i></div><h3 class="font-bold text-slate-800 text-sm">Compress Video</h3><p class="text-xs text-slate-500">Reduce MB for WhatsApp</p></a><a href="/trim-video" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-base"><i class="fa-solid fa-scissors"></i></div><h3 class="font-bold text-slate-800 text-sm">Trim Video</h3><p class="text-xs text-slate-500">Cut start & end</p></a><a href="/mp4-to-mp3" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base"><i class="fa-solid fa-music"></i></div><h3 class="font-bold text-slate-800 text-sm">MP4 to MP3</h3><p class="text-xs text-slate-500">Extract audio</p></a><a href="/video-to-gif" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-photo-film"></i></div><h3 class="font-bold text-slate-800 text-sm">Video to GIF</h3><p class="text-xs text-slate-500">Looping GIF maker</p></a><a href="/resize-video" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-base"><i class="fa-solid fa-mobile-screen"></i></div><h3 class="font-bold text-slate-800 text-sm">Resize Video</h3><p class="text-xs text-slate-500">Reels 9:16 · 1:1 · 16:9</p></a><a href="/mute-video" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-base"><i class="fa-solid fa-volume-xmark"></i></div><h3 class="font-bold text-slate-800 text-sm">Mute Video</h3><p class="text-xs text-slate-500">Remove audio</p></a><a href="/video-speed" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base"><i class="fa-solid fa-gauge-high"></i></div><h3 class="font-bold text-slate-800 text-sm">Video Speed</h3><p class="text-xs text-slate-500">0.25x to 4x</p></a><a href="/merge-videos" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base"><i class="fa-solid fa-clapperboard"></i></div><h3 class="font-bold text-slate-800 text-sm">Merge Videos</h3><p class="text-xs text-slate-500">Join 2-5 clips</p></a><a href="/add-text-to-video" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-base"><i class="fa-solid fa-font"></i></div><h3 class="font-bold text-slate-800 text-sm">Add Text to Video</h3><p class="text-xs text-slate-500">Text & watermark</p></a><a href="/blur-video-to-hd" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-base"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3 class="font-bold text-slate-800 text-sm">Blur Video to HD</h3><p class="text-xs text-slate-500">Upscale & sharpen</p></a><a href="/clean-video" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-base"><i class="fa-solid fa-broom"></i></div><h3 class="font-bold text-slate-800 text-sm">Clean Video</h3><p class="text-xs text-slate-500">Denoise & colour fix</p></a></div></section>
 
         <!-- Trust Section -->
         <section class="bg-white border border-slate-200 rounded-3xl p-8 shadow-xs space-y-4">
@@ -385,29 +252,10 @@
             </div>
         </section>
 
-        <!-- SEO Content / From the Blog -->
-        <section id="blogSection" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-xs space-y-4">
-            <h2 class="text-base font-bold text-slate-900">From our guides</h2><p class="text-xs text-slate-500">Step-by-step help for exam forms and documents. <a class="underline font-semibold" href="/guides">See all guides →</a></p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition ">
-                    <span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Guide</span>
-                    <h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/edit-pdf-online-free-guide">How to Edit a PDF Online Free: Text, Signature, Images and Pages</a></h4>
-                    <p class="text-slate-500 text-[11px]">Learn how to modify paragraphs, dates, and names directly online...</p>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition ">
-                    <span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Security</span>
-                    <h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/compress-photo-to-20kb-50kb">How to Compress a Photo to 20 KB, 50 KB or 100 KB for Online Forms</a></h4>
-                    <p class="text-slate-500 text-[11px]">Understanding file encryption, auto-deletion policies, and privacy protocols...</p>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition ">
-                    <span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Tips</span>
-                    <h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/passport-photo-size-india">Passport Photo Size in India: 35×45 mm Explained</a></h4>
-                    <p class="text-slate-500 text-[11px]">Step-by-step instructions on running OCR to extract editable text accurately...</p>
-                </div>
-            </div>
-        </section>
+        <!-- Blog / Latest guides -->
+        <section id="blogSection" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-xs space-y-4 scroll-mt-24"><h2 class="text-base font-bold text-slate-900">Blog — latest guides</h2><p class="text-xs text-slate-500">Step-by-step help for videos, exam forms and documents. <a class="underline font-semibold" href="/guides">See all guides →</a></p><div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs"><div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition"><span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Video guide</span><h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/compress-video-for-whatsapp">How to Compress Video for WhatsApp Without Losing Too Much Quality</a></h4><p class="text-slate-500 text-[11px]">Reduce video MB size for WhatsApp status and sharing, choose the right target size, and keep faces and text readable.</p></div><div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition"><span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Video guide</span><h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/mp4-to-mp3-online">MP4 to MP3 Online: Extract Audio From Any Video Free</a></h4><p class="text-slate-500 text-[11px]">Turn video into MP3 audio for songs, lectures and voice notes — steps, quality tips and what to do when a video has no sound.</p></div><div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition"><span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Video guide</span><h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/blur-video-to-hd">Blur Video to HD: How to Sharpen and Upscale a Blurry Video</a></h4><p class="text-slate-500 text-[11px]">What blur-to-HD tools really do, how upscaling, denoise and sharpening help, and how to get the clearest result honestly.</p></div><div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition"><span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Exam forms</span><h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/ssc-photo-with-name-and-date-guide">SSC Photo With Name and Date: Size, Format and How to Make It</a></h4><p class="text-slate-500 text-[11px]">Photo with name and date strip for SSC-style applications: dimensions, KB range, placement rules and step-by-step making.</p></div><div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition"><span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Exam forms</span><h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/compress-image-to-20kb-for-ssc">Compress Image to 20KB for SSC and Bank Forms: Exact Steps</a></h4><p class="text-slate-500 text-[11px]">Make a clear 20KB photo for SSC, banking and railway forms without blur, with dimension and checklist tips.</p></div><div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition"><span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Exam forms</span><h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/signature-size-for-bank-exams">Signature Size for Bank Exams: KB, Pixels and Common Mistakes</a></h4><p class="text-slate-500 text-[11px]">Signature dimensions and KB ranges commonly asked in IBPS, SBI and SSC forms, and how to resize without rejection.</p></div></div></section>
 
-    <section class="bg-white border border-slate-200 rounded-3xl p-8 shadow-xs space-y-4">
+            <section class="bg-white border border-slate-200 rounded-3xl p-8 shadow-xs space-y-4">
 <h2 class="text-base font-bold text-slate-900">Frequently asked questions</h2>
 <div class="space-y-3 text-sm text-slate-600">
 <p><strong>Is LikePDF free?</strong> Yes. All tools are free to use with no sign-up and no watermark on your files.</p>
@@ -422,53 +270,14 @@
 {"@type":"Question","name":"What is the maximum file size?","acceptedAnswer":{"@type":"Answer","text":"Up to 35 MB per upload."}}]}</script>
 </main>
 
-    <!-- Footer / Internal Links -->
-    <footer class="w-full bg-white border-t border-slate-200 mt-16 py-8 px-6 text-center text-xs text-slate-500 space-y-3">
-        <nav aria-label="Popular tools" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-semibold">
-            <a href="/edit-pdf" class="hover:text-slate-800 transition">Edit PDF</a>
-            <a href="/merge-pdf" class="hover:text-slate-800 transition">Merge PDF</a>
-            <a href="/compress-pdf" class="hover:text-slate-800 transition">Compress PDF</a>
-            <a href="/jpg-to-pdf" class="hover:text-slate-800 transition">JPG to PDF</a>
-            <a href="/pdf-to-word" class="hover:text-slate-800 transition">PDF to Word</a>
-            <a href="/compress-image-to-kb" class="hover:text-slate-800 transition">Compress Image to KB</a>
-            <a href="/passport-photo" class="hover:text-slate-800 transition">Passport Photo</a>
-            <a href="/split-pdf" class="hover:text-slate-800 transition">Split PDF</a>
-            <a href="/compress-image-to-20kb" class="hover:text-slate-800 transition">Compress Image to 20KB</a>
-            <a href="/compress-image-to-50kb" class="hover:text-slate-800 transition">Compress Image to 50KB</a>
-            <a href="/signature-resize-10-20kb" class="hover:text-slate-800 transition">Signature 10-20KB</a>
-            <a href="/ssc-photo-with-name-and-date" class="hover:text-slate-800 transition">SSC Photo Name &amp; Date</a>
-            <a href="/pan-card-photo-signature-resize" class="hover:text-slate-800 transition">PAN Photo &amp; Signature</a>
-            <a href="/compress-pdf-to-100kb" class="hover:text-slate-800 transition">Compress PDF to 100KB</a>
-            <a href="/thumb-impression-resize" class="hover:text-slate-800 transition">Thumb Impression</a>
-            <a href="/handwritten-declaration-resize" class="hover:text-slate-800 transition">Declaration Resize</a>
-            <a href="/photo-background-white" class="hover:text-slate-800 transition">White Background</a>
-            <a href="/crop-image" class="hover:text-slate-800 transition">Crop Image</a>
-            <a href="/resize-image-pixels" class="hover:text-slate-800 transition">Resize to Pixels</a>
-            <a href="/remove-pdf-pages" class="hover:text-slate-800 transition">Remove PDF Pages</a>
-            <a href="/add-page-numbers-pdf" class="hover:text-slate-800 transition">Add Page Numbers</a>
-            <a href="/image-to-text" class="hover:text-slate-800 transition">Image to Text</a>
-            <a href="/compress-video" class="hover:text-slate-800 transition">Compress Video</a>
-            <a href="/trim-video" class="hover:text-slate-800 transition">Trim Video</a>
-            <a href="/mp4-to-mp3" class="hover:text-slate-800 transition">MP4 to MP3</a>
-            <a href="/video-to-gif" class="hover:text-slate-800 transition">Video to GIF</a>
-            <a href="/resize-video" class="hover:text-slate-800 transition">Resize Video</a>
-            <a href="/mute-video" class="hover:text-slate-800 transition">Mute Video</a>
-            <a href="/video-speed" class="hover:text-slate-800 transition">Video Speed</a>
-            <a href="/merge-videos" class="hover:text-slate-800 transition">Merge Videos</a>
-            <a href="/add-text-to-video" class="hover:text-slate-800 transition">Add Text to Video</a>
-            <a href="/blur-video-to-hd" class="hover:text-slate-800 transition">Blur Video to HD</a>
-            <a href="/clean-video" class="hover:text-slate-800 transition">Clean Video</a>
-        </nav>
-        <div class="flex flex-wrap items-center justify-center gap-6 font-semibold">
-            <a href="/" class="hover:text-slate-800 transition">All tools</a>
-            <a href="/guides" class="hover:text-slate-800 transition">Guides</a>
-            <a href="/about" class="hover:text-slate-800 transition">About</a>
-            <a href="/faq" class="hover:text-slate-800 transition">FAQ</a>
-            <a href="/privacy-policy" class="hover:text-slate-800 transition">Privacy</a>
-            <a href="/terms-of-service" class="hover:text-slate-800 transition">Terms</a>
-            <a href="/contact" class="hover:text-slate-800 transition">Contact</a>
+    <footer class="w-full mt-16 px-6 py-10 text-xs" style="background:linear-gradient(115deg,#0b3b5e,#12739b);color:#dceef7">
+        <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-left">
+            <nav aria-label="PDF tools"><h3 class="font-extrabold text-white text-sm mb-3">PDF Tools</h3><ul class="space-y-2 font-semibold"><li><a href="/edit-pdf" class="hover:text-white transition">Edit PDF</a></li><li><a href="/merge-pdf" class="hover:text-white transition">Merge PDF</a></li><li><a href="/split-pdf" class="hover:text-white transition">Split PDF</a></li><li><a href="/compress-pdf" class="hover:text-white transition">Compress PDF</a></li><li><a href="/compress-pdf-to-100kb" class="hover:text-white transition">Compress PDF to 100KB</a></li><li><a href="/compress-pdf-to-200kb" class="hover:text-white transition">Compress PDF to 200KB</a></li><li><a href="/compress-pdf-to-500kb" class="hover:text-white transition">Compress PDF to 500KB</a></li><li><a href="/jpg-to-pdf" class="hover:text-white transition">JPG to PDF</a></li><li><a href="/pdf-to-jpg" class="hover:text-white transition">PDF to JPG</a></li><li><a href="/pdf-to-word" class="hover:text-white transition">PDF to Word</a></li></ul></nav>
+            <nav aria-label="Image tools"><h3 class="font-extrabold text-white text-sm mb-3">Image Tools</h3><ul class="space-y-2 font-semibold"><li><a href="/compress-image-to-kb" class="hover:text-white transition">Compress Image to KB</a></li><li><a href="/compress-image-to-20kb" class="hover:text-white transition">Compress Image to 20KB</a></li><li><a href="/compress-image-to-50kb" class="hover:text-white transition">Compress Image to 50KB</a></li><li><a href="/compress-image-to-100kb" class="hover:text-white transition">Compress Image to 100KB</a></li><li><a href="/passport-photo" class="hover:text-white transition">Passport Photo</a></li><li><a href="/signature-resize" class="hover:text-white transition">Signature Resize</a></li><li><a href="/signature-resize-10-20kb" class="hover:text-white transition">Signature 10-20KB</a></li><li><a href="/ssc-photo-with-name-and-date" class="hover:text-white transition">SSC Photo Name & Date</a></li><li><a href="/pan-card-photo-signature-resize" class="hover:text-white transition">PAN Photo & Signature</a></li><li><a href="/thumb-impression-resize" class="hover:text-white transition">Thumb Impression</a></li></ul></nav>
+            <nav aria-label="Video tools"><h3 class="font-extrabold text-white text-sm mb-3">Video Tools</h3><ul class="space-y-2 font-semibold"><li><a href="/compress-video" class="hover:text-white transition">Compress Video</a></li><li><a href="/trim-video" class="hover:text-white transition">Trim Video</a></li><li><a href="/mp4-to-mp3" class="hover:text-white transition">MP4 to MP3</a></li><li><a href="/video-to-gif" class="hover:text-white transition">Video to GIF</a></li><li><a href="/resize-video" class="hover:text-white transition">Resize Video</a></li><li><a href="/mute-video" class="hover:text-white transition">Mute Video</a></li><li><a href="/video-speed" class="hover:text-white transition">Video Speed</a></li><li><a href="/merge-videos" class="hover:text-white transition">Merge Videos</a></li><li><a href="/add-text-to-video" class="hover:text-white transition">Add Text to Video</a></li><li><a href="/blur-video-to-hd" class="hover:text-white transition">Blur Video to HD</a></li><li><a href="/clean-video" class="hover:text-white transition">Clean Video</a></li></ul></nav>
+            <nav aria-label="Company"><h3 class="font-extrabold text-white text-sm mb-3">LikePDF</h3><ul class="space-y-2 font-semibold"><li><a href="/" class="hover:text-white transition">All tools</a></li><li><a href="/guides" class="hover:text-white transition">Blog / Guides</a></li><li><a href="/app" class="hover:text-white transition">Install App</a></li><li><a href="/about" class="hover:text-white transition">About</a></li><li><a href="/faq" class="hover:text-white transition">FAQ</a></li><li><a href="/privacy-policy" class="hover:text-white transition">Privacy</a></li><li><a href="/terms-of-service" class="hover:text-white transition">Terms</a></li><li><a href="/contact" class="hover:text-white transition">Contact</a></li></ul></nav>
         </div>
-        <p>� 2026 LikePDF.in � Fast, secure document and image processing.</p>
+        <p class="text-center mt-8" style="color:#b9d9ea">&copy; 2026 LikePDF.in — Free PDF, image and video tools. Files auto-deleted within 60 minutes.</p>
     </footer>
 
     <!-- Script for Vertical Scrolling Upload Action Hub -->
