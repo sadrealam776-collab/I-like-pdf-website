@@ -137,3 +137,39 @@ function setupToolForms(){
   });
 }
 })();
+
+/* ---- Header home symbol + all-tools sidebar ---- */
+(function(){
+'use strict';
+function initSidebar(){
+  var btn=document.getElementById('lpMenuBtn'),side=document.getElementById('lpSidebar'),
+      overlay=document.getElementById('lpSideOverlay'),closeBtn=document.getElementById('lpSideClose'),
+      search=document.getElementById('lpSideSearch'),empty=document.getElementById('lpSideEmpty');
+  if(!btn||!side||!overlay)return;
+  function open(){side.classList.add('open');side.setAttribute('aria-hidden','false');
+    overlay.hidden=false;btn.setAttribute('aria-expanded','true');
+    document.body.classList.add('lp-side-open');if(search)search.focus();}
+  function close(){side.classList.remove('open');side.setAttribute('aria-hidden','true');
+    overlay.hidden=true;btn.setAttribute('aria-expanded','false');
+    document.body.classList.remove('lp-side-open');btn.focus();}
+  btn.addEventListener('click',open);
+  overlay.addEventListener('click',close);
+  if(closeBtn)closeBtn.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&side.classList.contains('open'))close();});
+  side.querySelectorAll('.lp-side-link').forEach(function(a){
+    a.addEventListener('click',function(){side.classList.remove('open');overlay.hidden=true;
+      document.body.classList.remove('lp-side-open');});});
+  if(search)search.addEventListener('input',function(){
+    var q=search.value.trim().toLowerCase(),any=false;
+    side.querySelectorAll('.lp-side-group').forEach(function(g){
+      var shown=0;
+      g.querySelectorAll('.lp-side-link').forEach(function(a){
+        var hit=!q||a.textContent.toLowerCase().indexOf(q)>-1;
+        a.style.display=hit?'':'none';if(hit)shown++;});
+      g.style.display=shown?'':'none';if(shown)any=true;});
+    if(empty)empty.hidden=any;});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSidebar);
+else initSidebar();
+})();
