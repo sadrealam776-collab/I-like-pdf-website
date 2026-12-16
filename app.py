@@ -319,6 +319,23 @@ def sitemap_xml():
         {"url": "signature-resize", "priority": "0.9", "change": "weekly"},
         {"url": "pdf-to-jpg", "priority": "0.9", "change": "weekly"},
         {"url": "word-to-pdf", "priority": "0.9", "change": "weekly"},
+        {"url": "compress-image-to-20kb", "priority": "0.9", "change": "weekly"},
+        {"url": "compress-image-to-50kb", "priority": "0.9", "change": "weekly"},
+        {"url": "compress-image-to-100kb", "priority": "0.8", "change": "weekly"},
+        {"url": "signature-resize-10-20kb", "priority": "0.9", "change": "weekly"},
+        {"url": "ssc-photo-with-name-and-date", "priority": "0.9", "change": "weekly"},
+        {"url": "compress-pdf-to-100kb", "priority": "0.8", "change": "weekly"},
+        {"url": "compress-pdf-to-200kb", "priority": "0.8", "change": "weekly"},
+        {"url": "compress-pdf-to-500kb", "priority": "0.8", "change": "weekly"},
+        {"url": "pan-card-photo-signature-resize", "priority": "0.9", "change": "weekly"},
+        {"url": "thumb-impression-resize", "priority": "0.8", "change": "weekly"},
+        {"url": "handwritten-declaration-resize", "priority": "0.8", "change": "weekly"},
+        {"url": "photo-background-white", "priority": "0.8", "change": "weekly"},
+        {"url": "crop-image", "priority": "0.8", "change": "weekly"},
+        {"url": "resize-image-pixels", "priority": "0.8", "change": "weekly"},
+        {"url": "remove-pdf-pages", "priority": "0.8", "change": "weekly"},
+        {"url": "add-page-numbers-pdf", "priority": "0.8", "change": "weekly"},
+        {"url": "image-to-text", "priority": "0.8", "change": "weekly"},
         {"url": "guides", "priority": "0.8", "change": "weekly"},
         {"url": "guides/compress-photo-to-20kb-50kb", "priority": "0.7", "change": "monthly"},
         {"url": "guides/passport-photo-size-india", "priority": "0.7", "change": "monthly"},
@@ -433,6 +450,21 @@ def pdf_to_jpg_page(): return safe_render('pdf_to_jpg.html')
 
 @app.route('/word-to-pdf')
 def word_to_pdf_page(): return safe_render('word_to_pdf.html')
+
+
+LANDING_PAGES = [
+    'compress-image-to-20kb', 'compress-image-to-50kb', 'compress-image-to-100kb',
+    'signature-resize-10-20kb', 'ssc-photo-with-name-and-date',
+    'compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'compress-pdf-to-500kb',
+    'pan-card-photo-signature-resize',
+    'thumb-impression-resize', 'handwritten-declaration-resize', 'photo-background-white', 'crop-image', 'resize-image-pixels', 'remove-pdf-pages', 'add-page-numbers-pdf', 'image-to-text',
+]
+
+@app.route('/<slug>')
+def landing_page(slug):
+    if slug not in LANDING_PAGES:
+        return safe_render('404.html'), 404
+    return safe_render(slug.replace('-', '_') + '.html')
 
 GUIDE_SLUGS = [
     'compress-photo-to-20kb-50kb', 'passport-photo-size-india',
@@ -1062,55 +1094,111 @@ def api_pdf_to_word():
         if os.path.exists(pdf_path): os.remove(pdf_path)
 
 
+def _compress_pdf_bytes(data, max_dpi, quality):
+    doc = fitz.open(stream=data, filetype='pdf')
+    if doc.needs_pass:
+        doc.close()
+        raise ValueError('password')
+    seen = set()
+    for page in doc:
+        for img in page.get_images(full=True):
+            xref = img[0]
+            if xref in seen:
+                continue
+            seen.add(xref)
+            try:
+                pix = fitz.Pixmap(doc, xref)
+                if pix.width < 80 or pix.height < 80:
+                    continue
+                scale = min(1.0, (max_dpi * 8.27) / pix.width)
+                if pix.n > 4:
+                    pix = fitz.Pixmap(fitz.csRGB, pix)
+                pil = Image.frombytes('RGB' if pix.n >= 3 else 'L',
+                                      [pix.width, pix.height], pix.samples)
+                if scale < 1.0:
+                    pil = pil.resize((max(1, int(pix.width * scale)),
+                                      max(1, int(pix.height * scale))),
+                                     Image.Resampling.LANCZOS)
+                buf = io.BytesIO()
+                pil.convert('RGB').save(buf, format='JPEG', quality=quality, optimize=True)
+                doc.replace_image(xref, stream=buf.getvalue())
+            except Exception:
+                continue
+    out = io.BytesIO()
+    doc.save(out, garbage=4, deflate=True, deflate_images=True, clean=True)
+    doc.close()
+    return out.getvalue()
+
+def _rasterize_pdf_bytes(data, dpi, quality):
+    """Rebuild PDF from rendered pages (last resort for scanned PDFs)."""
+    src = fitz.open(stream=data, filetype='pdf')
+    if src.needs_pass:
+        src.close()
+        raise ValueError('password')
+    out_doc = fitz.open()
+    zoom = dpi / 72.0
+    for page in src:
+        pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom))
+        img = Image.frombytes('RGB', [pix.width, pix.height], pix.samples)
+        buf = io.BytesIO()
+        img.save(buf, format='JPEG', quality=quality, optimize=True)
+        rect = page.rect
+        new_page = out_doc.new_page(width=rect.width, height=rect.height)
+        new_page.insert_image(rect, stream=buf.getvalue())
+    out = io.BytesIO()
+    out_doc.save(out, garbage=4, deflate=True)
+    out_doc.close(); src.close()
+    return out.getvalue()
+
 @app.route('/api/compress-pdf', methods=['POST'])
 def api_compress_pdf():
     file, err = require_file()
     if err: return err
     level = str(request.form.get('compression_level', '2'))
     settings = {'1': (200, 82), '2': (150, 68), '3': (110, 50)}
-    max_dpi, quality = settings.get(level, settings['2'])
+    target_kb = clamp_int(request.form.get('target_kb', 0), 0, 0, 50000)
     try:
         data = file.read()
-        doc = fitz.open(stream=data, filetype='pdf')
-        if doc.needs_pass:
+        # Validate early for a friendly password/damaged message
+        probe = fitz.open(stream=data, filetype='pdf')
+        if probe.needs_pass:
+            probe.close()
             return jsonify({"error": "This PDF is password-protected. Unlock it first, then compress."}), 400
-        # Re-encode embedded images smaller (the real size saver)
-        seen = set()
-        for page in doc:
-            for img in page.get_images(full=True):
-                xref = img[0]
-                if xref in seen:
-                    continue
-                seen.add(xref)
-                try:
-                    pix = fitz.Pixmap(doc, xref)
-                    if pix.width < 80 or pix.height < 80:
-                        continue
-                    # scale so effective resolution is near max_dpi on an A4-ish page
-                    scale = min(1.0, (max_dpi * 8.27) / pix.width)
-                    if pix.n > 4:
-                        pix = fitz.Pixmap(fitz.csRGB, pix)
-                    pil = Image.frombytes('RGB' if pix.n >= 3 else 'L',
-                                          [pix.width, pix.height], pix.samples)
-                    if scale < 1.0:
-                        pil = pil.resize((max(1, int(pix.width * scale)),
-                                          max(1, int(pix.height * scale))),
-                                         Image.Resampling.LANCZOS)
-                    buf = io.BytesIO()
-                    pil.convert('RGB').save(buf, format='JPEG', quality=quality, optimize=True)
-                    doc.replace_image(xref, stream=buf.getvalue())
-                except Exception:
-                    continue
-        out = io.BytesIO()
-        doc.save(out, garbage=4, deflate=True, deflate_images=True, clean=True)
-        doc.close()
-        result = out.getvalue()
-        if len(result) >= len(data):
-            # Already optimised: return the smaller of the two, honestly named
-            result = data if len(data) <= len(result) else result
+        probe.close()
+        if target_kb > 0:
+            target = target_kb * 1024
+            if len(data) <= target:
+                result = data
+            else:
+                result = None
+                for max_dpi, quality in [(200, 82), (150, 68), (110, 50), (90, 38), (72, 28)]:
+                    cand = _compress_pdf_bytes(data, max_dpi, quality)
+                    if result is None or len(cand) < len(result):
+                        result = cand
+                    if len(result) <= target:
+                        break
+                if len(result) > target:
+                    for dpi, quality in [(150, 60), (110, 45), (90, 35), (72, 25), (60, 18)]:
+                        try:
+                            cand = _rasterize_pdf_bytes(data, dpi, quality)
+                        except Exception:
+                            break
+                        if len(cand) < len(result):
+                            result = cand
+                        if len(result) <= target:
+                            break
+                if len(data) < len(result):
+                    result = data
+        else:
+            max_dpi, quality = settings.get(level, settings['2'])
+            result = _compress_pdf_bytes(data, max_dpi, quality)
+            if len(result) >= len(data):
+                result = data
         return send_file(io.BytesIO(result), mimetype='application/pdf',
                          as_attachment=True,
                          download_name=f"compressed_{secure_filename(file.filename) or 'document.pdf'}")
+    except ValueError:
+        return jsonify({"error": "This PDF is password-protected. Unlock it first, then compress."}), 400
     except Exception:
         return jsonify({"error": "Could not compress this PDF. It may be damaged or password-protected."}), 400
 
@@ -1456,7 +1544,7 @@ def api_compress_image_to_kb():
 def api_passport_photo():
     file, err = require_file()
     if err: return err
-    sizes = {'35x45': (413, 531), '2x2': (600, 600), '35x35': (413, 413)}
+    sizes = {'35x45': (413, 531), '2x2': (600, 600), '35x35': (413, 413), 'pan': (197, 276)}
     tw, th = sizes.get(str(request.form.get('size', '35x45')), (413, 531))
     background = str(request.form.get('background', 'keep'))
     sheet = str(request.form.get('sheet', 'single')) == 'sheet'
@@ -1516,6 +1604,7 @@ def api_signature_resize():
     w = clamp_int(request.form.get('width', 300), 300, 50, 2000)
     h = clamp_int(request.form.get('height', 100), 100, 30, 1000)
     target_kb = clamp_int(request.form.get('target_kb', 20), 20, 0, 5000)
+    min_kb = clamp_int(request.form.get('min_kb', 0), 0, 0, 5000)
     fmt = str(request.form.get('format', 'jpg')).lower()
     try:
         with _open_image(file) as img:
@@ -1534,10 +1623,180 @@ def api_signature_resize():
                 data = compress_to_target_kb(img, target_kb)
             else:
                 data = _jpeg_bytes(img, 92)
+            if min_kb > 0:
+                data = pad_jpeg_to_min_kb(data, min_kb)
         return send_file(io.BytesIO(data), mimetype='image/jpeg',
                          as_attachment=True, download_name='signature.jpg')
     except Exception:
         return jsonify({"error": "Could not read this image. Try JPG, PNG or WEBP."}), 400
+
+
+def pad_jpeg_to_min_kb(data, min_kb):
+    """Pad a JPEG with a COM segment so portals with a minimum KB accept it."""
+    target = int(min_kb) * 1024
+    if len(data) >= target or len(data) < 4 or data[:2] != b'\xff\xd8':
+        return data
+    need = target - len(data)
+    # COM segment: FF FE + 2-byte length (includes length bytes, max 65533 payload)
+    payload = b'LikePDF' + b' ' * max(0, need - 4 - 7)
+    seg = b'\xff\xfe' + (len(payload) + 2).to_bytes(2, 'big') + payload
+    return data[:2] + seg + data[2:]
+
+@app.route('/api/ssc-photo-name-date', methods=['POST'])
+def api_ssc_photo_name_date():
+    file, err = require_file()
+    if err: return err
+    name = str(request.form.get('candidate_name', '')).strip().upper()[:60]
+    raw_date = str(request.form.get('photo_date', '')).strip()
+    if not name or not raw_date:
+        return jsonify({"error": "Please enter your name and the date of photography."}), 400
+    try:
+        from datetime import datetime as _dt
+        date_text = _dt.strptime(raw_date, '%Y-%m-%d').strftime('%d-%m-%Y')
+    except Exception:
+        date_text = raw_date[:20]
+    try:
+        from PIL import ImageDraw, ImageFont
+        with _open_image(file) as img:
+            img = to_rgb(img)
+            # Photo area 413x413 + strip 413x118 = 413x531 (35x45mm @300dpi)
+            w, h = img.size
+            ratio = 413 / 413
+            if w / h > ratio:
+                new_w = int(h * ratio); x = (w - new_w) // 2
+                img = img.crop((x, 0, x + new_w, h))
+            else:
+                new_h = int(w / ratio); y = max(0, int((h - new_h) * 0.25))
+                img = img.crop((0, y, w, y + new_h))
+            photo = img.resize((413, 413), Image.Resampling.LANCZOS)
+            canvas = Image.new('RGB', (413, 531), (255, 255, 255))
+            canvas.paste(photo, (0, 0))
+            draw = ImageDraw.Draw(canvas)
+            font_path = get_unicode_font_path()
+            def fit_font(text, max_w, start=34):
+                size = start
+                while size > 12:
+                    try:
+                        f = ImageFont.truetype(font_path, size) if font_path else ImageFont.load_default()
+                    except Exception:
+                        f = ImageFont.load_default()
+                    if draw.textlength(text, font=f) <= max_w:
+                        return f
+                    size -= 2
+                return f
+            f1 = fit_font(name, 393, 34)
+            f2 = fit_font(date_text, 393, 30)
+            draw.text((413/2, 413 + 34), name, fill=(0, 0, 0), font=f1, anchor='mm')
+            draw.text((413/2, 413 + 82), date_text, fill=(0, 0, 0), font=f2, anchor='mm')
+            data = compress_to_target_kb(canvas, 50)
+            if len(data) < 20 * 1024:
+                data = pad_jpeg_to_min_kb(data, 20)
+        return send_file(io.BytesIO(data), mimetype='image/jpeg',
+                         as_attachment=True, download_name='ssc-photo-name-date.jpg')
+    except Exception:
+        return jsonify({"error": "Could not read this image. Try JPG, PNG or WEBP."}), 400
+
+
+@app.route('/api/resize-image-pixels', methods=['POST'])
+def api_resize_image_pixels():
+    file, err = require_file()
+    if err: return err
+    w = clamp_int(request.form.get('width', 413), 413, 10, 4000)
+    h = clamp_int(request.form.get('height', 531), 531, 10, 4000)
+    target_kb = clamp_int(request.form.get('target_kb', 0), 0, 0, 5000)
+    fmt = str(request.form.get('format', 'jpg')).lower()
+    try:
+        with _open_image(file) as img:
+            img = to_rgb(img).resize((w, h), Image.Resampling.LANCZOS)
+            if fmt == 'png' and not target_kb:
+                buf = io.BytesIO(); img.save(buf, format='PNG', optimize=True)
+                return send_file(io.BytesIO(buf.getvalue()), mimetype='image/png',
+                                 as_attachment=True, download_name=f'resized-{w}x{h}.png')
+            data = compress_to_target_kb(img, target_kb) if target_kb else _jpeg_bytes(img, 92)
+        return send_file(io.BytesIO(data), mimetype='image/jpeg',
+                         as_attachment=True, download_name=f'resized-{w}x{h}.jpg')
+    except Exception:
+        return jsonify({"error": "Could not read this image. Try JPG, PNG or WEBP."}), 400
+
+def _parse_pages(text, total):
+    pages = set()
+    for part in str(text).split(','):
+        part = part.strip()
+        if not part:
+            continue
+        if '-' in part:
+            a, b = part.split('-', 1)
+            a, b = int(a), int(b)
+            if a > b:
+                a, b = b, a
+            pages.update(range(a, b + 1))
+        else:
+            pages.add(int(part))
+    return sorted(p for p in pages if 1 <= p <= total)
+
+@app.route('/api/remove-pdf-pages', methods=['POST'])
+def api_remove_pdf_pages():
+    file, err = require_file()
+    if err: return err
+    mode = str(request.form.get('mode', 'remove'))
+    try:
+        doc = fitz.open(stream=file.read(), filetype='pdf')
+        if doc.needs_pass:
+            doc.close()
+            return jsonify({"error": "This PDF is password-protected. Unlock it first."}), 400
+        total = len(doc)
+        selected = _parse_pages(request.form.get('pages', ''), total)
+        if not selected:
+            doc.close()
+            return jsonify({"error": f"Enter valid page numbers between 1 and {total}, e.g. 2, 5-7."}), 400
+        keep = selected if mode == 'keep' else [p for p in range(1, total + 1) if p not in selected]
+        if not keep:
+            doc.close()
+            return jsonify({"error": "That would remove every page. Keep at least one page."}), 400
+        out_doc = fitz.open()
+        for p in keep:
+            out_doc.insert_pdf(doc, from_page=p - 1, to_page=p - 1)
+        out = io.BytesIO(); out_doc.save(out, garbage=4, deflate=True)
+        out_doc.close(); doc.close()
+        return send_file(io.BytesIO(out.getvalue()), mimetype='application/pdf',
+                         as_attachment=True, download_name='likepdf-pages.pdf')
+    except ValueError:
+        return jsonify({"error": "Enter page numbers like 2, 5-7."}), 400
+    except Exception:
+        return jsonify({"error": "Could not process this PDF. It may be damaged or password-protected."}), 400
+
+@app.route('/api/add-page-numbers', methods=['POST'])
+def api_add_page_numbers():
+    file, err = require_file()
+    if err: return err
+    position = str(request.form.get('position', 'bottom-center'))
+    fmt = str(request.form.get('format', 'page'))
+    start = clamp_int(request.form.get('start', 1), 1, 0, 9999)
+    try:
+        doc = fitz.open(stream=file.read(), filetype='pdf')
+        if doc.needs_pass:
+            doc.close()
+            return jsonify({"error": "This PDF is password-protected. Unlock it first."}), 400
+        total = len(doc)
+        for i, page in enumerate(doc):
+            n = start + i
+            label = f"Page {n} of {start + total - 1}" if fmt == 'of' else (str(n) if fmt == 'plain' else f"Page {n}")
+            rect = page.rect
+            tw = fitz.get_text_length(label, fontname='helv', fontsize=10)
+            if position == 'bottom-right':
+                x, y = rect.width - tw - 36, rect.height - 24
+            elif position == 'top-right':
+                x, y = rect.width - tw - 36, 36
+            elif position == 'top-center':
+                x, y = (rect.width - tw) / 2, 36
+            else:
+                x, y = (rect.width - tw) / 2, rect.height - 24
+            page.insert_text((x, y), label, fontname='helv', fontsize=10, color=(0.2, 0.2, 0.2))
+        out = io.BytesIO(); doc.save(out, garbage=4, deflate=True); doc.close()
+        return send_file(io.BytesIO(out.getvalue()), mimetype='application/pdf',
+                         as_attachment=True, download_name='likepdf-numbered.pdf')
+    except Exception:
+        return jsonify({"error": "Could not process this PDF. It may be damaged or password-protected."}), 400
 
 @app.route('/api/pdf-to-jpg', methods=['POST'])
 def api_pdf_to_jpg():
