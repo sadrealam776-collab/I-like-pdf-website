@@ -70,7 +70,7 @@ function setupPendingFile(){
   if(location.pathname==='/')return;
   loadPending().then(function(rec){
     if(!rec||Date.now()-rec.at>30*60*1000)return;
-    var input=document.querySelector('form[action^="/api/"] input[type=file],#unlockForm input[type=file]');
+    var input=document.querySelector('form[action^="/api/"] input[type=file],#unlockForm input[type=file],#atsForm input[type=file],#ph');
     if(!input||input.files.length)return;
     var accept=(input.getAttribute('accept')||'').toLowerCase();
     var ext='.'+(rec.name.split('.').pop()||'').toLowerCase();
