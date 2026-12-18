@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 import pytesseract
 from PIL import Image, ImageEnhance
-from flask import Flask, request, jsonify, send_file, make_response, send_from_directory, after_this_request
+from flask import Flask, request, jsonify, send_file, make_response, send_from_directory, after_this_request, redirect
 from werkzeug.utils import secure_filename
 from pypdf import PdfReader, PdfWriter
 from pdf2docx import Converter
@@ -97,6 +97,15 @@ def to_rgb(img):
 import time as _time
 _last_purge = 0
 @app.before_request
+def canonical_host_redirect():
+    # Apex likepdf.in is the canonical host everywhere (templates, sitemap,
+    # Search Console). If www is pointed at this app (Cloudflare/Render
+    # domain step), send it to the apex so both work and SEO stays on one host.
+    host = (request.host or '').split(':')[0].lower()
+    if host == 'www.likepdf.in':
+        return redirect('https://likepdf.in' + request.full_path.rstrip('?'), code=301)
+
+@app.before_request
 def purge_old_files():
     """Delete uploads/outputs/editor sessions older than 60 minutes (site privacy promise)."""
     global _last_purge
@@ -163,7 +172,7 @@ def ads_txt():
 
 # Sitewide header home symbol + all-tools sidebar (injected by safe_render)
 LP_HEAD_BTNS = '<div class="lp-head-btns"><a class="lp-home-btn" href="/" aria-label="Home" title="Home">&#8962;</a><button class="lp-menu-btn" id="lpMenuBtn" type="button" aria-label="Open all tools menu" aria-controls="lpSidebar" aria-expanded="false">&#9776;</button></div>'
-LP_SIDEBAR = '<div class="lp-side-overlay" id="lpSideOverlay" hidden></div><aside class="lp-sidebar" id="lpSidebar" aria-label="All tools menu" aria-hidden="true"><div class="lp-side-head"><a class="lp-side-brand" href="/" aria-label="Home"><span class="lp-side-badge">PDF</span><span>Like<span style="color:#f7b731">PDF</span></span></a><button class="lp-side-close" id="lpSideClose" type="button" aria-label="Close menu">&times;</button></div><input class="lp-side-search" id="lpSideSearch" type="search" placeholder="Search tools..." aria-label="Search tools"><nav class="lp-side-nav"><div class="lp-side-group"><h3>PDF Tools</h3><a class="lp-side-link" href="/edit-pdf">Edit PDF</a><a class="lp-side-link" href="/merge-pdf">Merge PDF</a><a class="lp-side-link" href="/split-pdf">Split PDF</a><a class="lp-side-link" href="/compress-pdf">Compress PDF</a><a class="lp-side-link" href="/compress-pdf-to-100kb">Compress PDF to 100KB</a><a class="lp-side-link" href="/compress-pdf-to-200kb">Compress PDF to 200KB</a><a class="lp-side-link" href="/compress-pdf-to-500kb">Compress PDF to 500KB</a><a class="lp-side-link" href="/jpg-to-pdf">JPG to PDF</a><a class="lp-side-link" href="/pdf-to-jpg">PDF to JPG</a><a class="lp-side-link" href="/pdf-to-word">PDF to Word</a><a class="lp-side-link" href="/word-to-pdf">Word to PDF</a><a class="lp-side-link" href="/excel-to-pdf">Excel to PDF</a><a class="lp-side-link" href="/remove-pdf-pages">Remove PDF Pages</a><a class="lp-side-link" href="/add-page-numbers-pdf">Add Page Numbers</a><a class="lp-side-link" href="/protect-pdf">Protect PDF</a><a class="lp-side-link" href="/unlock-pdf">Unlock PDF</a><a class="lp-side-link" href="/unlock-pdf-without-password">Remove PDF Restrictions</a><a class="lp-side-link" href="/rotate-pdf">Rotate PDF</a><a class="lp-side-link" href="/watermark-remover">Remove Watermark</a></div><div class="lp-side-group"><h3>Image Tools</h3><a class="lp-side-link" href="/compress-image-to-kb">Compress Image to KB</a><a class="lp-side-link" href="/compress-image-to-20kb">Compress Image to 20KB</a><a class="lp-side-link" href="/compress-image-to-50kb">Compress Image to 50KB</a><a class="lp-side-link" href="/compress-image-to-100kb">Compress Image to 100KB</a><a class="lp-side-link" href="/passport-photo">Passport Photo</a><a class="lp-side-link" href="/signature-resize">Signature Resize</a><a class="lp-side-link" href="/signature-resize-10-20kb">Signature 10-20KB</a><a class="lp-side-link" href="/ssc-photo-with-name-and-date">SSC Photo Name & Date</a><a class="lp-side-link" href="/pan-card-photo-signature-resize">PAN Photo & Signature</a><a class="lp-side-link" href="/thumb-impression-resize">Thumb Impression</a><a class="lp-side-link" href="/handwritten-declaration-resize">Declaration Resize</a><a class="lp-side-link" href="/photo-background-white">White Background</a><a class="lp-side-link" href="/crop-image">Crop Image</a><a class="lp-side-link" href="/resize-image-pixels">Resize to Pixels</a><a class="lp-side-link" href="/image-to-text">Image to Text</a><a class="lp-side-link" href="/resize-image">Resize Image</a><a class="lp-side-link" href="/compress-image">Compress Image</a><a class="lp-side-link" href="/convert-image">Convert Image</a><a class="lp-side-link" href="/blur-to-clear">Blur to Clear</a><a class="lp-side-link" href="/full-hd-photo">Full HD Photo</a></div><div class="lp-side-group"><h3>Video Tools</h3><a class="lp-side-link" href="/compress-video">Compress Video</a><a class="lp-side-link" href="/trim-video">Trim Video</a><a class="lp-side-link" href="/mp4-to-mp3">MP4 to MP3</a><a class="lp-side-link" href="/video-to-gif">Video to GIF</a><a class="lp-side-link" href="/resize-video">Resize Video</a><a class="lp-side-link" href="/mute-video">Mute Video</a><a class="lp-side-link" href="/video-speed">Video Speed</a><a class="lp-side-link" href="/merge-videos">Merge Videos</a><a class="lp-side-link" href="/add-text-to-video">Add Text to Video</a><a class="lp-side-link" href="/blur-video-to-hd">Blur Video to HD</a><a class="lp-side-link" href="/clean-video">Clean Video</a></div><div class="lp-side-group"><h3>Exam & Form Tools</h3><a class="lp-side-link" href="/ssc-photo-with-name-and-date">SSC Photo Name & Date</a><a class="lp-side-link" href="/signature-resize-10-20kb">Signature 10-20KB</a><a class="lp-side-link" href="/pan-card-photo-signature-resize">PAN Photo & Signature</a><a class="lp-side-link" href="/thumb-impression-resize">Thumb Impression</a><a class="lp-side-link" href="/handwritten-declaration-resize">Declaration Resize</a><a class="lp-side-link" href="/compress-image-to-20kb">Photo to 20KB</a><a class="lp-side-link" href="/passport-photo">Passport Photo</a></div><div class="lp-side-group"><h3>New Useful Tools</h3><a class="lp-side-link" href="/id-card-front-back">ID Front & Back</a><a class="lp-side-link" href="/upsc-triple-signature">UPSC Triple Signature</a><a class="lp-side-link" href="/exam-age-eligibility-calculator">Exam Age Calculator</a><a class="lp-side-link" href="/cgpa-percentage-calculator">CGPA Calculator</a><a class="lp-side-link" href="/rent-receipt-generator">Rent Receipt Generator</a><a class="lp-side-link" href="/gst-invoice-generator">GST Invoice Generator</a><a class="lp-side-link" href="/upi-qr-code-generator">UPI QR Generator</a><a class="lp-side-link" href="/document-scan-enhance">Document Scan Enhance</a><a class="lp-side-link" href="/read-pdf-aloud">Read PDF Aloud</a><a class="lp-side-link" href="/creator-image-sizes">Creator Image Sizes</a></div><div class="lp-side-group"><h3>More</h3><a class="lp-side-link" href="/guides">Blog / Guides</a><a class="lp-side-link" href="/faq">FAQ</a><a class="lp-side-link" href="/about">About</a><a class="lp-side-link" href="/contact">Contact</a><a class="lp-side-link" href="/app">Install App</a><a class="lp-side-link" href="/privacy-policy">Privacy Policy</a><a class="lp-side-link" href="/terms-of-service">Terms of Service</a></div></nav><p class="lp-side-empty" id="lpSideEmpty" hidden>No tool found. Try another word.</p></aside>'
+LP_SIDEBAR = '<div class="lp-side-overlay" id="lpSideOverlay" hidden></div><aside class="lp-sidebar" id="lpSidebar" aria-label="All tools menu" aria-hidden="true"><div class="lp-side-head"><a class="lp-side-brand" href="/" aria-label="Home"><span class="lp-side-badge">PDF</span><span>Like<span style="color:#f7b731">PDF</span></span></a><button class="lp-side-close" id="lpSideClose" type="button" aria-label="Close menu">&times;</button></div><input class="lp-side-search" id="lpSideSearch" type="search" placeholder="Search tools..." aria-label="Search tools"><nav class="lp-side-nav"><div class="lp-side-group"><h3>PDF Tools</h3><a class="lp-side-link" href="/edit-pdf">Edit PDF</a><a class="lp-side-link" href="/merge-pdf">Merge PDF</a><a class="lp-side-link" href="/split-pdf">Split PDF</a><a class="lp-side-link" href="/compress-pdf">Compress PDF</a><a class="lp-side-link" href="/compress-pdf-to-100kb">Compress PDF to 100KB</a><a class="lp-side-link" href="/compress-pdf-to-200kb">Compress PDF to 200KB</a><a class="lp-side-link" href="/compress-pdf-to-500kb">Compress PDF to 500KB</a><a class="lp-side-link" href="/jpg-to-pdf">JPG to PDF</a><a class="lp-side-link" href="/pdf-to-jpg">PDF to JPG</a><a class="lp-side-link" href="/pdf-to-word">PDF to Word</a><a class="lp-side-link" href="/word-to-pdf">Word to PDF</a><a class="lp-side-link" href="/excel-to-pdf">Excel to PDF</a><a class="lp-side-link" href="/remove-pdf-pages">Remove PDF Pages</a><a class="lp-side-link" href="/add-page-numbers-pdf">Add Page Numbers</a><a class="lp-side-link" href="/protect-pdf">Protect PDF</a><a class="lp-side-link" href="/unlock-pdf">Unlock PDF</a><a class="lp-side-link" href="/unlock-pdf-without-password">Remove PDF Restrictions</a><a class="lp-side-link" href="/rotate-pdf">Rotate PDF</a><a class="lp-side-link" href="/watermark-remover">Remove Watermark</a></div><div class="lp-side-group"><h3>Image Tools</h3><a class="lp-side-link" href="/compress-image-to-kb">Compress Image to KB</a><a class="lp-side-link" href="/compress-image-to-20kb">Compress Image to 20KB</a><a class="lp-side-link" href="/compress-image-to-50kb">Compress Image to 50KB</a><a class="lp-side-link" href="/compress-image-to-100kb">Compress Image to 100KB</a><a class="lp-side-link" href="/passport-photo">Passport Photo</a><a class="lp-side-link" href="/signature-resize">Signature Resize</a><a class="lp-side-link" href="/signature-resize-10-20kb">Signature 10-20KB</a><a class="lp-side-link" href="/ssc-photo-with-name-and-date">SSC Photo Name & Date</a><a class="lp-side-link" href="/pan-card-photo-signature-resize">PAN Photo & Signature</a><a class="lp-side-link" href="/thumb-impression-resize">Thumb Impression</a><a class="lp-side-link" href="/handwritten-declaration-resize">Declaration Resize</a><a class="lp-side-link" href="/photo-background-white">White Background</a><a class="lp-side-link" href="/crop-image">Crop Image</a><a class="lp-side-link" href="/resize-image-pixels">Resize to Pixels</a><a class="lp-side-link" href="/image-to-text">Image to Text</a><a class="lp-side-link" href="/resize-image">Resize Image</a><a class="lp-side-link" href="/compress-image">Compress Image</a><a class="lp-side-link" href="/convert-image">Convert Image</a><a class="lp-side-link" href="/blur-to-clear">Blur to Clear</a><a class="lp-side-link" href="/full-hd-photo">Full HD Photo</a></div><div class="lp-side-group"><h3>Video Tools</h3><a class="lp-side-link" href="/compress-video">Compress Video</a><a class="lp-side-link" href="/trim-video">Trim Video</a><a class="lp-side-link" href="/mp4-to-mp3">MP4 to MP3</a><a class="lp-side-link" href="/video-to-gif">Video to GIF</a><a class="lp-side-link" href="/resize-video">Resize Video</a><a class="lp-side-link" href="/mute-video">Mute Video</a><a class="lp-side-link" href="/video-speed">Video Speed</a><a class="lp-side-link" href="/merge-videos">Merge Videos</a><a class="lp-side-link" href="/add-text-to-video">Add Text to Video</a><a class="lp-side-link" href="/blur-video-to-hd">Blur Video to HD</a><a class="lp-side-link" href="/clean-video">Clean Video</a></div><div class="lp-side-group"><h3>Exam & Form Tools</h3><a class="lp-side-link" href="/ssc-photo-with-name-and-date">SSC Photo Name & Date</a><a class="lp-side-link" href="/signature-resize-10-20kb">Signature 10-20KB</a><a class="lp-side-link" href="/pan-card-photo-signature-resize">PAN Photo & Signature</a><a class="lp-side-link" href="/thumb-impression-resize">Thumb Impression</a><a class="lp-side-link" href="/handwritten-declaration-resize">Declaration Resize</a><a class="lp-side-link" href="/compress-image-to-20kb">Photo to 20KB</a><a class="lp-side-link" href="/passport-photo">Passport Photo</a></div><div class="lp-side-group"><h3>New Useful Tools</h3><a class="lp-side-link" href="/id-card-front-back">ID Front & Back</a><a class="lp-side-link" href="/upsc-triple-signature">UPSC Triple Signature</a><a class="lp-side-link" href="/exam-age-eligibility-calculator">Exam Age Calculator</a><a class="lp-side-link" href="/cgpa-percentage-calculator">CGPA Calculator</a><a class="lp-side-link" href="/rent-receipt-generator">Rent Receipt Generator</a><a class="lp-side-link" href="/gst-invoice-generator">GST Invoice Generator</a><a class="lp-side-link" href="/upi-qr-code-generator">UPI QR Generator</a><a class="lp-side-link" href="/document-scan-enhance">Document Scan Enhance</a><a class="lp-side-link" href="/read-pdf-aloud">Read PDF Aloud</a><a class="lp-side-link" href="/creator-image-sizes">Creator Image Sizes</a></div><div class="lp-side-group"><h3>Resume &amp; Career</h3><a class="lp-side-link" href="/resume">Resume Builder (12 Templates)</a><a class="lp-side-link" href="/ats-resume-checker">ATS Resume Checker</a><a class="lp-side-link" href="/cover-letter-generator">Cover Letter Generator</a><a class="lp-side-link" href="/resignation-letter-generator">Resignation Letter</a><a class="lp-side-link" href="/resume-photo-resize">Resume Photo Resize</a></div><div class="lp-side-group"><h3>More</h3><a class="lp-side-link" href="/guides">Blog / Guides</a><a class="lp-side-link" href="/faq">FAQ</a><a class="lp-side-link" href="/about">About</a><a class="lp-side-link" href="/contact">Contact</a><a class="lp-side-link" href="/app">Install App</a><a class="lp-side-link" href="/privacy-policy">Privacy Policy</a><a class="lp-side-link" href="/terms-of-service">Terms of Service</a></div></nav><p class="lp-side-empty" id="lpSideEmpty" hidden>No tool found. Try another word.</p></aside>'
 
 def safe_render(template_name: str) -> str:
     template_path = os.path.join(app.root_path, 'templates', template_name)
@@ -365,7 +374,15 @@ def sitemap_xml():
         {"url": "document-scan-enhance", "priority": "0.9", "change": "weekly"},
         {"url": "read-pdf-aloud", "priority": "0.9", "change": "weekly"},
         {"url": "creator-image-sizes", "priority": "0.9", "change": "weekly"},
+        {"url": "resume", "priority": "0.9", "change": "weekly"},
+        {"url": "ats-resume-checker", "priority": "0.9", "change": "weekly"},
+        {"url": "cover-letter-generator", "priority": "0.8", "change": "weekly"},
+        {"url": "resignation-letter-generator", "priority": "0.8", "change": "weekly"},
+        {"url": "resume-photo-resize", "priority": "0.8", "change": "weekly"},
         {"url": "guides", "priority": "0.8", "change": "weekly"},
+        {"url": "guides/resume-builder-templates-guide", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/ats-resume-checker-guide", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/cover-letter-and-resignation-guide", "priority": "0.7", "change": "monthly"},
         {"url": "guides/compress-photo-to-20kb-50kb", "priority": "0.7", "change": "monthly"},
         {"url": "guides/passport-photo-size-india", "priority": "0.7", "change": "monthly"},
         {"url": "guides/signature-resize-for-forms", "priority": "0.7", "change": "monthly"},
@@ -507,6 +524,8 @@ LANDING_PAGES = [
     'cgpa-percentage-calculator', 'rent-receipt-generator', 'gst-invoice-generator',
     'upi-qr-code-generator', 'document-scan-enhance', 'read-pdf-aloud', 'creator-image-sizes',
     'compress-video', 'trim-video', 'mp4-to-mp3', 'video-to-gif', 'resize-video', 'mute-video', 'video-speed', 'merge-videos', 'add-text-to-video', 'blur-video-to-hd', 'clean-video',
+    'resume', 'ats-resume-checker', 'cover-letter-generator',
+    'resignation-letter-generator', 'resume-photo-resize',
 ]
 
 @app.route('/<slug>')
@@ -526,6 +545,8 @@ GUIDE_SLUGS = [
     'signature-size-for-bank-exams',
     'id-card-front-back-one-page', 'upsc-triple-signature-how-to-make', 'exam-age-eligibility-cut-off-date', 'cgpa-to-percentage-formula', 'rent-receipt-for-hra',
     'gst-invoice-format-india', 'upi-qr-code-for-shop', 'document-scan-enhance-photo-to-pdf', 'read-pdf-aloud-text-to-speech', 'creator-image-sizes-youtube-instagram',
+    'resume-builder-templates-guide', 'ats-resume-checker-guide',
+    'cover-letter-and-resignation-guide',
 ]
 
 @app.route('/guides')
@@ -761,34 +782,95 @@ def _editor_pages_payload(doc):
                           'color_hex': '#000000',
                           'bg_hex': _bg_hex(_sample_bg_rgb(pix, b['bbox'], zoom))})
         else:
+            # Group spans into lines, then lines into paragraphs. Editing a
+            # whole paragraph (not one line-fragment) keeps an added/edited
+            # sentence in sequence: it wraps inside the paragraph column
+            # instead of overflowing over the lines below it.
+            raw_lines = []
             for block in page.get_text('dict').get('blocks', []):
                 if block.get('type') != 0:
                     continue
                 for line in block.get('lines', []):
-                    for span in line.get('spans', []):
-                        text = span.get('text', '')
-                        if not text.strip():
-                            continue
-                        flags = span.get('flags', 0)
-                        fname = (span.get('font') or '').lower()
-                        col = span.get('color', 0)
-                        blocks.append({
-                            'block_id': uuid.uuid4().hex[:12],
-                            'text': text,
-                            'bbox': [round(v, 2) for v in span['bbox']],
-                            'font_size': round(span['size'], 2),
-                            'font': span.get('font', 'Sans'),
-                            'font_family': ('mono' if flags & 8 or 'courier' in fname
-                                            else 'serif' if flags & 4 or 'times' in fname
-                                            or 'georgia' in fname else 'sans'),
-                            'bold': bool(flags & 16 or 'bold' in fname),
-                            'italic': bool(flags & 2 or 'italic' in fname or 'oblique' in fname),
-                            'color': col,
-                            'color_hex': '#%02x%02x%02x' % ((col >> 16) & 255,
-                                                            (col >> 8) & 255, col & 255),
-                            'bg_hex': _bg_hex(_sample_bg_rgb(
-                                pix, span['bbox'], zoom)),
-                        })
+                    spans = [sp for sp in line.get('spans', [])
+                             if sp.get('text', '').strip()]
+                    if not spans:
+                        continue
+                    text = ''.join(sp['text'] for sp in spans)
+                    text = text.replace('\u200b', '').strip()
+                    if not text:
+                        continue
+                    dom = max(spans, key=lambda sp: len(sp['text'].strip()))
+                    raw_lines.append({
+                        'text': text,
+                        'bbox': [min(sp['bbox'][0] for sp in spans),
+                                 min(sp['bbox'][1] for sp in spans),
+                                 max(sp['bbox'][2] for sp in spans),
+                                 max(sp['bbox'][3] for sp in spans)],
+                        'size': dom['size'], 'span': dom,
+                        'block_no': block.get('number', 0),
+                    })
+            raw_lines.sort(key=lambda l: (round(l['bbox'][1] / 4), l['bbox'][0]))
+            groups = []
+            for ln in raw_lines:
+                placed = False
+                for g in reversed(groups[-4:]):
+                    last = g['lines'][-1]
+                    gap = ln['bbox'][1] - last['bbox'][3]
+                    same_col = abs(ln['bbox'][0] - g['lines'][0]['bbox'][0]) < 42
+                    # continuation lines of a bullet indent past the bullet
+                    bullet_cont = (g['lines'][0]['text'][:1] in '●•-*'
+                                   and abs(ln['bbox'][0] - last['bbox'][0]) < 6)
+                    if (ln['block_no'] == last['block_no']
+                            and -2 <= gap <= max(6.0, ln['size'] * 0.9)
+                            and abs(ln['size'] - g['size']) <= 1.6
+                            and (same_col or bullet_cont)):
+                        g['lines'].append(ln); placed = True; break
+                if not placed:
+                    groups.append({'lines': [ln], 'size': ln['size']})
+            # merge a lone bullet glyph into the paragraph after it
+            merged = []
+            for g in groups:
+                if (merged and len(g['lines']) >= 1
+                        and len(merged[-1]['lines']) == 1
+                        and merged[-1]['lines'][0]['text'] in '●•-*'
+                        and abs(g['lines'][0]['bbox'][1]
+                                - merged[-1]['lines'][0]['bbox'][1]) < 8):
+                    g['lines'] = merged.pop()['lines'] + g['lines']
+                merged.append(g)
+            groups = merged
+            for g in groups:
+                lines = g['lines']
+                dom = max((l['span'] for l in lines),
+                          key=lambda sp: len(sp['text'].strip()))
+                flags = dom.get('flags', 0)
+                fname = (dom.get('font') or '').lower()
+                col = dom.get('color', 0)
+                bbox = [min(l['bbox'][0] for l in lines),
+                        min(l['bbox'][1] for l in lines),
+                        max(l['bbox'][2] for l in lines),
+                        max(l['bbox'][3] for l in lines)]
+                pitches = [lines[i+1]['bbox'][1] - lines[i]['bbox'][1]
+                           for i in range(len(lines) - 1)]
+                pitch = sorted(pitches)[len(pitches)//2] if pitches else g['size'] * 1.3
+                text = ' '.join(l['text'] for l in lines)
+                text = re.sub(r'\s+', ' ', text).strip()
+                blocks.append({
+                    'block_id': uuid.uuid4().hex[:12],
+                    'text': text,
+                    'bbox': [round(v, 2) for v in bbox],
+                    'font_size': round(g['size'], 2),
+                    'line_height': round(max(1.05, min(1.8, pitch / max(g['size'], 1))), 3),
+                    'font': dom.get('font', 'Sans'),
+                    'font_family': ('mono' if flags & 8 or 'courier' in fname
+                                    else 'serif' if flags & 4 or 'times' in fname
+                                    or 'georgia' in fname else 'sans'),
+                    'bold': bool(flags & 16 or 'bold' in fname),
+                    'italic': bool(flags & 2 or 'italic' in fname or 'oblique' in fname),
+                    'color': col,
+                    'color_hex': '#%02x%02x%02x' % ((col >> 16) & 255,
+                                                    (col >> 8) & 255, col & 255),
+                    'bg_hex': _bg_hex(_sample_bg_rgb(pix, bbox, zoom)),
+                })
         pages.append({'page_number': i, 'source_index': i,
                       'width': round(page.rect.width, 2),
                       'height': round(page.rect.height, 2),
@@ -906,19 +988,33 @@ def _draw_text_item(page, item):
         shape.finish(color=None, fill=_parse_color(item['bg'], (1, 1, 0)),
                      fill_opacity=float(item.get('bg_opacity', 0.45)))
         shape.commit()
-    rect = fitz.Rect(x, y, x + w, y + h + size * 2)
-    # Shrink to fit if the box is too small for the text
-    rc = -1
+    lh = float(item.get('line_height', 1.25) or 1.25)
+    # Estimate wrapped line count so the box flows downward in sequence at
+    # the original font size instead of shrinking text or clipping it.
+    def _lines_at(sz):
+        n = 0
+        for para in text.split('\n'):
+            words, cur = para.split(), ''
+            if not words:
+                n += 1; continue
+            for wd in words:
+                t = (cur + ' ' + wd).strip()
+                if fitz.get_text_length(t, fontname=fontname, fontsize=sz) <= w - 4 or not cur:
+                    cur = t
+                else:
+                    n += 1; cur = wd
+            n += 1
+        return max(1, n)
+    need_h = _lines_at(size) * size * lh + size * 0.6
+    rect = fitz.Rect(x, y, x + w, y + max(h, need_h) + size)
     s = size
-    while s >= 5:
+    rc = page.insert_textbox(rect, text, fontsize=s, fontname=fontname,
+                             color=color, align=align, lineheight=lh)
+    while rc < 0 and s > 6:  # only shrink if it truly cannot fit the page
+        s -= 0.5
+        rect = fitz.Rect(x, y, x + w, page.rect.height - 18)
         rc = page.insert_textbox(rect, text, fontsize=s, fontname=fontname,
-                                 color=color, align=align,
-                                 lineheight=float(item.get('line_height', 1.25)))
-        if rc >= 0:
-            break
-        # remove the failed attempt is not possible; textbox inserts nothing
-        # when it does not fit, so retrying smaller is safe
-        s -= 1
+                                 color=color, align=align, lineheight=lh)
     if item.get('underline') or item.get('strike'):
         lines = text.split('\n')
         shape = page.new_shape()
@@ -1008,9 +1104,10 @@ def apply_edit():
             bbox = edit['bbox']
             _draw_text_item(doc[pi], {
                 'x': float(bbox[0]), 'y': float(bbox[1]),
-                'w': max(float(bbox[2]) - float(bbox[0]),
-                         float(edit.get('width', 0) or 0), 40),
-                'h': max(float(bbox[3]) - float(bbox[1]), 14),
+                'w': max(float(bbox[2]) - float(bbox[0]), 40),
+                'h': max(float(bbox[3]) - float(bbox[1]),
+                         float(edit.get('height', 0) or 0), 14),
+                'line_height': edit.get('line_height', 1.3),
                 'text': edit['new_text'],
                 'font_size': edit.get('font_size', 11),
                 'font_family': edit.get('font_family', 'sans'),
@@ -1195,6 +1292,52 @@ def api_protect_pdf():
         return jsonify({"error": "Could not protect this PDF. Please try again."}), 400
 
 
+
+def _clean_docx_layout(docx_path):
+    """Post-clean a pdf2docx result so sentences stay in sequence.
+
+    pdf2docx preserves page size, sections, tables and paragraph order, but
+    leaves artefacts that scramble reading in Word: zero-width characters,
+    tab stops inside bullet paragraphs (text jumps sideways), leading-space
+    runs used for centring in the PDF (paragraph flips to right-aligned),
+    and empty spacer paragraphs. Clean those; keep fonts/sizes/bold/colour.
+    Honest limit: an editable DOCX reflows text, so 0% change vs the PDF
+    is impossible - this is best-effort layout preservation.
+    """
+    try:
+        from docx import Document as _Doc
+        from docx.enum.text import WD_ALIGN_PARAGRAPH
+        doc = _Doc(docx_path)
+        def clean_para(p):
+            for run in p.runs:
+                if run.text:
+                    run.text = (run.text.replace('\u200b', '')
+                                .replace('\t', ' '))
+            # leading spaces were PDF centring, not content
+            if p.runs and p.text[:1] == ' ' and p.alignment == WD_ALIGN_PARAGRAPH.RIGHT:
+                first = p.runs[0]
+                first.text = first.text.lstrip()
+                if p.alignment == WD_ALIGN_PARAGRAPH.RIGHT:
+                    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            pf = p.paragraph_format
+            if pf.space_after is None:
+                pf.space_after = pf.space_before
+        for p in doc.paragraphs:
+            clean_para(p)
+        for table in doc.tables:
+            for row in table.rows:
+                for cell in row.cells:
+                    for p in cell.paragraphs:
+                        clean_para(p)
+        # drop runs of empty paragraphs that push content down the page
+        empties = [p for p in doc.paragraphs if not p.text.strip()]
+        for p in empties[2:]:
+            el = p._element
+            el.getparent().remove(el)
+        doc.save(docx_path)
+    except Exception:
+        pass  # conversion already succeeded; cleaning is best-effort
+
 @app.route('/api/pdf-to-word', methods=['POST'])
 def api_pdf_to_word():
     file = request.files.get('pdf_file') or request.files.get('file')
@@ -1206,8 +1349,12 @@ def api_pdf_to_word():
     file.save(pdf_path)
     try:
         cv = Converter(pdf_path)
-        cv.convert(docx_path, start=0, end=None)
+        # Layout-faithful settings: keep sections/page size, detect tables
+        # and columns, keep line breaks inside paragraphs in order.
+        cv.convert(docx_path, start=0, end=None,
+                   multi_processing=False)
         cv.close()
+        _clean_docx_layout(docx_path)
         with open(docx_path, 'rb') as fh:
             data = io.BytesIO(fh.read())
         os.remove(docx_path)
@@ -2854,6 +3001,375 @@ def api_creator_sizes():
     except Exception:
         return jsonify({"error": "Could not read this image. Try JPG or PNG."}), 400
 
+
+# ===========================================================================
+# RESUME SECTION (Dec 2026): 12 original templates, builder PDF/DOCX,
+# ATS checker (honest keyword/format checks), cover/resignation letters.
+# Form details are used only to generate the file; never stored.
+# ===========================================================================
+
+RESUME_TEMPLATES = [
+    {'id': 'classic-navy', 'name': 'Classic Navy', 'accent': '#0b3b5e', 'layout': 'single', 'font': 'sans'},
+    {'id': 'teal-sidebar', 'name': 'Teal Sidebar', 'accent': '#0e7c86', 'layout': 'sidebar', 'font': 'sans'},
+    {'id': 'amber-header', 'name': 'Amber Header', 'accent': '#b97a0a', 'layout': 'band', 'font': 'sans'},
+    {'id': 'serif-formal', 'name': 'Serif Formal', 'accent': '#333333', 'layout': 'single', 'font': 'serif'},
+    {'id': 'green-fresh', 'name': 'Green Fresh', 'accent': '#1e7a46', 'layout': 'sidebar', 'font': 'sans'},
+    {'id': 'maroon-elegant', 'name': 'Maroon Elegant', 'accent': '#7a1f2b', 'layout': 'band', 'font': 'serif'},
+    {'id': 'slate-minimal', 'name': 'Slate Minimal', 'accent': '#475569', 'layout': 'single', 'font': 'sans'},
+    {'id': 'royal-blue', 'name': 'Royal Blue', 'accent': '#1d4ed8', 'layout': 'sidebar', 'font': 'sans'},
+    {'id': 'copper-modern', 'name': 'Copper Modern', 'accent': '#9a5b2e', 'layout': 'band', 'font': 'sans'},
+    {'id': 'forest-serif', 'name': 'Forest Serif', 'accent': '#14532d', 'layout': 'single', 'font': 'serif'},
+    {'id': 'plum-creative', 'name': 'Plum Creative', 'accent': '#6d28d9', 'layout': 'sidebar', 'font': 'sans'},
+    {'id': 'charcoal-bold', 'name': 'Charcoal Bold', 'accent': '#111827', 'layout': 'band', 'font': 'sans'},
+]
+
+def _resume_data():
+    d = request.get_json(silent=True) or {}
+    def txt(k, n=4000):
+        return str(d.get(k, '') or '').strip()[:n]
+    def lst(k, n=30):
+        v = d.get(k) or []
+        return v[:n] if isinstance(v, list) else []
+    tpl = next((t for t in RESUME_TEMPLATES if t['id'] == d.get('template')),
+               RESUME_TEMPLATES[0])
+    return {
+        'template': tpl, 'name': txt('name', 80) or 'Your Name',
+        'title': txt('title', 120), 'phone': txt('phone', 40),
+        'email': txt('email', 120), 'location': txt('location', 120),
+        'link': txt('link', 200), 'summary': txt('summary', 2000),
+        'skills': [str(x).strip()[:60] for x in lst('skills', 40) if str(x).strip()],
+        'experience': [e for e in lst('experience', 12) if isinstance(e, dict)],
+        'education': [e for e in lst('education', 8) if isinstance(e, dict)],
+        'projects': [e for e in lst('projects', 10) if isinstance(e, dict)],
+        'custom': [e for e in lst('custom', 8) if isinstance(e, dict)],
+    }
+
+def _resume_sections(d):
+    """(heading, [(bold_line, sub_line, [bullets])]) in display order."""
+    out = []
+    if d['summary']:
+        out.append(('Summary', [('', '', [d['summary']])]))
+    exp = []
+    for e in d['experience']:
+        head = ' — '.join(x for x in [str(e.get('role', '')).strip(),
+                                      str(e.get('company', '')).strip()] if x)
+        pts = [p.strip() for p in str(e.get('points', '')).split('\n') if p.strip()]
+        if head or pts:
+            exp.append((head, str(e.get('period', '')).strip(), pts))
+    if exp:
+        out.append(('Experience', exp))
+    edu = []
+    for e in d['education']:
+        head = ' — '.join(x for x in [str(e.get('degree', '')).strip(),
+                                      str(e.get('school', '')).strip()] if x)
+        if head:
+            edu.append((head, str(e.get('period', '')).strip(),
+                        [str(e.get('note', '')).strip()] if str(e.get('note', '')).strip() else []))
+    if edu:
+        out.append(('Education', edu))
+    proj = []
+    for e in d['projects']:
+        if str(e.get('name', '')).strip():
+            proj.append((str(e['name']).strip(), '',
+                         [str(e.get('desc', '')).strip()] if str(e.get('desc', '')).strip() else []))
+    if proj:
+        out.append(('Projects', proj))
+    for c in d['custom']:
+        if str(c.get('title', '')).strip() and str(c.get('body', '')).strip():
+            out.append((str(c['title']).strip()[:60],
+                        [('', '', [p.strip() for p in str(c['body']).split('\n') if p.strip()])]))
+    return out
+
+@app.route('/api/resume/pdf', methods=['POST'])
+def api_resume_pdf():
+    d = _resume_data(); tpl = d['template']
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.units import mm
+    from reportlab.platypus import Spacer, HRFlowable, KeepTogether
+    from xml.sax.saxutils import escape as _esc
+    accent = colors.HexColor(tpl['accent'])
+    serif = tpl['font'] == 'serif'
+    F = 'Times-Roman' if serif else 'Helvetica'
+    FB = 'Times-Bold' if serif else 'Helvetica-Bold'
+    def st(name, **kw):
+        base = dict(fontName=F, fontSize=10, leading=14, textColor=colors.HexColor('#1f2937'))
+        base.update(kw); return ParagraphStyle(name, **base)
+    s_name = st('rn', fontName=FB, fontSize=22, leading=26, textColor=accent)
+    s_title = st('rt', fontSize=12, leading=15, textColor=colors.HexColor('#475569'))
+    s_contact = st('rc', fontSize=9, leading=12, textColor=colors.HexColor('#475569'))
+    s_head = st('rh', fontName=FB, fontSize=12, leading=15, textColor=accent,
+                spaceBefore=12, spaceAfter=4)
+    s_bold = st('rb', fontName=FB, fontSize=10.5, leading=14, spaceBefore=7)
+    s_sub = st('rs', fontSize=9, leading=12, textColor=colors.HexColor('#64748b'))
+    s_body = st('rbody', fontSize=10, leading=14, leftIndent=12, bulletIndent=2, spaceBefore=2)
+    contact = '  •  '.join(x for x in [d['location'], d['phone'], d['email'], d['link']] if x)
+    def section_flow(heading, entries, in_table=False):
+        rule = (Table([['']], colWidths=[112 * mm], rowHeights=[1.1])
+                if in_table else
+                HRFlowable(width='100%', thickness=1.1, color=accent, spaceAfter=4))
+        if in_table:
+            rule.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), accent),
+                                      ('LEFTPADDING', (0, 0), (-1, -1), 0),
+                                      ('TOPPADDING', (0, 0), (-1, -1), 0),
+                                      ('BOTTOMPADDING', (0, 0), (-1, -1), 4)]))
+        flow = [Paragraph(_esc(heading.upper()), s_head), rule]
+        for head, sub, pts in entries:
+            block = []
+            if head:
+                block.append(Paragraph(_esc(head), s_bold))
+            if sub:
+                block.append(Paragraph(_esc(sub), s_sub))
+            for p in pts:
+                block.append(Paragraph(_esc(p), s_body, bulletText='•'))
+            flow.append(KeepTogether(block) if len(block) <= 4 and not in_table else block[0])
+            if len(block) > 4 or in_table:
+                flow.extend(block[1:])
+        return flow
+    story = []
+    if tpl['layout'] == 'band':
+        band = [[Paragraph('<font color="#ffffff"><b>%s</b></font>' % _esc(d['name']),
+                           st('bn', fontName=FB, fontSize=22, leading=26, textColor=colors.white))],
+                [Paragraph('<font color="#ffffff">%s</font>' % _esc(
+                    '  •  '.join(x for x in [d['title'], contact] if x)),
+                    st('bc', fontSize=9.5, leading=13, textColor=colors.white))]]
+        t = Table(band, colWidths=[170 * mm])
+        t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), accent),
+                               ('LEFTPADDING', (0, 0), (-1, -1), 14),
+                               ('TOPPADDING', (0, 0), (0, 0), 12),
+                               ('BOTTOMPADDING', (0, -1), (-1, -1), 12),
+                               ('ROUNDEDCORNERS', [6, 6, 6, 6])]))
+        story.append(t)
+    elif tpl['layout'] == 'sidebar':
+        left = [Paragraph(_esc(d['name']), s_name)]
+        if d['title']:
+            left.append(Paragraph(_esc(d['title']), s_title))
+        left.append(Spacer(1, 8))
+        for label, val in [('Contact', contact),
+                           ('Skills', '\n'.join('• ' + s for s in d['skills']))]:
+            if val:
+                left.append(Paragraph(label.upper(), s_head))
+                for line in val.split('\n'):
+                    left.append(Paragraph(_esc(line), s_contact))
+        right = []
+        for heading, entries in _resume_sections(d):
+            right.extend(section_flow(heading, entries, in_table=True))
+        t = Table([[left, right]], colWidths=[52 * mm, 118 * mm])
+        t.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'),
+                               ('BACKGROUND', (0, 0), (0, 0), colors.HexColor('#f1f5f9')),
+                               ('LEFTPADDING', (0, 0), (0, 0), 10),
+                               ('LEFTPADDING', (1, 0), (1, 0), 14),
+                               ('TOPPADDING', (0, 0), (-1, -1), 6)]))
+        story.append(t)
+    else:
+        story.append(Paragraph(_esc(d['name']), s_name))
+        if d['title']:
+            story.append(Paragraph(_esc(d['title']), s_title))
+        if contact:
+            story.append(Paragraph(_esc(contact), s_contact))
+        story.append(HRFlowable(width='100%', thickness=1.4, color=accent,
+                                spaceBefore=8, spaceAfter=2))
+    if tpl['layout'] != 'sidebar':
+        for heading, entries in _resume_sections(d):
+            story.extend(section_flow(heading, entries))
+        if d['skills']:
+            story.extend(section_flow('Skills', [('', '', [', '.join(d['skills'])])]))
+    buf = io.BytesIO()
+    SimpleDocTemplate(buf, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,
+                      topMargin=15 * mm, bottomMargin=15 * mm,
+                      title=d['name'] + ' Resume').build(story)
+    buf.seek(0)
+    return send_file(buf, mimetype='application/pdf', as_attachment=True,
+                     download_name=(secure_filename(d['name']) or 'resume') + '-resume.pdf')
+
+@app.route('/api/resume/docx', methods=['POST'])
+def api_resume_docx():
+    d = _resume_data(); tpl = d['template']
+    from docx import Document as _Doc
+    from docx.shared import Pt, RGBColor, Mm
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    doc = _Doc()
+    sec = doc.sections[0]
+    sec.page_width, sec.page_height = Mm(210), Mm(297)
+    sec.left_margin = sec.right_margin = Mm(18)
+    sec.top_margin = sec.bottom_margin = Mm(15)
+    accent = RGBColor.from_string(tpl['accent'].lstrip('#'))
+    font = 'Georgia' if tpl['font'] == 'serif' else 'Calibri'
+    def para(text, size=10.5, bold=False, color=None, align=None, before=0, after=2):
+        p = doc.add_paragraph()
+        p.paragraph_format.space_before = Pt(before)
+        p.paragraph_format.space_after = Pt(after)
+        if align is not None:
+            p.alignment = align
+        r = p.add_run(text); r.font.name = font; r.font.size = Pt(size); r.bold = bold
+        if color is not None:
+            r.font.color.rgb = color
+        return p
+    contact = '  •  '.join(x for x in [d['location'], d['phone'], d['email'], d['link']] if x)
+    para(d['name'], 22, True, accent, after=1)
+    if d['title']:
+        para(d['title'], 12, False, RGBColor(0x47, 0x55, 0x69), after=1)
+    if contact:
+        para(contact, 9.5, False, RGBColor(0x47, 0x55, 0x69), after=6)
+    for heading, entries in _resume_sections(d):
+        para(heading.upper(), 12, True, accent, before=12, after=4)
+        for head, sub, pts in entries:
+            if head:
+                para(head, 10.5, True, before=6, after=1)
+            if sub:
+                para(sub, 9, False, RGBColor(0x64, 0x74, 0x8b), after=1)
+            for pt in pts:
+                p = doc.add_paragraph(style='List Bullet')
+                p.paragraph_format.space_after = Pt(2)
+                r = p.add_run(pt); r.font.name = font; r.font.size = Pt(10.5)
+    if d['skills']:
+        para('SKILLS', 12, True, accent, before=12, after=4)
+        para(', '.join(d['skills']))
+    buf = io.BytesIO(); doc.save(buf); buf.seek(0)
+    return send_file(buf, as_attachment=True,
+                     download_name=(secure_filename(d['name']) or 'resume') + '-resume.docx',
+                     mimetype='application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+
+_ATS_STOP = set('''the and for with you your are will this that from have has our who can all any per
+job work team years year experience required requirements skills ability strong good excellent
+including include includes using use used within across day days role roles candidate candidates
+responsibilities qualifications preferred plus etc via into over under more most other such than
+then them they their what when where which while about after before between through during'''.split())
+
+@app.route('/api/ats-check', methods=['POST'])
+def api_ats_check():
+    file, err = require_file()
+    if err:
+        return err
+    jd = str(request.form.get('jd', '') or '')[:20000]
+    raw = file.read()
+    name = (file.filename or '').lower()
+    try:
+        if name.endswith('.pdf'):
+            doc = fitz.open(stream=raw, filetype='pdf')
+            text = '\n'.join(p.get_text() for p in doc)
+        elif name.endswith('.docx'):
+            from docx import Document as _Doc
+            dd = _Doc(io.BytesIO(raw))
+            text = '\n'.join(p.text for p in dd.paragraphs)
+            for t in dd.tables:
+                for row in t.rows:
+                    text += '\n' + ' '.join(c.text for c in row.cells)
+        else:
+            text = raw.decode('utf-8', 'ignore')
+    except Exception:
+        return jsonify({'error': 'Could not read this resume. Upload a PDF or DOCX file.'}), 400
+    if len(text.strip()) < 80:
+        return jsonify({'error': 'Very little text could be read — this looks like a scanned/image '
+                                 'resume. ATS systems also cannot read it. Use a text-based PDF/DOCX.'}), 400
+    low = text.lower()
+    words = re.findall(r"[a-z][a-z+#.]{1,30}", low)
+    checks = []
+    def check(label, ok, tip, weight):
+        checks.append({'label': label, 'ok': bool(ok), 'tip': tip, 'weight': weight})
+    check('Email found', re.search(r'[\w.+-]+@[\w-]+\.[\w.]+', text),
+          'Add a professional email address near the top.', 10)
+    check('Phone found', re.search(r'(\+?\d[\d\s-]{8,}\d)', text),
+          'Add a mobile number with country code.', 8)
+    check('Experience section', 'experience' in low or 'employment' in low,
+          'Add a clear "Experience" heading.', 12)
+    check('Education section', 'education' in low,
+          'Add a clear "Education" heading.', 10)
+    check('Skills section', 'skill' in low,
+          'Add a "Skills" section with tools/keywords.', 12)
+    check('Summary/objective', any(k in low for k in ('summary', 'objective', 'profile')),
+          'A 2-3 line summary helps recruiters and ATS.', 6)
+    check('Bullet points used', text.count('•') + text.count('- ') >= 3,
+          'Use bullet points for achievements, one per line.', 8)
+    check('Dates present', bool(re.search(r'(19|20)\d{2}', text)),
+          'Add years for jobs and education.', 8)
+    check('Length 300-1200 words', 300 <= len(words) <= 1200,
+          'Aim for 1-2 pages (about 400-900 words).', 8)
+    check('Numbers/results', len(re.findall(r'\d+\s*%|\d+\s*(years|months|projects|clients)', low)) >= 2,
+          'Add measurable results, e.g. "improved accuracy by 15%".', 8)
+    score = sum(c['weight'] for c in checks if c['ok'])
+    max_score = sum(c['weight'] for c in checks)
+    missing, matched = [], []
+    if jd.strip():
+        jd_words = [w for w in re.findall(r"[a-z][a-z+#.]{2,30}", jd.lower())
+                    if w not in _ATS_STOP]
+        from collections import Counter
+        top = [w for w, _ in Counter(jd_words).most_common(40)]
+        resume_set = set(words)
+        matched = [w for w in top if w in resume_set]
+        missing = [w for w in top if w not in resume_set][:15]
+        kw_score = round(30 * len(matched) / max(1, len(top)))
+        score = round(score * 70 / max_score) + kw_score
+        max_score = 100
+    else:
+        score = round(score * 100 / max_score); max_score = 100
+    return jsonify({'score': score, 'max': max_score, 'word_count': len(words),
+                    'checks': checks, 'matched_keywords': matched[:20],
+                    'missing_keywords': missing,
+                    'note': 'Honest keyword + format check only. No tool can guarantee '
+                            'shortlisting — every company ATS and recruiter differs.'})
+
+def _letter_pdf(title, lines, filename):
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.units import mm
+    from xml.sax.saxutils import escape as _esc
+    buf = io.BytesIO()
+    body = ParagraphStyle('lb', fontName='Helvetica', fontSize=11, leading=17,
+                          textColor=colors.HexColor('#1f2937'), spaceAfter=10)
+    head = ParagraphStyle('lh', fontName='Helvetica-Bold', fontSize=15, leading=19,
+                          textColor=colors.HexColor('#0b3b5e'), spaceAfter=14)
+    story = [Paragraph(_esc(title), head)] + \
+            [Paragraph(_esc(l).replace('\n', '<br/>'), body) for l in lines if l.strip()]
+    SimpleDocTemplate(buf, pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm,
+                      topMargin=18 * mm, bottomMargin=18 * mm, title=title).build(story)
+    buf.seek(0)
+    return send_file(buf, mimetype='application/pdf', as_attachment=True,
+                     download_name=filename)
+
+@app.route('/api/cover-letter', methods=['POST'])
+def api_cover_letter():
+    f = request.form
+    name = str(f.get('name', '')).strip()[:80] or 'Your Name'
+    role = str(f.get('role', '')).strip()[:100] or 'the role'
+    company = str(f.get('company', '')).strip()[:100] or 'your company'
+    exp = str(f.get('experience', '')).strip()[:200]
+    skills = str(f.get('skills', '')).strip()[:400]
+    why = str(f.get('why', '')).strip()[:800]
+    contact = ' • '.join(x for x in [str(f.get('phone', '')).strip(),
+                                     str(f.get('email', '')).strip(),
+                                     str(f.get('location', '')).strip()] if x)
+    lines = [name + ('\n' + contact if contact else ''),
+             'Dear Hiring Manager,',
+             f'I am writing to apply for the {role} position at {company}.' +
+             (f' I bring {exp} of relevant experience.' if exp else ''),
+             (f'My key strengths include {skills}. ' if skills else '') +
+             (why or 'I focus on accurate, on-time work and clear communication, '
+                     'and I would welcome the chance to contribute to your team.'),
+             'Thank you for considering my application. I would be glad to discuss '
+             'how my experience fits this role in an interview.',
+             'Sincerely,\n' + name]
+    return _letter_pdf(f'Cover Letter — {role}', lines, 'cover-letter.pdf')
+
+@app.route('/api/resignation-letter', methods=['POST'])
+def api_resignation_letter():
+    f = request.form
+    name = str(f.get('name', '')).strip()[:80] or 'Your Name'
+    role = str(f.get('role', '')).strip()[:100]
+    company = str(f.get('company', '')).strip()[:100] or 'the company'
+    manager = str(f.get('manager', '')).strip()[:80]
+    last_day = str(f.get('last_day', '')).strip()[:40]
+    reason = str(f.get('reason', '')).strip()[:500]
+    lines = [name,
+             ('Dear ' + manager + ',') if manager else 'Dear Manager,',
+             f'Please accept this letter as formal notice of my resignation from '
+             f'my position' + (f' as {role}' if role else '') + f' at {company}.' +
+             (f' My last working day will be {last_day}, as per my notice period.'
+              if last_day else ''),
+             reason or 'This decision was not easy. I am grateful for the '
+                       'opportunities, learning and support I received here.',
+             'I will do my best to hand over my work smoothly during the notice '
+             'period. Thank you again for everything.',
+             'Sincerely,\n' + name]
+    return _letter_pdf('Resignation Letter', lines, 'resignation-letter.pdf')
 
 if __name__ == '__main__':
     app.run(debug=False, host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
