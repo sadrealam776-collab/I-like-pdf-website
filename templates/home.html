@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Free PDF Tools Online — Merge, Compress, Convert | LikePDF">
 <meta name="twitter:description" content="Free PDF and image tools online: merge, split, compress, convert PDF and resize images. No sign-up, no watermark. Files auto-deleted within 60 minutes."><meta name="twitter:image" content="https://likepdf.in/static/og-home.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://cdnjs.cloudflare.com">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "LikePDF", "alternateName": "likepdf.in", "url": "https://likepdf.in/", "description": "Free PDF and image tools online: merge, split, compress, convert PDF and resize images. No sign-up, no watermark. Files auto-deleted within 60 minutes."}, {"@type": "Organization", "name": "LikePDF", "url": "https://likepdf.in/", "logo": "https://likepdf.in/static/favicon.png?v=3"}, {"@type": "ItemList", "name": "Popular LikePDF tools", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Edit PDF", "url": "https://likepdf.in/edit-pdf"}, {"@type": "ListItem", "position": 2, "name": "Merge PDF", "url": "https://likepdf.in/merge-pdf"}, {"@type": "ListItem", "position": 3, "name": "Compress PDF", "url": "https://likepdf.in/compress-pdf"}, {"@type": "ListItem", "position": 4, "name": "JPG to PDF", "url": "https://likepdf.in/jpg-to-pdf"}, {"@type": "ListItem", "position": 5, "name": "PDF to Word", "url": "https://likepdf.in/pdf-to-word"}, {"@type": "ListItem", "position": 6, "name": "Compress Image to KB", "url": "https://likepdf.in/compress-image-to-kb"}, {"@type": "ListItem", "position": 7, "name": "Passport Photo", "url": "https://likepdf.in/passport-photo"}, {"@type": "ListItem", "position": 8, "name": "Split PDF", "url": "https://likepdf.in/split-pdf"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "LikePDF", "alternateName": "likepdf.in", "url": "https://likepdf.in/", "description": "Free PDF and image tools online: merge, split, compress, convert PDF and resize images. No sign-up, no watermark. Files auto-deleted within 60 minutes."}, {"@type": "Organization", "name": "LikePDF", "url": "https://likepdf.in/", "logo": "https://likepdf.in/static/favicon.png?v=3"}, {"@type": "ItemList", "name": "Popular LikePDF tools", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Edit PDF", "url": "https://likepdf.in/edit-pdf"}, {"@type": "ListItem", "position": 2, "name": "Merge PDF", "url": "https://likepdf.in/merge-pdf"}, {"@type": "ListItem", "position": 3, "name": "Compress PDF", "url": "https://likepdf.in/compress-pdf"}, {"@type": "ListItem", "position": 4, "name": "JPG to PDF", "url": "https://likepdf.in/jpg-to-pdf"}, {"@type": "ListItem", "position": 5, "name": "PDF to Word", "url": "https://likepdf.in/pdf-to-word"}, {"@type": "ListItem", "position": 6, "name": "Compress Image to KB", "url": "https://likepdf.in/compress-image-to-kb"}, {"@type": "ListItem", "position": 7, "name": "Passport Photo", "url": "https://likepdf.in/passport-photo"}, {"@type": "ListItem", "position": 8, "name": "Split PDF", "url": "https://likepdf.in/split-pdf"}, {"@type": "ListItem", "position": 9, "name": "Resume Builder", "url": "https://likepdf.in/resume"}, {"@type": "ListItem", "position": 10, "name": "ATS Resume Checker", "url": "https://likepdf.in/ats-resume-checker"}]}]}</script>
     
     <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon.png?v=3">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -69,6 +69,7 @@
             <a href="#pdfTools" class="hover:text-sky-600 transition">PDF Tools</a>
             <a href="#imageTools" class="hover:text-sky-600 transition">Image Tools</a>
             <a href="#videoTools" class="hover:text-sky-600 transition">Video Tools</a>
+            <a href="/resume" class="hover:text-sky-600 transition">Resume</a>
             <a href="#blogSection" class="hover:text-sky-600 transition">Blog</a>
             <a href="/faq" class="hover:text-sky-600 transition">FAQ</a>
             <a href="/about" class="hover:text-sky-600 transition">About</a>
@@ -96,7 +97,7 @@
                 <span class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-6 py-2.5 rounded-xl transition shadow-sm inline-block">
                     Choose file
                 </span>
-                <input type="file" id="heroFileInput" class="hidden" accept=".pdf,.docx,.xlsx,.pptx,.jpg,.jpeg,.png" onchange="handleFileLoaded(this)">
+                <input type="file" id="heroFileInput" class="hidden" accept=".pdf,.docx,.xlsx,.pptx,.jpg,.jpeg,.png,.webp,.bmp,.mp4,.mov,.webm,.mkv,.avi" onchange="handleFileLoaded(this)">
             </div>
 
             <!-- Dynamic Post-Upload White Action Hub -->
@@ -117,93 +118,7 @@
                 <p class="text-xs font-semibold text-slate-600">Choose what you want to do with this file:</p>
                 
                 <!-- Vertical Scrolling Top-to-Bottom List with White Background Theme -->
-                <div class="custom-vertical-scroll max-h-[300px] overflow-y-auto space-y-2 pr-1">
-                    
-                    <!-- 1. ONLINE EDITING TOOL ALWAYS FIXED AT THE TOP -->
-                    <a href="/edit-pdf" class="bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white p-3.5 rounded-xl flex items-center justify-between transition shadow-md group">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center text-white text-sm">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </div>
-                            <div>
-                                <h5 class="text-xs font-bold">Edit in Studio (Online Editor)</h5>
-                                <p class="text-[10px] text-sky-100">Modify text, add sentences, signatures & images</p>
-                            </div>
-                        </div>
-                        <i class="fa-solid fa-chevron-right text-xs text-sky-200 group-hover:translate-x-1 transition"></i>
-                    </a>
-
-                    <!-- 2. Remove PDF Watermark -->
-                    <a href="/watermark-remover" class="bg-slate-50 hover:bg-slate-100 text-slate-800 p-3 rounded-xl flex items-center justify-between border border-slate-200 transition group">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-eraser"></i>
-                            </div>
-                            <div>
-                                <h5 class="text-xs font-semibold text-slate-900">Remove PDF Watermark</h5>
-                                <p class="text-[10px] text-slate-500">Remove annotation watermarks from your own PDF</p>
-                            </div>
-                        </div>
-                        <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:translate-x-1 transition"></i>
-                    </a>
-
-                    <!-- 3. Excel to PDF -->
-                    <a href="/excel-to-pdf" class="bg-slate-50 hover:bg-slate-100 text-slate-800 p-3 rounded-xl flex items-center justify-between border border-slate-200 transition group">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-file-excel"></i>
-                            </div>
-                            <div>
-                                <h5 class="text-xs font-semibold text-slate-900">Excel to PDF</h5>
-                                <p class="text-[10px] text-slate-500">Convert spreadsheets into formatted pages</p>
-                            </div>
-                        </div>
-                        <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:translate-x-1 transition"></i>
-                    </a>
-
-                    <!-- 4. Compress PDF -->
-                    <a href="/compress-pdf" class="bg-slate-50 hover:bg-slate-100 text-slate-800 p-3 rounded-xl flex items-center justify-between border border-slate-200 transition group">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-compress"></i>
-                            </div>
-                            <div>
-                                <h5 class="text-xs font-semibold text-slate-900">Compress PDF</h5>
-                                <p class="text-[10px] text-slate-500">Shrink file size efficiently</p>
-                            </div>
-                        </div>
-                        <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:translate-x-1 transition"></i>
-                    </a>
-
-                    <!-- 5. Convert to Word -->
-                    <a href="/pdf-to-word" class="bg-slate-50 hover:bg-slate-100 text-slate-800 p-3 rounded-xl flex items-center justify-between border border-slate-200 transition group">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-file-word"></i>
-                            </div>
-                            <div>
-                                <h5 class="text-xs font-semibold text-slate-900">PDF to Word</h5>
-                                <p class="text-[10px] text-slate-500">Convert document layout to editable DOCX</p>
-                            </div>
-                        </div>
-                        <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:translate-x-1 transition"></i>
-                    </a>
-
-                    <!-- 6. Unlock PDF -->
-                    <a href="/unlock-pdf" class="bg-slate-50 hover:bg-slate-100 text-slate-800 p-3 rounded-xl flex items-center justify-between border border-slate-200 transition group">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-lock-open"></i>
-                            </div>
-                            <div>
-                                <h5 class="text-xs font-semibold text-slate-900">Unlock PDF</h5>
-                                <p class="text-[10px] text-slate-500">Remove passwords or permission restrictions</p>
-                            </div>
-                        </div>
-                        <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:translate-x-1 transition"></i>
-                    </a>
-
-                </div>
+                <div id="hubTools" class="custom-vertical-scroll max-h-[380px] overflow-y-auto space-y-2 pr-1"></div>
             </div>
 
             <!-- Trust Strip -->
@@ -252,6 +167,7 @@
             </div>
         </section>
 
+        <section id="resumeTools" class="space-y-4 scroll-mt-24"><div class="px-1"><h2 class="text-lg font-bold text-slate-900">Resume &amp; career tools</h2><p class="text-xs text-slate-500 mt-1">12 resume templates, ATS checker, cover and resignation letters — free, no sign-up, no watermark.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4"><a href="/resume" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-lines"></i></div><h3 class="font-bold text-slate-800 text-sm">Resume Builder</h3><p class="text-xs text-slate-500">12 templates · PDF & Word</p></a><a href="/ats-resume-checker" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-list-check"></i></div><h3 class="font-bold text-slate-800 text-sm">ATS Resume Checker</h3><p class="text-xs text-slate-500">Keywords & format score</p></a><a href="/cover-letter-generator" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-envelope-open-text"></i></div><h3 class="font-bold text-slate-800 text-sm">Cover Letter</h3><p class="text-xs text-slate-500">Professional PDF format</p></a><a href="/resignation-letter-generator" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-right-from-bracket"></i></div><h3 class="font-bold text-slate-800 text-sm">Resignation Letter</h3><p class="text-xs text-slate-500">Polite notice format</p></a><a href="/resume-photo-resize" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-id-card"></i></div><h3 class="font-bold text-slate-800 text-sm">Resume Photo Resize</h3><p class="text-xs text-slate-500">35x45mm, in-browser</p></a></div></section>
         <!-- Blog / Latest guides -->
         <section id="newTools" class="space-y-4 scroll-mt-24"><div class="px-1"><h2 class="text-lg font-bold text-slate-900">New useful tools</h2><p class="text-xs text-slate-500 mt-1">Everyday India needs: ID documents, exam eligibility, HRA rent receipts, GST invoice, UPI QR, clean scans and creator sizes.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4"><a href="/id-card-front-back" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-id-card"></i></div><h3 class="font-bold text-slate-800 text-sm">ID Front & Back</h3><p class="text-xs text-slate-500">Aadhaar/PAN both sides, one page</p></a><a href="/upsc-triple-signature" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-signature"></i></div><h3 class="font-bold text-slate-800 text-sm">UPSC Triple Signature</h3><p class="text-xs text-slate-500">3 signatures, 20–100KB</p></a><a href="/exam-age-eligibility-calculator" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-cake-candles"></i></div><h3 class="font-bold text-slate-800 text-sm">Exam Age Calculator</h3><p class="text-xs text-slate-500">Age on cut-off date</p></a><a href="/cgpa-percentage-calculator" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-percent"></i></div><h3 class="font-bold text-slate-800 text-sm">CGPA Calculator</h3><p class="text-xs text-slate-500">CGPA to percentage</p></a><a href="/rent-receipt-generator" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-house"></i></div><h3 class="font-bold text-slate-800 text-sm">Rent Receipt Generator</h3><p class="text-xs text-slate-500">HRA receipts, 12 months</p></a><a href="/gst-invoice-generator" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-file-invoice"></i></div><h3 class="font-bold text-slate-800 text-sm">GST Invoice Generator</h3><p class="text-xs text-slate-500">CGST · SGST · IGST</p></a><a href="/upi-qr-code-generator" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-qrcode"></i></div><h3 class="font-bold text-slate-800 text-sm">UPI QR Generator</h3><p class="text-xs text-slate-500">Shop payment QR</p></a><a href="/document-scan-enhance" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-print"></i></div><h3 class="font-bold text-slate-800 text-sm">Document Scan Enhance</h3><p class="text-xs text-slate-500">Photo to clean B&W PDF</p></a><a href="/read-pdf-aloud" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-volume-high"></i></div><h3 class="font-bold text-slate-800 text-sm">Read PDF Aloud</h3><p class="text-xs text-slate-500">Listen to any text PDF</p></a><a href="/creator-image-sizes" class="tool-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-2"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base"><i class="fa-solid fa-photo-film"></i></div><h3 class="font-bold text-slate-800 text-sm">Creator Image Sizes</h3><p class="text-xs text-slate-500">Thumbnail, profile, Reel cover</p></a></div></section>
         <section id="blogSection" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-xs space-y-4 scroll-mt-24"><h2 class="text-base font-bold text-slate-900">Blog — latest guides</h2><p class="text-xs text-slate-500">Step-by-step help for videos, exam forms and documents. <a class="underline font-semibold" href="/guides">See all guides →</a></p><div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs"><div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition"><span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Documents guide</span><h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/id-card-front-back-one-page">How to Merge ID Card Front and Back in One Page (Aadhaar, PAN, Voter ID)</a></h4><p class="text-slate-500 text-[11px]">Join Aadhaar, PAN or voter ID front and back into one A4 page free. Browser-only, nothing uploaded, with optional number masking. Steps in English and Hindi.</p></div><div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition"><span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Exam forms</span><h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/upsc-triple-signature-how-to-make">UPSC Triple Signature: How to Make 3 Signatures in One Image (20–100KB)</a></h4><p class="text-slate-500 text-[11px]">UPSC asks for three signatures in one image, 20–100KB. Make signature.jpg 400×500px from one clear signature photo. Steps in English and Hindi.</p></div><div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition"><span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Exam forms</span><h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/exam-age-eligibility-cut-off-date">Exam Age Eligibility Calculator: How to Check Age on the Cut-off Date</a></h4><p class="text-slate-500 text-[11px]">Check exact age on the notification cut-off date for SSC, bank, railway and UPSC forms, with category relaxation and born-between window. Hindi steps included.</p></div><div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition"><span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Students guide</span><h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/cgpa-to-percentage-formula">CGPA to Percentage: Which Formula Is Correct for CBSE, VTU, Anna and Mumbai?</a></h4><p class="text-slate-500 text-[11px]">Convert CGPA to percentage with the right formula — CBSE ×9.5, VTU, Anna, Mumbai — and see why 8.5 CGPA is not one fixed percentage. Hindi steps included.</p></div><div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition"><span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Money guide</span><h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/rent-receipt-for-hra">How to Make Rent Receipts for HRA Claim: 12 Months PDF Free</a></h4><p class="text-slate-500 text-[11px]">Generate monthly rent receipts for HRA with amount in Indian words, landlord PAN field and signature space. 1, 3, 6 or 12 months PDF. Hindi steps included.</p></div><div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-sky-300 transition"><span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">Business guide</span><h4 class="font-bold text-slate-800 text-sm mt-1 mb-1"><a href="/guides/gst-invoice-format-india">GST Invoice Format in India: How to Make a Bill With CGST, SGST or IGST</a></h4><p class="text-slate-500 text-[11px]">Create a GST tax invoice PDF free: items, HSN/SAC, CGST+SGST for same state, IGST for other state, amount in words. Hindi steps included.</p></div></div></section>
@@ -283,20 +199,80 @@
 
     <!-- Script for Vertical Scrolling Upload Action Hub -->
     <script>
-        function handleFileLoaded(input) {
-            if (input.files && input.files[0]) {
-                const file = input.files[0];
-                document.getElementById('uploadedFileNameLabel').textContent = file.name;
-                document.getElementById('dropZoneContainer').classList.add('hidden');
-                document.getElementById('postUploadActionHub').classList.remove('hidden');
-            }
-        }
-
-        function resetUploadState() {
-            document.getElementById('heroFileInput').value = '';
-            document.getElementById('postUploadActionHub').classList.add('hidden');
-            document.getElementById('dropZoneContainer').classList.remove('hidden');
-        }
-    </script>
+        var HUB_TOOLS={
+ pdf:[['/edit-pdf','Edit in Studio (Online Editor)','Edit text, add sentences, signature & images',1],
+  ['/compress-pdf','Compress PDF','Shrink file size'],['/compress-pdf-to-100kb','Compress PDF to 100KB','For strict upload limits'],
+  ['/compress-pdf-to-200kb','Compress PDF to 200KB','Portal-ready size'],['/compress-pdf-to-500kb','Compress PDF to 500KB','Balance size & quality'],
+  ['/merge-pdf','Merge PDF','Combine with other PDFs'],['/split-pdf','Split PDF','Extract single pages'],
+  ['/pdf-to-word','PDF to Word','Editable DOCX, layout preserved as closely as possible'],
+  ['/pdf-to-jpg','PDF to JPG','Pages as images (ZIP)'],['/remove-pdf-pages','Remove PDF Pages','Delete or extract pages'],
+  ['/add-page-numbers-pdf','Add Page Numbers','Number every page'],['/rotate-pdf','Rotate PDF','Fix page direction'],
+  ['/protect-pdf','Protect PDF','Add a password'],['/unlock-pdf','Unlock PDF','Remove a password you know'],
+  ['/unlock-pdf-without-password','Remove PDF Restrictions','Printing & copying limits'],
+  ['/watermark-remover','Remove Watermark','Annotation watermarks'],
+  ['/read-pdf-aloud','Read PDF Aloud','Listen to your PDF'],
+  ['/ats-resume-checker','ATS Resume Checker','If this PDF is your resume']],
+ image:[['/jpg-to-pdf','JPG to PDF','Make a PDF from this photo',1],
+  ['/compress-image-to-kb','Compress Image to KB','Exact KB size'],['/compress-image-to-20kb','Compress Image to 20KB','Exact form size'],
+  ['/compress-image-to-50kb','Compress Image to 50KB','SSC & bank forms'],['/compress-image-to-100kb','Compress Image to 100KB','Portal uploads'],
+  ['/passport-photo','Passport Photo','35x45mm · 2x2 inch'],['/resume-photo-resize','Resume Photo Resize','35x45mm for resume'],
+  ['/signature-resize','Signature Resize','KB + dimensions'],['/signature-resize-10-20kb','Signature 10-20KB','Bank & SSC range'],
+  ['/ssc-photo-with-name-and-date','SSC Photo Name & Date','Photo with printed strip'],
+  ['/pan-card-photo-signature-resize','PAN Photo & Signature','PAN card sizes'],
+  ['/thumb-impression-resize','Thumb Impression','IBPS-style size'],
+  ['/handwritten-declaration-resize','Declaration Resize','Handwritten declaration'],
+  ['/photo-background-white','White Background','Plain white photo bg'],['/crop-image','Crop Image','Passport & square crop'],
+  ['/resize-image-pixels','Resize to Pixels','413x531 & custom'],['/resize-image','Resize Image','Set exact dimensions'],
+  ['/compress-image','Compress Image','Reduce file size'],['/convert-image','Convert Image','JPG, PNG, WebP'],
+  ['/image-to-text','Image to Text','OCR English + Hindi'],['/blur-to-clear','Blur to Clear','Sharpen blurry photo'],
+  ['/full-hd-photo','Upscale Image','Low res to HD'],['/document-scan-enhance','Document Scan Enhance','Clean scanned photo'],
+  ['/id-card-front-back','ID Card Front & Back','Join both sides, browser-only'],
+  ['/creator-image-sizes','Creator Image Sizes','YouTube, Instagram, WhatsApp sizes'],
+  ['/edit-pdf','Edit in Studio','Open photo in the editor']],
+ video:[['/compress-video','Compress Video','Reduce MB for WhatsApp',1],['/trim-video','Trim Video','Cut start & end'],
+  ['/mp4-to-mp3','MP4 to MP3','Extract audio'],['/video-to-gif','Video to GIF','Looping GIF maker'],
+  ['/resize-video','Resize Video','Reels 9:16 · 1:1 · 16:9'],['/mute-video','Mute Video','Remove audio'],
+  ['/video-speed','Video Speed','0.25x to 4x'],['/merge-videos','Merge Videos','Join 2-5 clips'],
+  ['/add-text-to-video','Add Text to Video','Text & watermark'],['/blur-video-to-hd','Blur Video to HD','Upscale & sharpen'],
+  ['/clean-video','Clean Video','Denoise & colour fix']],
+ docx:[['/word-to-pdf','Word to PDF','DOCX to clean PDF',1],['/edit-pdf','Edit in Studio','Edit this document online'],
+  ['/ats-resume-checker','ATS Resume Checker','If this is your resume'],['/compress-pdf','Compress PDF','After converting to PDF']],
+ xlsx:[['/excel-to-pdf','Excel to PDF','Spreadsheets to pages',1],['/edit-pdf','Edit in Studio','Open spreadsheet in editor']],
+ pptx:[['/edit-pdf','Edit in Studio','Open presentation in editor',1]],
+ other:[['/edit-pdf','Edit in Studio (Online Editor)','Open in the editor',1],['/resume','Resume Builder','12 free templates']]
+};
+function hubKind(name){
+ var ext=(name.split('.').pop()||'').toLowerCase();
+ if(ext==='pdf')return 'pdf';
+ if(['jpg','jpeg','png','webp','bmp','gif'].indexOf(ext)>-1)return 'image';
+ if(['mp4','mov','webm','mkv','avi'].indexOf(ext)>-1)return 'video';
+ if(['docx','xlsx','pptx'].indexOf(ext)>-1)return ext;
+ return 'other';
+}
+function handleFileLoaded(input) {
+    if (input.files && input.files[0]) {
+        var file = input.files[0];
+        document.getElementById('uploadedFileNameLabel').textContent = file.name;
+        var tools = HUB_TOOLS[hubKind(file.name)] || HUB_TOOLS.other;
+        document.getElementById('hubTools').innerHTML = tools.map(function(t){
+          var main = t[3];
+          return '<a href="'+t[0]+'" class="'+(main
+            ? 'bg-gradient-to-r from-sky-600 to-blue-600 text-white shadow-md'
+            : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200')
+            +' p-3.5 rounded-xl flex items-center justify-between transition group">'
+            +'<div><h5 class="text-xs font-bold">'+t[1]+'</h5>'
+            +'<p class="text-[10px] '+(main?'text-sky-100':'text-slate-500')+'">'+t[2]+'</p></div>'
+            +'<i class="fa-solid fa-chevron-right text-xs '+(main?'text-sky-200':'text-slate-400')+'"></i></a>';
+        }).join('');
+        document.getElementById('dropZoneContainer').classList.add('hidden');
+        document.getElementById('postUploadActionHub').classList.remove('hidden');
+    }
+}
+function resetUploadState() {
+    document.getElementById('heroFileInput').value = '';
+    document.getElementById('postUploadActionHub').classList.add('hidden');
+    document.getElementById('dropZoneContainer').classList.remove('hidden');
+}
+</script>
 </body>
 </html>
