@@ -195,6 +195,8 @@ def safe_render(template_name: str) -> str:
         content = content.replace('</head>',
             '<link rel="manifest" href="/manifest.webmanifest">'
             '<meta name="theme-color" content="#0b3b5e"></head>', 1)
+    if 'ca-pub-8550213665496161' not in content and '</head>' in content:
+        content = content.replace('</head>', '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8550213665496161" crossorigin="anonymous"></script></head>', 1)
     if '/static/style.css?v=4' not in content and '</head>' in content:
         content = content.replace('</head>',
             '<link rel="stylesheet" href="/static/style.css?v=4"></head>', 1)
