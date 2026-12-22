@@ -411,6 +411,9 @@ def sitemap_xml():
         {"url": "guides/document-scan-enhance-photo-to-pdf", "priority": "0.7", "change": "monthly"},
         {"url": "guides/read-pdf-aloud-text-to-speech", "priority": "0.7", "change": "monthly"},
         {"url": "guides/creator-image-sizes-youtube-instagram", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/ssc-form-photo-signature-guide-hindi", "priority": "0.8", "change": "monthly"},
+        {"url": "guides/bank-form-photo-signature-declaration-guide-hindi", "priority": "0.8", "change": "monthly"},
+        {"url": "guides/railway-form-photo-signature-guide-hindi", "priority": "0.8", "change": "monthly"},
         {"url": "app", "priority": "0.7", "change": "monthly"},
         {"url": "about", "priority": "0.5", "change": "monthly"},
         {"url": "faq", "priority": "0.6", "change": "monthly"},
@@ -549,6 +552,9 @@ GUIDE_SLUGS = [
     'gst-invoice-format-india', 'upi-qr-code-for-shop', 'document-scan-enhance-photo-to-pdf', 'read-pdf-aloud-text-to-speech', 'creator-image-sizes-youtube-instagram',
     'resume-builder-templates-guide', 'ats-resume-checker-guide',
     'cover-letter-and-resignation-guide',
+    'ssc-form-photo-signature-guide-hindi',
+    'bank-form-photo-signature-declaration-guide-hindi',
+    'railway-form-photo-signature-guide-hindi',
 ]
 
 @app.route('/guides')
