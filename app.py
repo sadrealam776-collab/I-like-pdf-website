@@ -26,6 +26,8 @@ from datetime import datetime
 import fitz  # PyMuPDF
 
 app = Flask(__name__)
+from i18n import I18nMiddleware, sitemap_lang_urls
+app.wsgi_app = I18nMiddleware(app.wsgi_app)
 app.config['MAX_CONTENT_LENGTH'] = 35 * 1024 * 1024  # 35 MB upload limit (matches site copy)
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 31536000
 
@@ -102,8 +104,8 @@ def canonical_host_redirect():
     # Search Console). If www is pointed at this app (Cloudflare/Render
     # domain step), send it to the apex so both work and SEO stays on one host.
     host = (request.host or '').split(':')[0].lower()
-    if host == 'www.likepdf.in':
-        return redirect('https://likepdf.in' + request.full_path.rstrip('?'), code=301)
+    if host == 'likepdf.in':
+        return redirect('https://www.likepdf.in' + request.full_path.rstrip('?'), code=301)
 
 @app.before_request
 def purge_old_files():
@@ -305,7 +307,7 @@ def favicon():
 
 @app.route('/robots.txt')
 def robots_txt():
-    content = "User-agent: *\nAllow: /\n\nSitemap: https://likepdf.in/sitemap.xml"
+    content = "User-agent: *\nAllow: /\n\nSitemap: https://www.likepdf.in/sitemap.xml"
     response = make_response(content)
     response.headers["Content-Type"] = "text/plain"
     return response
@@ -421,10 +423,11 @@ def sitemap_xml():
         {"url": "terms-of-service", "priority": "0.5", "change": "monthly"},
         {"url": "contact", "priority": "0.5", "change": "monthly"}
     ]
-    xml_content = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    xml_content = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     for page in pages:
-        loc = f"https://likepdf.in/{page['url']}" if page['url'] else "https://likepdf.in/"
+        loc = f"https://www.likepdf.in/{page['url']}" if page['url'] else "https://www.likepdf.in/"
         xml_content += f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>{page["change"]}</changefreq>\n    <priority>{page["priority"]}</priority>\n  </url>\n'
+    xml_content += sitemap_lang_urls(['/', '/merge-pdf', '/compress-pdf', '/compress-image-to-20kb', '/passport-photo', '/signature-resize', '/jpg-to-pdf', '/pdf-to-word', '/edit-pdf', '/compress-image-to-kb'])
     xml_content += '</urlset>'
     response = make_response(xml_content)
     response.headers["Content-Type"] = "application/xml"
