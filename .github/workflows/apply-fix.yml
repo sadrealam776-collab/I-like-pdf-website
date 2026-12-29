@@ -1,0 +1,65 @@
+name: apply-fix
+on:
+  push:
+    paths:
+      - likepdf-safe-fix-changed-files.zip
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply changed files and commit
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, shutil, subprocess
+          root = pathlib.Path('.')
+          z = root / 'likepdf-safe-fix-changed-files.zip'
+          out = pathlib.Path('/tmp/fix')
+          out.mkdir(exist_ok=True)
+          with zipfile.ZipFile(z) as a:
+              print('ZIP CONTENTS:')
+              print('\n'.join(a.namelist()))
+              for n in a.namelist():
+                  p = pathlib.PurePosixPath(n)
+                  if p.is_absolute() or '..' in p.parts:
+                      raise SystemExit('unsafe path ' + n)
+              a.extractall(out)
+          shutil.rmtree(out / '__MACOSX', ignore_errors=True)
+          entries = [p for p in out.iterdir() if p.name != '.DS_Store']
+          src = out
+          if len(entries) == 1 and entries[0].is_dir():
+              inner = {p.name for p in entries[0].iterdir()}
+              if inner & {'app.py', 'templates', 'static', 'i18n.py', 'render.yaml', 'requirements.txt'}:
+                  src = entries[0]
+          print('SOURCE:', src)
+          patches = [p for p in src.rglob('*') if p.is_file() and p.suffix in {'.patch', '.diff'}]
+          if patches:
+              for patch in patches:
+                  print('APPLYING PATCH:', patch)
+                  r = subprocess.run(['git', 'apply', '--whitespace=fix', str(patch)])
+                  if r.returncode:
+                      subprocess.run(['git', 'apply', '-p0', '--whitespace=fix', str(patch)], check=True)
+          else:
+              for p in src.rglob('*'):
+                  if p.is_dir() or p.name == '.DS_Store' or '__MACOSX' in p.parts or '.git' in p.parts:
+                      continue
+                  rel = p.relative_to(src)
+                  if str(rel) in {'likepdf-safe-fix-changed-files.zip', '.github/workflows/apply-fix.yml'}:
+                      continue
+                  dest = root / rel
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(p, dest)
+                  print('COPIED:', rel)
+          PY
+          python3 -m py_compile app.py i18n.py
+          rm -f likepdf-safe-fix-changed-files.zip .github/workflows/apply-fix.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "No changes to commit"; exit 1; fi
+          git commit -m "fix www canonical"
+          git push
