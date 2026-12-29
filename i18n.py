@@ -67,12 +67,13 @@ def selector_html(lang, path):
 def inject(html, lang, path):
     name,hreflang,direction = LANGS[lang]
     html = re.sub(r'<html[^>]*>', f'<html lang="{hreflang}" dir="{direction}">', html, count=1)
-    base = f"https://www.likepdf.in/{lang}{path}"
+    base = f"https://www.likepdf.in{path}" if lang == "en" else f"https://www.likepdf.in/{lang}{path}"
     links = f'<link rel="canonical" href="{base}">'
-    links += "".join(f'<link rel="alternate" hreflang="{h}" href="https://www.likepdf.in/{c}{path}">'
+    links += "".join(f'<link rel="alternate" hreflang="{h}" href="https://www.likepdf.in{path if c == "en" else "/" + c + path}">'
                       for c,(n,h,d) in LANGS.items())
     links += f'<link rel="alternate" hreflang="x-default" href="https://www.likepdf.in{path}">'
     html = re.sub(r'<link rel="canonical"[^>]*>', '', html)
+    html = html.replace('https://likepdf.in', 'https://www.likepdf.in')
     html = html.replace('</head>', links + '</head>', 1)
     if lang in T:
         mapping = dict(zip(KEYS, T[lang]))
