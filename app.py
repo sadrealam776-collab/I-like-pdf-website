@@ -425,6 +425,10 @@ def sitemap_xml():
         {"url": "guides/ssc-form-photo-signature-guide-hindi", "priority": "0.8", "change": "monthly"},
         {"url": "guides/bank-form-photo-signature-declaration-guide-hindi", "priority": "0.8", "change": "monthly"},
         {"url": "guides/railway-form-photo-signature-guide-hindi", "priority": "0.8", "change": "monthly"},
+        {"url": "guides/jpeg-vs-jpg-difference", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/png-to-jpg-vs-jpg-to-png", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/webp-to-jpg-png-guide", "priority": "0.7", "change": "monthly"},
+        {"url": "guides/bmp-to-jpg-and-image-format-guide", "priority": "0.7", "change": "monthly"},
         {"url": "app", "priority": "0.7", "change": "monthly"},
         {"url": "about", "priority": "0.5", "change": "monthly"},
         {"url": "faq", "priority": "0.6", "change": "monthly"},
@@ -568,6 +572,8 @@ GUIDE_SLUGS = [
     'ssc-form-photo-signature-guide-hindi',
     'bank-form-photo-signature-declaration-guide-hindi',
     'railway-form-photo-signature-guide-hindi',
+    'jpeg-vs-jpg-difference', 'png-to-jpg-vs-jpg-to-png',
+    'webp-to-jpg-png-guide', 'bmp-to-jpg-and-image-format-guide',
 ]
 
 @app.route('/guides')
