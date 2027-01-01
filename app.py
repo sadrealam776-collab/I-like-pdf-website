@@ -328,7 +328,6 @@ def sitemap_xml():
         {"url": "excel-to-pdf", "priority": "0.8", "change": "weekly"},
         {"url": "jpg-to-pdf", "priority": "0.8", "change": "weekly"},
         {"url": "unlock-pdf", "priority": "0.8", "change": "weekly"},
-        {"url": "unlock-pdf-without-password", "priority": "0.8", "change": "weekly"},
         {"url": "protect-pdf", "priority": "0.8", "change": "weekly"},
         {"url": "watermark-remover", "priority": "0.7", "change": "weekly"},
         {"url": "rotate-pdf", "priority": "0.7", "change": "weekly"},
@@ -364,11 +363,8 @@ def sitemap_xml():
         {"url": "video-to-gif", "priority": "0.9", "change": "weekly"},
         {"url": "resize-video", "priority": "0.9", "change": "weekly"},
         {"url": "mute-video", "priority": "0.9", "change": "weekly"},
-        {"url": "video-speed", "priority": "0.9", "change": "weekly"},
-        {"url": "merge-videos", "priority": "0.9", "change": "weekly"},
         {"url": "add-text-to-video", "priority": "0.9", "change": "weekly"},
         {"url": "blur-video-to-hd", "priority": "0.9", "change": "weekly"},
-        {"url": "clean-video", "priority": "0.9", "change": "weekly"},
         {"url": "id-card-front-back", "priority": "0.9", "change": "weekly"},
         {"url": "upsc-triple-signature", "priority": "0.9", "change": "weekly"},
         {"url": "exam-age-eligibility-calculator", "priority": "0.9", "change": "weekly"},
@@ -388,10 +384,6 @@ def sitemap_xml():
         {"url": "png-to-jpg", "priority": "0.8", "change": "weekly"},
         {"url": "jpg-to-png", "priority": "0.8", "change": "weekly"},
         {"url": "webp-to-jpg", "priority": "0.8", "change": "weekly"},
-        {"url": "jpg-to-webp", "priority": "0.8", "change": "weekly"},
-        {"url": "png-to-webp", "priority": "0.8", "change": "weekly"},
-        {"url": "webp-to-png", "priority": "0.8", "change": "weekly"},
-        {"url": "bmp-to-jpg", "priority": "0.8", "change": "weekly"},
         {"url": "guides", "priority": "0.8", "change": "weekly"},
         {"url": "guides/resume-builder-templates-guide", "priority": "0.7", "change": "monthly"},
         {"url": "guides/ats-resume-checker-guide", "priority": "0.7", "change": "monthly"},
@@ -463,7 +455,7 @@ def home(): return safe_render('home.html')
 def edit_pdf_page(): return safe_render('edit_pdf.html')
 
 @app.route('/unlock-pdf-without-password')
-def unlock_without_password_page(): return safe_render('unlock_without_password.html')
+def unlock_without_password_page(): return redirect('/unlock-pdf', code=301)
 
 @app.route('/unlock-pdf')
 def unlock_pdf_page(): return safe_render('unlock_pdf.html')
